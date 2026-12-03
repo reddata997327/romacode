@@ -19,9 +19,16 @@ const BREATH_SPEED: f64 = 0.0008;
 const PHASE_OFFSET: f64 = 0.29;
 const STILL: f64 = PERIOD * 0.5;
 const FPS: f64 = 30.0;
-const LOGO: [&str; 4] = ["         ", "█▀▀▄ █▀▀█", "█___ █_^█", "▀▀▀▀ ▀▀▀▀"];
-const LOGO_LEFT_WIDTH: usize = 4;
-const LOGO_WIDTH: usize = 9;
+const LOGO: [&str; 6] = [
+    "██████╗  ██████╗",
+    "██╔══██╗██╔════╝",
+    "██████╔╝██║     ",
+    "██╔══██╗██║     ",
+    "██║  ██║╚██████╗",
+    "╚═╝  ╚═╝ ╚═════╝",
+];
+const LOGO_LEFT_WIDTH: usize = 8;
+const LOGO_WIDTH: usize = 16;
 const LOGO_HEIGHT: usize = LOGO.len();
 const WHITE: Color = Color::rgb(255, 255, 255);
 

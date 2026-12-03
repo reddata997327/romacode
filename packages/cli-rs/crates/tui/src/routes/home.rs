@@ -6,11 +6,23 @@ use super::RouteView;
 
 use crate::prelude::*;
 
-pub(crate) const LOGO_LEFT: [&str; 4] =
-    ["                    ", "█▀▀▄ █▀▀█ █▀▄▀▄ ▄▀▀▄", "█___ █__█ █_█_█ █__█", "▀▀▀▀ ▀▀▀▀ ▀_▀_▀ ▀▀▀▀"];
-pub(crate) const LOGO_RIGHT: [&str; 4] =
-    ["             ▄     ", "█▀▀▀ █▀▀█ █▀▀█ █▀▀█", "█___ █__█ █__█ █^^^", "▀▀▀▀ ▀▀▀▀ ▀▀▀▀ ▀▀▀▀"];
-pub(crate) const GO_RIGHT: [&str; 4] = ["    ", "█▀▀█", "█__█", "▀▀▀▀"];
+pub(crate) const LOGO_LEFT: [&str; 6] = [
+    "██████╗  ██████╗ ███╗   ███╗ █████╗ ",
+    "██╔══██╗██╔═══██╗████╗ ████║██╔══██╗",
+    "██████╔╝██║   ██║██╔████╔██║███████║",
+    "██╔══██╗██║   ██║██║╚██╔╝██║██╔══██║",
+    "██║  ██║╚██████╔╝██║ ╚═╝ ██║██║  ██║",
+    "╚═╝  ╚═╝ ╚═════╝ ╚═╝     ╚═╝╚═╝  ╚═╝",
+];
+pub(crate) const LOGO_RIGHT: [&str; 6] = [
+    " ██████╗ ██████╗ ██████╗ ███████╗",
+    "██╔════╝██╔═══██╗██╔══██╗██╔════╝",
+    "██║     ██║   ██║██║  ██║█████╗  ",
+    "██║     ██║   ██║██║  ██║██╔══╝  ",
+    "╚██████╗╚██████╔╝██████╔╝███████╗",
+    " ╚═════╝ ╚═════╝ ╚═════╝ ╚══════╝",
+];
+pub(crate) const GO_RIGHT: [&str; 4] = ["    ", "█▀▀▄", "█▄__", "▀▀▀▀"];
 
 pub struct Home {
     root: View,
@@ -147,7 +159,7 @@ pub(crate) fn paint_logo(app: &App, logo: &View, theme: &Theme, width: u16, heig
         return;
     }
     if width < 44 {
-        LOGO_LEFT[1..].iter().for_each(|left| line(Some(left), None));
+        LOGO_LEFT.iter().for_each(|left| line(Some(left), None));
         LOGO_RIGHT.iter().for_each(|right| line(None, Some(right)));
         return;
     }
