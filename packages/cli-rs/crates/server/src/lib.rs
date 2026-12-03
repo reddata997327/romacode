@@ -339,9 +339,6 @@ impl Bus {
             let _ = g.write_all(line.as_bytes()).and_then(|_| g.flush());
         }
     }
-    fn publish(&self, event: &J) {
-        self.raw(&format!("data: {}\n\n", json::to_string(event)));
-    }
 }
 
 // ---------- builders (api-types shapes) ----------
@@ -611,10 +608,9 @@ fn create_session(app: &Arc<App>, req: &Request) -> Response {
         st.messages.insert(id.clone(), vec![]);
         st.save_sessions(&app.data_dir);
     }
-    app.bus.publish(&o(vec![
-        ("type", s("session.updated")),
-        ("properties", o(vec![("info", ses.clone())])),
-    ]));
+    // The stage-1 stub publishes no session events: V2 event envelopes carry a durable/aggregate
+    // payload this echo server does not model, and one malformed event drops the client's stream.
+    // Clients resync through GET /api/session.
     Response::json(201, json::to_string(&ses))
 }
 
@@ -641,11 +637,6 @@ fn patch_session(app: &Arc<App>, sid: &str, req: &Request) -> Response {
         *ses = set_field(ses, "time", o(vec![("created", n(get_time(ses, "created"))), ("updated", n(now_ms()))]));
         let out = ses.clone();
         st.save_sessions(&app.data_dir);
-        drop(st);
-        app.bus.publish(&o(vec![
-            ("type", s("session.updated")),
-            ("properties", o(vec![("info", out.clone())])),
-        ]));
         return Response::json(200, json::to_string(&out));
     }
     err(404, "session not found")
@@ -681,11 +672,6 @@ fn delete_session(app: &Arc<App>, sid: &str) -> Response {
     if st.sessions.len() == before {
         return err(404, "session not found");
     }
-    drop(st);
-    app.bus.publish(&o(vec![
-        ("type", s("session.deleted")),
-        ("properties", o(vec![("sessionID", s(sid))])),
-    ]));
     Response::json(200, "true".into())
 }
 
@@ -759,14 +745,6 @@ fn post_message(app: &Arc<App>, sid: &str, req: &Request) -> Response {
         }
         st.save_sessions(&app.data_dir);
     }
-    app.bus.publish(&o(vec![
-        ("type", s("message.updated")),
-        ("properties", o(vec![("info", user.clone())])),
-    ]));
-    app.bus.publish(&o(vec![
-        ("type", s("message.updated")),
-        ("properties", o(vec![("info", reply.clone())])),
-    ]));
     Response::json(200, json::to_string(&user))
 }
 
@@ -782,7 +760,17 @@ fn run_sse(app: &Arc<App>, stream: &mut TcpStream) {
         return;
     }
     let arc = app.bus.register(stream);
-    let _ = arc.lock().unwrap().write_all(b"data: {\"type\":\"server.connected\",\"properties\":{}}\n\n");
+    // The first event must decode as the V2 `server.connected` event (`id`/`type`/`data`): the client's
+    // connection drops the stream as malformed otherwise, and reconnects forever.
+    let connected = format!(
+        "data: {}\n\n",
+        json::to_string(&o(vec![
+            ("id", s(&format!("evt_{}", rand_hex(10)))),
+            ("type", s("server.connected")),
+            ("data", J::Obj(vec![])),
+        ]))
+    );
+    let _ = arc.lock().unwrap().write_all(connected.as_bytes());
     // Block until the client goes away; the bus writes from other threads.
     let mut buf = [0u8; 256];
     let mut reader = BufReader::new(stream.try_clone().unwrap());
