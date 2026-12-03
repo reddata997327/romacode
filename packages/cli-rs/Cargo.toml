@@ -44,8 +44,9 @@ romacode-ui = { path = "crates/ui" }
 romacode-util = { path = "crates/util" }
 
 # RomaTui's Rust crates (`packages/rust` of reddata997327/romatui), from the self-hosted rename of OpenTUI v0.9.12.
-# The crate has no native library: script/romatui-native.rs installs the release's, checked against its table; see README.md.
-romatui = { git = "https://github.com/reddata997327/romatui", rev = "85b981a560b9b3a1a778144bd90b62bcf40ff18a", dir = "packages/rust/crates/romatui", features = ["static", "tokio", "tree-sitter"] }
+# The branch vendors the linux-x64 native library (`packages/native/lib/x86_64-linux`), so a plain build links it with
+# no release zip or ROMATUI_LIB_DIR; script/romatui-native.rs installs a release's, checked against its table.
+romatui = { git = "https://github.com/reddata997327/romatui", rev = "881c92cc2936d9c1084c4a0df28e19957e64b907", dir = "packages/rust/crates/romatui", features = ["static", "tokio", "tree-sitter"] }
 
 # Expected third-party crates, declared once so steps rarely edit manifests. A crate takes one with
 # `name.workspace = true` and adds features with `features = [...]`.

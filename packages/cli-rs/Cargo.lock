@@ -1867,7 +1867,7 @@ dependencies = [
 [[package]]
 name = "romatui"
 version = "0.9.12"
-source = "git+https://github.com/reddata997327/romatui?rev=85b981a560b9b3a1a778144bd90b62bcf40ff18a#85b981a560b9b3a1a778144bd90b62bcf40ff18a"
+source = "git+https://github.com/reddata997327/romatui?rev=881c92cc2936d9c1084c4a0df28e19957e64b907#881c92cc2936d9c1084c4a0df28e19957e64b907"
 dependencies = [
  "libc",
  "romatui-sys",
@@ -1884,7 +1884,7 @@ dependencies = [
 [[package]]
 name = "romatui-sys"
 version = "0.9.12"
-source = "git+https://github.com/reddata997327/romatui?rev=85b981a560b9b3a1a778144bd90b62bcf40ff18a#85b981a560b9b3a1a778144bd90b62bcf40ff18a"
+source = "git+https://github.com/reddata997327/romatui?rev=881c92cc2936d9c1084c4a0df28e19957e64b907#881c92cc2936d9c1084c4a0df28e19957e64b907"
 
 [[package]]
 name = "rustc-hash"
