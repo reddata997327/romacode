@@ -18,6 +18,8 @@ set -Eeuo pipefail
 APP_NAME="romacode"             # name of the installed command
 BIN_NAME="romacode-native"      # binary produced by crates/cli (see crates/cli/Cargo.toml)
 PKG_NAME="romacode-cli"         # cargo package that owns that binary
+SERVER_BIN="romacode-server"    # the native server (crates/server), installed beside the client
+SERVER_PKG="romacode-server"    # cargo package that owns the server binary
 MIN_RUSTC="1.99"                # psychoscript 0.1.3 needs rustc 1.99.1 (script feature is on by default)
 
 SCRIPT_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
@@ -67,12 +69,13 @@ TARGET_BIN="$BIN_DIR/$APP_NAME"
 
 # ------------------------------------------------------------- uninstall ----
 if [[ $UNINSTALL -eq 1 ]]; then
-  if [[ -e "$TARGET_BIN" || -L "$TARGET_BIN" ]]; then
-    rm -f -- "$TARGET_BIN"
-    ok "removed $TARGET_BIN"
-  else
-    warn "nothing to remove at $TARGET_BIN"
-  fi
+  for bin in "$TARGET_BIN" "$BIN_DIR/$SERVER_BIN"; do
+    if [[ -e "$bin" || -L "$bin" ]]; then
+      rm -f -- "$bin"
+      ok "removed $bin"
+    fi
+  done
+  [[ -e "$TARGET_BIN" ]] || warn "nothing to remove at $TARGET_BIN"
   exit 0
 fi
 
@@ -228,6 +231,10 @@ if [[ $DO_CLEAN -eq 1 ]]; then
     rm -f -- "$TARGET_BIN"
     ok "removed old $TARGET_BIN"
   fi
+  if [[ -e "$BIN_DIR/$SERVER_BIN" || -L "$BIN_DIR/$SERVER_BIN" ]]; then
+    rm -f -- "$BIN_DIR/$SERVER_BIN"
+    ok "removed old $BIN_DIR/$SERVER_BIN"
+  fi
 else
   info "Skipping clean (--no-clean)"
 fi
@@ -243,7 +250,13 @@ setup_romatui() {
   fi
   local ver platform sha dest cache zip url
   ver="$(sed -n 's/^romatui = .*version = "=\([^"]*\)".*/\1/p' "$WORKSPACE/Cargo.toml" | head -n1)"
-  [[ -n "$ver" ]] || die "cannot read the pinned romatui version from $WORKSPACE/Cargo.toml"
+  if [[ -z "$ver" ]]; then
+    # A git or path pin of romatui brings its own native library: the pinned branch vendors
+    # packages/native/lib/<platform> and romatui-sys's build script falls back to it, so no
+    # release zip is needed.
+    ok "romatui pin is a git/path spec; its vendored native library is used"
+    return 0
+  fi
   case "$(uname -s)-$(uname -m)" in
     Linux-x86_64)          platform="linux-x64" ;;
     Linux-aarch64|Linux-arm64) platform="linux-arm64" ;;
@@ -280,8 +293,8 @@ setup_romatui() {
 setup_romatui
 
 # ----------------------------------------------------------------- build ----
-info "Building $BIN_NAME ($PROFILE), this can take a while"
-BUILD_FLAGS=(-p "$PKG_NAME" --bin "$BIN_NAME")
+info "Building $BIN_NAME and $SERVER_BIN ($PROFILE), this can take a while"
+BUILD_FLAGS=(-p "$PKG_NAME" --bin "$BIN_NAME" -p "$SERVER_PKG" --bin "$SERVER_BIN")
 [[ "$PROFILE" == "release" ]] && BUILD_FLAGS+=(--release)
 [[ -f "$WORKSPACE/Cargo.lock" ]] && BUILD_FLAGS+=(--locked)
 (cd "$WORKSPACE" && cargo build "${BUILD_FLAGS[@]}")
@@ -289,18 +302,28 @@ BUILD_FLAGS=(-p "$PKG_NAME" --bin "$BIN_NAME")
 BUILT="$WORKSPACE/target/$PROFILE/$BIN_NAME"
 [[ -x "$BUILT" ]] || die "build finished but $BUILT was not produced"
 ok "built $BUILT"
+BUILT_SERVER="$WORKSPACE/target/$PROFILE/$SERVER_BIN"
+[[ -x "$BUILT_SERVER" ]] || die "build finished but $BUILT_SERVER was not produced"
+ok "built $BUILT_SERVER"
 
 # --------------------------------------------------------------- install ----
-info "Installing to $TARGET_BIN"
+info "Installing to $TARGET_BIN (and $SERVER_BIN beside it, so the client finds its server)"
 mkdir -p -- "$BIN_DIR"
 install -m 0755 "$BUILT" "$TARGET_BIN"
 ok "installed $TARGET_BIN"
+install -m 0755 "$BUILT_SERVER" "$BIN_DIR/$SERVER_BIN"
+ok "installed $BIN_DIR/$SERVER_BIN"
 
 # ---------------------------------------------------------------- verify ----
 if "$TARGET_BIN" --version >/dev/null 2>&1; then
   ok "$("$TARGET_BIN" --version 2>&1 | head -n1)"
 else
   warn "installed, but '$APP_NAME --version' did not run cleanly"
+fi
+if "$BIN_DIR/$SERVER_BIN" --version >/dev/null 2>&1; then
+  ok "$("$BIN_DIR/$SERVER_BIN" --version 2>&1 | head -n1)"
+else
+  warn "installed, but '$SERVER_BIN --version' did not run cleanly"
 fi
 
 case ":$PATH:" in
