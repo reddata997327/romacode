@@ -61,7 +61,7 @@ const DEFAULT_NOW = Date.UTC(2026, 5, 17, 6)
 // Read only: each side gets a copy.
 const GRAMMAR_CACHE =
   process.env.PARITY_GRAMMAR_CACHE ??
-  path.join(process.env.XDG_DATA_HOME ?? path.join(homedir(), ".local/share"), "opentui", "tree-sitter")
+  path.join(process.env.XDG_DATA_HOME ?? path.join(homedir(), ".local/share"), "romatui", "tree-sitter")
 const SANDBOX_MASK = { line: "romacode-parity-[A-Za-z0-9]{6}", reason: "the sandbox name is random" }
 
 const children = new Set<{ kill(signal?: number): void }>()

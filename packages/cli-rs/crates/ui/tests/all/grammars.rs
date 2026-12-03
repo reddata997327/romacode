@@ -1,8 +1,8 @@
 use romacode_parity::{Fixture, compare, fixtures_dir};
 use romacode_ui::code;
 use romacode_ui::theme::{Catalog, ThemeMode};
-use opentui::prelude::*;
-use opentui::testing::TestApp;
+use romatui::prelude::*;
+use romatui::testing::TestApp;
 
 const CORPUS: &str = include_str!("../../../../parity/fixtures/U.4b/corpus.json");
 
@@ -14,10 +14,10 @@ fn default_grammars_match_typescript() {
     let mut failed = Vec::new();
     for (filetype, source) in &corpus {
         let options = AppOptions {
-            theme: opentui::theme::Theme {
+            theme: romatui::theme::Theme {
                 background: theme.background.base,
                 foreground: Color::WHITE,
-                ..opentui::theme::Theme::default()
+                ..romatui::theme::Theme::default()
             },
             light_theme: None,
             ..AppOptions::default()

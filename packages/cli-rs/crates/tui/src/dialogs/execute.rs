@@ -5,10 +5,10 @@ use std::sync::Arc;
 use romacode_api::generated::{SessionMessageAssistantTool, SessionMessageAssistantToolState, ToolContent};
 use romacode_ui::dialog::{DIALOG_INSET, DialogCx, FooterAction, FooterProps, footer};
 use romacode_ui::tool_info::tool_display_metadata;
-use opentui::syntax::SyntaxTheme;
+use romatui::syntax::SyntaxTheme;
 
 use romacode_ui::locale::duration;
-use opentui::input::strip_ansi_sequences;
+use romatui::input::strip_ansi_sequences;
 
 use crate::prelude::*;
 

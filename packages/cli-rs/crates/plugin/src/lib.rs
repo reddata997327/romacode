@@ -58,9 +58,9 @@ use romacode_ui::dialog::DialogKeymap;
 use romacode_ui::keymap::{Bind, Slash, TuiCommand};
 use romacode_ui::markdown::{CodeBlockDraws, CodeBlockRenderers};
 use romacode_ui::theme::Theme;
-use opentui::keymap::{Condition, Disposer};
-use opentui::prelude::*;
-use opentui::widget::CodeBlock;
+use romatui::keymap::{Condition, Disposer};
+use romatui::prelude::*;
+use romatui::widget::CodeBlock;
 
 /// Whether a switch such as `ROMACODE_PLUGIN_JS` or `ROMACODE_PLUGIN_SCRIPT`, as `value`,
 /// turns its plugins off: `0`, `false` or `off`, in any case. Unset, empty or anything else leaves them on.
@@ -209,7 +209,7 @@ pub trait Host: 'static {
     }
     /// Sets the terminal title ([`abi::Host::set_title`]). Called outside every plugin callback.
     fn set_title(&self, title: &str) {
-        // A title OpenTUI refuses would end the app.
+        // A title RomaTui refuses would end the app.
         self.app().set_title(&romacode_ui::terminal_title(title));
     }
     /// Selects theme `name`, once [`Staged::theme_known`] allowed it ([`abi::Host::set_theme`]). Called outside every plugin
@@ -225,7 +225,7 @@ pub trait Host: 'static {
         None
     }
     /// The widget of an [`abi::Node::Markdown`]. By default, Markdown in the page theme without plugin fences.
-    fn markdown(&self, text: &str) -> opentui::widget::Markdown {
+    fn markdown(&self, text: &str) -> romatui::widget::Markdown {
         let theme = self.theme();
         let syntax = romacode_ui::code::syntax_theme(&theme);
         let renderers = CodeBlockRenderers::default();
@@ -2007,7 +2007,7 @@ pub(crate) fn defer(host: &Weak<dyn Host>, effect: impl FnOnce(&dyn Host) + 'sta
 
 /// Runs the plugins' waiting effects now, in order, with those they queue in turn. The host calls it as it routes a
 /// message that runs plugin code or navigates (a store signal, a plugin's wake), outside every plugin callback and
-/// borrow, so such a message never overtakes what a plugin asked for while handling the one before it (an OpenTUI
+/// borrow, so such a message never overtakes what a plugin asked for while handling the one before it (an RomaTui
 /// batch of messages runs before its deferred work).
 pub fn flush() {
     if FLUSHING.with(|flushing| flushing.replace(true)) {
@@ -2389,8 +2389,8 @@ struct Registration {
     /// A call of the activation that panicked, if one did.
     failure: Option<ErrorFn>,
     /// The plugin's owner in the slot tree, once it claims, and its claims there.
-    slots: Option<opentui::slot::Owner<SlotInput, Box<dyn Claimed>>>,
-    claims: Vec<opentui::slot::ClaimId>,
+    slots: Option<romatui::slot::Owner<SlotInput, Box<dyn Claimed>>>,
+    claims: Vec<romatui::slot::ClaimId>,
     routes: Vec<(String, RouteRender)>,
     /// The panel surfaces, each mounting into the panel the host shows.
     panels: Vec<(String, PanelRender)>,
@@ -3261,11 +3261,11 @@ impl RouteMount {
     }
 }
 
-type Slots = opentui::slot::Tree<SlotInput, Box<dyn Claimed>>;
+type Slots = romatui::slot::Tree<SlotInput, Box<dyn Claimed>>;
 /// The slot a claim renders into, which its mount keeps to nest slots inside it.
-pub(crate) type WeakSlot = opentui::slot::WeakSlot<SlotInput, Box<dyn Claimed>>;
+pub(crate) type WeakSlot = romatui::slot::WeakSlot<SlotInput, Box<dyn Claimed>>;
 
-impl opentui::slot::Mount<SlotInput> for Box<dyn Claimed> {
+impl romatui::slot::Mount<SlotInput> for Box<dyn Claimed> {
     fn root(&self) -> AnyWidget {
         Claimed::root(&**self).as_any()
     }
@@ -3278,22 +3278,22 @@ impl opentui::slot::Mount<SlotInput> for Box<dyn Claimed> {
 /// A mounted slot: a widget with no box of its own. The owner of the slot puts it in a parent and syncs it with each
 /// change batch; its path stays mounted while the widget lives.
 #[derive(Clone)]
-pub struct SlotMount(opentui::slot::Slot<SlotInput, Box<dyn Claimed>>);
+pub struct SlotMount(romatui::slot::Slot<SlotInput, Box<dyn Claimed>>);
 
 impl Widget for SlotMount {
-    fn element(&self) -> &opentui::widget::Element {
+    fn element(&self) -> &romatui::widget::Element {
         self.0.element()
     }
 }
 
 impl SlotMount {
     /// The host's own widgets, which a claim that replaces the slot takes the place of.
-    pub fn content(&self) -> &opentui::widget::Fragment {
+    pub fn content(&self) -> &romatui::widget::Fragment {
         self.0.content()
     }
 
     /// Mounts slot `path` inside this one, whose path it extends.
-    pub fn mount(&self, path: &str, input: &SlotInput) -> Result<SlotMount, opentui::slot::MountError> {
+    pub fn mount(&self, path: &str, input: &SlotInput) -> Result<SlotMount, romatui::slot::MountError> {
         self.0.mount(path, input.clone()).map(SlotMount)
     }
 

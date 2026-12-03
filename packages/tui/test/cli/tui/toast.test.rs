@@ -3,8 +3,8 @@
 
 // Original imports (mapped to crate modules):
 //   import { expect, test } from "bun:test"
-//   import { EmbeddedTerminalRenderable } from "@opentui/core"
-//   import { extend, testRender } from "@opentui/solid"
+//   import { EmbeddedTerminalRenderable } from "@romatui/core"
+//   import { extend, testRender } from "@romatui/solid"
 //   import { onMount } from "solid-js"
 //   import { ConfigProvider } from "../../../src/config"
 //   import { ThemeProvider } from "../../../src/context/theme"
@@ -16,7 +16,7 @@
 
 
 // ---- remaining module content (verbatim from the TypeScript original) ----
-const _MODULE_REMAINDER: &str = r#"/** @jsxImportSource @opentui/solid */
+const _MODULE_REMAINDER: &str = r#"/** @jsxImportSource @romatui/solid */
 
 
 

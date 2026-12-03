@@ -2,7 +2,7 @@
 //! Same module identity, names and responsibilities; Rust semantics.
 
 // Original imports (mapped to crate modules):
-//   import type { RGBA } from "@opentui/core"
+//   import type { RGBA } from "@romatui/core"
 //   import { createMemo } from "solid-js"
 //   import { stringWidth } from "../util/string-width"
 

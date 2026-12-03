@@ -1,8 +1,8 @@
 //! The P-COMP cell fixture format, shared with `parity/lib/cells.ts`, which documents it. Parsing accepts what
 //! the TypeScript writer emits, and [`Fixture::to_json`] writes the same bytes for the same cells.
 
-use opentui::native::{Capture, Cell};
-use opentui::style::{Attributes, Color, Intent};
+use romatui::native::{Capture, Cell};
+use romatui::style::{Attributes, Color, Intent};
 use serde::Deserialize;
 use std::collections::HashMap;
 use std::fmt::Write;
@@ -159,11 +159,11 @@ fn parse_color(text: &str) -> Result<Color, String> {
     let digits = rgba.strip_prefix('#').filter(|digits| digits.len() == 8).ok_or_else(error)?;
     let value = u32::from_str_radix(digits, 16).map_err(|_| error())?;
     let [r, g, b, a] = value.to_be_bytes().map(u16::from);
-    let shift = opentui::sys::OT_COLOR_META_SHIFT;
+    let shift = romatui::sys::OT_COLOR_META_SHIFT;
     let (slot, intent) = match intent {
-        None => (0, opentui::sys::OT_COLOR_RGB),
-        Some("default") => (0, opentui::sys::OT_COLOR_DEFAULT),
-        Some(slot) => (slot.parse::<u8>().map_err(|_| error())?, opentui::sys::OT_COLOR_INDEXED),
+        None => (0, romatui::sys::OT_COLOR_RGB),
+        Some("default") => (0, romatui::sys::OT_COLOR_DEFAULT),
+        Some(slot) => (slot.parse::<u8>().map_err(|_| error())?, romatui::sys::OT_COLOR_INDEXED),
     };
     Ok(Color::from_raw([r | (u16::from(slot) << shift), g | ((intent as u16) << shift), b, a]))
 }

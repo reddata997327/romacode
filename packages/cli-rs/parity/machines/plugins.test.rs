@@ -2,7 +2,7 @@
 //! Same module identity, names and responsibilities; Rust semantics.
 
 // Original imports (mapped to crate modules):
-//   import { CodeRenderable, InputRenderable, type Renderable } from "@opentui/core"
+//   import { CodeRenderable, InputRenderable, type Renderable } from "@romatui/core"
 //   import { expect, test } from "bun:test"
 //   import { existsSync } from "node:fs"
 //   import { mkdir, symlink } from "node:fs/promises"

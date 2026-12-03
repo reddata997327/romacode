@@ -1,6 +1,6 @@
 use crate::dialog::{DialogCx, DialogOptions, Dialogs, FooterAction, FooterProps, HeaderProps, header, layout};
 use crate::keymap::{COMMAND_PALETTE_COMMAND, KeymapLayer, TuiCommand};
-use opentui::prelude::*;
+use romatui::prelude::*;
 use std::rc::Rc;
 
 /// `DialogHelp`: names the palette's shortcut; Enter and Escape close it.

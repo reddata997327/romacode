@@ -3,7 +3,7 @@
 
 // Original imports (mapped to crate modules):
 //   import { describe, expect, test } from "bun:test"
-//   import { InputRenderable, RGBA, TextareaRenderable, type TextChunk } from "@opentui/core"
+//   import { InputRenderable, RGBA, TextareaRenderable, type TextChunk } from "@romatui/core"
 //   import type { SessionMessageInfo } from "@romacode/client"
 //   import {
 //   import type { SessionRow } from "../src/routes/session/rows"

@@ -7,7 +7,7 @@ use std::time::Duration;
 
 use romacode_local::cli_config::{Grouping, Info, Session, Verbosity};
 use romacode_tui::{Deps, Route};
-use opentui::widget::Widget;
+use romatui::widget::Widget;
 use serde_json::{Value, json};
 
 /// Serves the same messages for every session, newest page first, `limit` at a time, with a cursor that

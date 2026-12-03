@@ -577,7 +577,7 @@ pub(crate) fn focus_session(tui: &Tui) {
 fn install_commands(tui: &Rc<Tui>) {
     let weak = tui.weak();
     let run = |focus: fn(&SessionState, &Tui)| {
-        bind!(weak, |tui, _: Option<&str>, _: Option<&opentui::input::KeyEvent>| {
+        bind!(weak, |tui, _: Option<&str>, _: Option<&romatui::input::KeyEvent>| {
             if let Some(session) = tui.frame.session() {
                 focus(&session, &tui);
             }

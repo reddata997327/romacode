@@ -101,7 +101,7 @@ const _MODULE_REMAINDER: &str = r#"// The product list styles (product-list.css)
 const projectLines: Record<string, string> = {
   Romacode: "The open source coding agent.",
   SST: "Build full-stack apps on your own infrastructure.",
-  OpenTUI: "A library to build terminal user interfaces.",
+  RomaTui: "A library to build terminal user interfaces.",
   "Models.dev": "An open source database of AI models.",
   Hex: "Local voice dictation for Mac, Windows and Linux.",
   OpenTunnel: "Encrypted public URLs for apps on your machine.",

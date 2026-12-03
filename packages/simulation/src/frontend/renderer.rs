@@ -2,8 +2,8 @@
 //! Same module identity, names and responsibilities; Rust semantics.
 
 // Original imports (mapped to crate modules):
-//   import type { CliRenderer, CliRendererConfig } from "@opentui/core"
-//   import { createTestRenderer, type TestRendererSetup } from "@opentui/core/testing"
+//   import type { CliRenderer, CliRendererConfig } from "@romatui/core"
+//   import { createTestRenderer, type TestRendererSetup } from "@romatui/core/testing"
 //   import { Writable } from "node:stream"
 //   import { Effect } from "effect"
 //   import { Timeline, type Pointer } from "../recording"

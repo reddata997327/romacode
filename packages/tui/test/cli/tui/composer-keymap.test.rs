@@ -2,7 +2,7 @@
 //! Same module identity, names and responsibilities; Rust semantics.
 
 // Original imports (mapped to crate modules):
-//   import { testRender } from "@opentui/solid"
+//   import { testRender } from "@romatui/solid"
 //   import { afterAll, expect, test } from "bun:test"
 //   import { createSignal, onMount, Show } from "solid-js"
 //   import { ConfigProvider } from "../../../src/config"
@@ -27,7 +27,7 @@
 
 
 // ---- remaining module content (verbatim from the TypeScript original) ----
-const _MODULE_REMAINDER: &str = r#"/** @jsxImportSource @opentui/solid */
+const _MODULE_REMAINDER: &str = r#"/** @jsxImportSource @romatui/solid */
 
 
 

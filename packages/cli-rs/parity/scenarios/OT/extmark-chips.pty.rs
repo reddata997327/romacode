@@ -10,7 +10,7 @@
 
 // ---- remaining module content (verbatim from the TypeScript original) ----
 const _MODULE_REMAINDER: &str = r#"// Two `[Image 1]` labels with the space between them deleted. From the end of the second, Left skips only the second
-// label; from the line start, two Rights skip only the first (OpenTUI #2104, on both sides since 0.9.4). A typed key
+// label; from the line start, two Rights skip only the first (RomaTui #2104, on both sides since 0.9.4). A typed key
 // shows where the cursor is.
 
 

@@ -14,7 +14,7 @@ base64.workspace = true
 log.workspace = true
 romacode-api-types.workspace = true
 romacode-util.workspace = true
-opentui.workspace = true
+romatui.workspace = true
 serde.workspace = true
 serde_json.workspace = true
 # Only for its re-exported synchronous `tungstenite`; the endpoint runs on plain threads.

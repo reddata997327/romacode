@@ -2,8 +2,8 @@
 //! Same module identity, names and responsibilities; Rust semantics.
 
 // Original imports (mapped to crate modules):
-//   import { RGBA, type OptimizedBuffer, type RenderContext, type TextOptions } from "@opentui/core"
-//   import { extend, type JSX } from "@opentui/solid"
+//   import { RGBA, type OptimizedBuffer, type RenderContext, type TextOptions } from "@romatui/core"
+//   import { extend, type JSX } from "@romatui/solid"
 //   import { splitProps } from "solid-js"
 //   import { MaskedTextRenderable } from "./masked-text"
 //   import { coast, intensityAt } from "./tab-pulse"
@@ -62,8 +62,8 @@ class ShimmerTextRenderable extends MaskedTextRenderable {
 
 extend({ shimmer_text: ShimmerTextRenderable })
 
-declare module "@opentui/solid" {
-  interface OpenTUIComponents {
+declare module "@romatui/solid" {
+  interface RomaTuiComponents {
     shimmer_text: typeof ShimmerTextRenderable
   }
 }

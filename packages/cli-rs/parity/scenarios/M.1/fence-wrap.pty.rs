@@ -10,7 +10,7 @@
 
 // ---- remaining module content (verbatim from the TypeScript original) ----
 const _MODULE_REMAINDER: &str = r#"// Mini replays an answer with a fence that holds one shell line wider than the terminal, at the top level and in a
-// list item. Both clients wrap the line by word inside the fence (Core's default `wrapMode: "word"`, OpenTUI #2089
+// list item. Both clients wrap the line by word inside the fence (Core's default `wrapMode: "word"`, RomaTui #2089
 // in Rust).
 
 

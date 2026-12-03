@@ -3,8 +3,8 @@
 
 // Original imports (mapped to crate modules):
 //   import { expect, test } from "bun:test"
-//   import { EmbeddedTerminalRenderable } from "@opentui/core"
-//   import { createTestRenderer } from "@opentui/core/testing"
+//   import { EmbeddedTerminalRenderable } from "@romatui/core"
+//   import { createTestRenderer } from "@romatui/core/testing"
 //   import type { ServerWebSocket } from "bun"
 //   import { Effect, FileSystem } from "effect"
 //   import { Global } from "@romacode/util/global"

@@ -3,7 +3,7 @@
 
 // Original imports (mapped to crate modules):
 //   import { Plugin } from "@romacode/plugin/tui"
-//   import { BoxRenderable, TextRenderable } from "@opentui/core"
+//   import { BoxRenderable, TextRenderable } from "@romatui/core"
 
 #![allow(dead_code, unused_variables, unused_imports, non_upper_case_globals, non_snake_case)]
 

@@ -12,7 +12,7 @@ use romacode_plugin::abi::interact::{
 use romacode_plugin::abi::{self, v2};
 use romacode_plugin::interact;
 use romacode_tui::Deps;
-use opentui::input::{Event as Input, KeyCode, KeyEvent, Modifiers, MouseButton, MouseEventKind};
+use romatui::input::{Event as Input, KeyCode, KeyEvent, Modifiers, MouseButton, MouseEventKind};
 
 pub const ID: &str = "test.input";
 
@@ -819,7 +819,7 @@ fn pointer_events_carry_the_cell_and_a_consumed_press_captures_the_drag() {
     assert!(log.contains(&"side: hover a true [-]".to_owned()), "{log:?}");
     let capture = harness.app.render();
     let cell = capture.cell(u32::from(x), u32::from(y)).unwrap();
-    assert_eq!(cell.bg, opentui::style::Color::rgb(255, 0, 0));
+    assert_eq!(cell.bg, romatui::style::Color::rgb(255, 0, 0));
 }
 
 #[test]
@@ -1170,7 +1170,7 @@ fn a_drop_from_another_mount_of_the_plugin_says_where_it_started() {
 }
 
 fn composer_at(harness: &Harness) -> (u16, u16) {
-    let rect = harness.tui.textarea.borrow().as_ref().map(opentui::prelude::Widget::rect).unwrap();
+    let rect = harness.tui.textarea.borrow().as_ref().map(romatui::prelude::Widget::rect).unwrap();
     (rect.screen_x as u16 + 1, rect.screen_y as u16)
 }
 

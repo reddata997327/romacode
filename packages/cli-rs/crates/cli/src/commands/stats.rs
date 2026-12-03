@@ -116,9 +116,9 @@ fn columns() -> Option<usize> {
     }
     #[cfg(unix)]
     let columns = rustix::termios::tcgetwinsize(&stdout).ok().map(|size| size.ws_col);
-    // The console window's width; OpenTUI reports 80 for a zero width.
+    // The console window's width; RomaTui reports 80 for a zero width.
     #[cfg(not(unix))]
-    let columns = opentui::term::size().ok().map(|size| size.0);
+    let columns = romatui::term::size().ok().map(|size| size.0);
     columns.map(usize::from).filter(|columns| *columns > 0)
 }
 

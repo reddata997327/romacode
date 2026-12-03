@@ -7,8 +7,8 @@
 //! are ported exactly.
 //!
 // Original imports (mapped to crate modules):
-//   import { CliRenderEvents, TextAttributes, type Renderable } from "@opentui/core"
-//   import { TimeToFirstDraw, useRenderer, useTerminalDimensions } from "@opentui/solid"
+//   import { CliRenderEvents, TextAttributes, type Renderable } from "@romatui/core"
+//   import { TimeToFirstDraw, useRenderer, useTerminalDimensions } from "@romatui/solid"
 //   import { open } from "node:fs/promises"
 //   import { tmpdir } from "node:os"
 //   import path from "node:path"

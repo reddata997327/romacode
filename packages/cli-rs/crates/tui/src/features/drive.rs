@@ -2,19 +2,19 @@
 
 use crate::app::{Launch, Tui};
 use romacode_drive::Manifest;
-use opentui::app::HeadlessOptions;
-use opentui::{App, AppOptions};
+use romatui::app::HeadlessOptions;
+use romatui::{App, AppOptions};
 use std::net::SocketAddr;
 use std::path::Path;
 use std::rc::Rc;
 
-pub fn manifest() -> Option<opentui::Result<Manifest>> {
+pub fn manifest() -> Option<romatui::Result<Manifest>> {
     romacode_drive::manifest::resolve(|name| std::env::var(name).ok())
-        .map(|manifest| manifest.map_err(opentui::Error::other))
+        .map(|manifest| manifest.map_err(romatui::Error::other))
 }
 
 /// Serve the headless TUI at the manifest viewport, defaulting to 100 by 40, until it quits.
-pub fn run(manifest: Manifest, options: AppOptions, launch: Launch) -> opentui::Result<()> {
+pub fn run(manifest: Manifest, options: AppOptions, launch: Launch) -> romatui::Result<()> {
     let (width, height) = manifest.viewport.unwrap_or((100, 40));
     let app = App::headless(HeadlessOptions {
         width,

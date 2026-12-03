@@ -3,7 +3,7 @@
 
 // Original imports (mapped to crate modules):
 //   import { expect, test } from "bun:test"
-//   import { InputRenderable, TextareaRenderable } from "@opentui/core"
+//   import { InputRenderable, TextareaRenderable } from "@romatui/core"
 //   import path from "node:path"
 //   import { takeDraft } from "../../src/component/prompt/draft-stash"
 //   import { createAppFixture } from "../fixture/app"

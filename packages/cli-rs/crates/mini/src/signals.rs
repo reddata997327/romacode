@@ -4,7 +4,7 @@ use std::path::{Path, PathBuf};
 use std::sync::{Arc, Mutex};
 
 use romacode_util::time;
-use opentui::prelude::*;
+use romatui::prelude::*;
 use serde_json::{Value, json};
 
 /// `ROMACODE_SHOW_TTFD` is `1` or `true`, in any case.

@@ -2,7 +2,7 @@
 //! Same module identity, names and responsibilities; Rust semantics.
 
 // Original imports (mapped to crate modules):
-//   import { RGBA } from "@opentui/core"
+//   import { RGBA } from "@romatui/core"
 //   import { oklchToHex } from "./color.js"
 //   import type { HueDefinition, Mode, ModeDefinition, ThemeDefinition, ThemeDocument } from "./index.js"
 //   import { HueStep } from "./schema.js"

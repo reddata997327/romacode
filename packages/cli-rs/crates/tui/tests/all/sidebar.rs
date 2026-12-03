@@ -6,7 +6,7 @@ use std::sync::Arc;
 
 use romacode_plugin::{Host, SlotInput, slot};
 use romacode_tui::{Deps, Route};
-use opentui::prelude::*;
+use romatui::prelude::*;
 use serde_json::{Value, json};
 
 /// Three servers, so the list folds; `linear` failed.

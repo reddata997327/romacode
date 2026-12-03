@@ -10,8 +10,8 @@ use romacode_local::cli_config::{CliConfig, Info};
 use romacode_tui::app::Roots;
 use romacode_tui::features::links::testing;
 use romacode_tui::{Deps, Route, Tui};
-use opentui::prelude::*;
-use opentui::testing::TestApp;
+use romatui::prelude::*;
+use romatui::testing::TestApp;
 use serde_json::{Value, json};
 
 fn keybinds() -> Value {
@@ -213,7 +213,7 @@ fn ctrl_y_in_the_console_copies_its_selection() {
     let capture = testing::capture();
     let app = TestApp::new(100, 30);
     let tui = mount(&app, select(), None);
-    app.app().console().log(opentui::console::LogLevel::Info, "hello from the console");
+    app.app().console().log(romatui::console::LogLevel::Info, "hello from the console");
     tui.keymap.dispatch("app.console", None);
     assert!(app.app().console().is_visible());
     let (x, y) = find(&app, "hello from the console");

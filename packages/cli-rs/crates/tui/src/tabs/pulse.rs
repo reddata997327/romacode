@@ -3,7 +3,7 @@
 use std::time::Duration;
 
 use romacode_ui::motion::{clamp, coast, intensity_at, smootherstep};
-use opentui::prelude::Color;
+use romatui::prelude::Color;
 
 const RUN_DURATION: f64 = 2_800.0;
 const RUN_ATTACK: f64 = 450.0;
@@ -232,7 +232,7 @@ impl Pulse {
         }
     }
 
-    /// A pulse as `<tab_pulse>` mounts it: OpenTUI's Solid reconciler constructs the renderable with defaults
+    /// A pulse as `<tab_pulse>` mounts it: RomaTui's Solid reconciler constructs the renderable with defaults
     /// and applies `enabled` and the inputs through their setters, so a tab that is already busy flashes and
     /// a glow ignites. Without this, the flash of a new session's tab waits for the turn to end.
     pub fn mount(enabled: bool, input: Input) -> Self {

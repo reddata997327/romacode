@@ -6,7 +6,7 @@ use romacode_plugin::abi::interact::Interact;
 use romacode_plugin::abi::v2::{self, ContentRef, DiffView, Edge, Fit, Geometry, LayoutReply, ListItem, Node, Source};
 use romacode_plugin::abi::{Click, Edges, Justify, Layout, Rgba, Span, Width, Wrap};
 use romacode_ui::theme::tint;
-use opentui::style::Color;
+use romatui::style::Color;
 
 use super::tree;
 use super::viewer::{File, Load, Mode, Preview, Viewer, is_image};
@@ -323,7 +323,7 @@ fn body(cx: &mut v2::View<'_>, contents: &mut super::viewer::Contents, file: usi
         return Node::diff(Source::Content(handle))
             .with_id(format!("d:{}", entry.file))
             .view(view)
-            .maybe(opentui::syntax::filetype_for_path(&entry.file), Node::filetype)
+            .maybe(romatui::syntax::filetype_for_path(&entry.file), Node::filetype)
             .hunks("hunk")
             .wrap(Wrap::Char)
             .diff_padding(u16::from(shape.compact));

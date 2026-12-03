@@ -64,7 +64,7 @@ pub fn write(tui: &Tui, text: &str) -> bool {
 }
 
 pub fn put(app: &App, text: &str) -> bool {
-    // OpenTUI rejects NUL before any destination; host clipboard text cannot hold it.
+    // RomaTui rejects NUL before any destination; host clipboard text cannot hold it.
     let text = text.replace('\0', "");
     match crate::features::links::testing::sink() {
         Some(sink) => {

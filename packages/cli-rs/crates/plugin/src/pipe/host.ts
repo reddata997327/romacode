@@ -30,12 +30,12 @@ const confined = new Set<string>()
 // Bun.resolveSync reenters onResolve; the nested call must use Bun's resolver.
 let resolving = false
 const OUTSIDE = "is outside the plugin's approved files"
-const RUNTIME = "opentui:runtime-module:"
+const RUNTIME = "romatui:runtime-module:"
 
 runtime({
   name: "romacode-compat",
   setup(build) {
-    // Register the encoded and literal forms of OpenTUI runtime-module specifiers.
+    // Register the encoded and literal forms of RomaTui runtime-module specifiers.
     for (const [name, exports] of Object.entries(modules)) {
       const ids = new Set([name, RUNTIME + encodeURIComponent(name), RUNTIME + name])
       for (const id of ids) build.module(id, () => ({ exports, loader: "object" }))

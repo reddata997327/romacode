@@ -4,7 +4,7 @@
 // Original imports (mapped to crate modules):
 //   import { ensurePluginRuntime, provides } from "@romacode/plugin/runtime"
 //   import { Plugin, PluginContextProvider, usePlugin } from "@romacode/plugin/tui"
-//   import { ensureRuntimePluginSupport } from "@opentui/solid/runtime-plugin-support/configure"
+//   import { ensureRuntimePluginSupport } from "@romatui/solid/runtime-plugin-support/configure"
 
 #![allow(dead_code, unused_variables, unused_imports, non_upper_case_globals, non_snake_case)]
 

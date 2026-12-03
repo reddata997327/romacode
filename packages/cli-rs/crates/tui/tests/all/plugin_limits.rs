@@ -129,7 +129,7 @@ fn settle(harness: &Harness) {
 }
 
 /// Opens the route afresh on `subject`: a new mount, whose first view returns it.
-fn show(harness: &Harness, subject: Subject) -> opentui::native::Capture {
+fn show(harness: &Harness, subject: Subject) -> romatui::native::Capture {
     SUBJECT.with(|slot| *slot.borrow_mut() = subject);
     harness.tui.navigate(Route::Home);
     settle(harness);
@@ -650,16 +650,16 @@ fn picture(bytes: Vec<u8>) -> Subject {
     })
 }
 
-/// The cells OpenTUI draws for `bytes` decoded in the frame, in an image view of 16 by 8 cells at the top left.
-fn drawn_in_the_frame(bytes: &[u8]) -> Vec<opentui::native::Cell> {
-    use opentui::prelude::*;
-    let app = opentui::testing::TestApp::new(16, 8);
-    let view = opentui::widget::ImageView::new(&app).load(bytes).unwrap().width(16).height(8);
+/// The cells RomaTui draws for `bytes` decoded in the frame, in an image view of 16 by 8 cells at the top left.
+fn drawn_in_the_frame(bytes: &[u8]) -> Vec<romatui::native::Cell> {
+    use romatui::prelude::*;
+    let app = romatui::testing::TestApp::new(16, 8);
+    let view = romatui::widget::ImageView::new(&app).load(bytes).unwrap().width(16).height(8);
     app.root().add(&view);
     app.render().cells
 }
 
-fn corner(frame: &opentui::native::Capture) -> Vec<opentui::native::Cell> {
+fn corner(frame: &romatui::native::Capture) -> Vec<romatui::native::Cell> {
     (0..8).flat_map(|y| (0..16).map(move |x| (x, y))).map(|(x, y)| frame.cell(x, y).unwrap().clone()).collect()
 }
 
@@ -674,7 +674,7 @@ fn images_decode_on_a_worker_within_their_limits() {
     let before = reconcile::work();
     show(&harness, picture(bytes));
     let decoded = harness.app.wait_until(Duration::from_secs(10), || corner(&harness.app.render()) == expected);
-    assert!(decoded, "the image never showed as OpenTUI draws it\n{}", harness.app.render().text());
+    assert!(decoded, "the image never showed as RomaTui draws it\n{}", harness.app.render().text());
     assert_eq!(reconcile::work().since(before).parses, 1, "one decode");
     assert_eq!(limits::held(ID).images, 16 * 16 * 4, "the decoded bytes are held");
     // Two images of 16 by 16 are twice what the plugin may hold decoded: the second is over.
@@ -735,7 +735,7 @@ fn rust_lines(lines: usize) -> String {
     (0..lines).map(|line| format!("    let value_{line} = compute({line}, \"text\") + {line};\n")).collect()
 }
 
-fn show_in(harness: &Harness, command: &str, subject: Subject) -> opentui::native::Capture {
+fn show_in(harness: &Harness, command: &str, subject: Subject) -> romatui::native::Capture {
     SUBJECT.with(|slot| *slot.borrow_mut() = subject);
     harness.tui.keymap.dispatch("limits.close", None);
     settle(harness);
@@ -825,7 +825,7 @@ fn a_tree_at_the_clients_limits_renders() {
 }
 
 /// Paints frames until no revision or list item waits for a frame's rows, and returns the last.
-fn caught_up(harness: &Harness) -> opentui::native::Capture {
+fn caught_up(harness: &Harness) -> romatui::native::Capture {
     for _ in 0..100 {
         let before = reconcile::work().deferred;
         let frame = harness.app.render();
@@ -1043,7 +1043,7 @@ fn a_kept_placeholder_that_fits_now_is_asked_for_again() {
     assert!(frame.cells == twin.cells, "not the twin's frame\n{}\n---\n{}", frame.text(), twin.text());
 }
 
-fn revisions(harness: &Harness, limits: Limits, phases: Subject) -> (opentui::native::Capture, u64, u64) {
+fn revisions(harness: &Harness, limits: Limits, phases: Subject) -> (romatui::native::Capture, u64, u64) {
     let _limits = limits::set(limits);
     PHASE.with(|phase| phase.set(0));
     show(harness, phases);
@@ -1069,7 +1069,7 @@ fn a_keep_is_admitted_as_the_subtree_it_stands_for() {
         let _limits = support::unlimited();
         show(&harness, subject)
     };
-    let same = |name: &str, frame: &opentui::native::Capture, twin: opentui::native::Capture| {
+    let same = |name: &str, frame: &romatui::native::Capture, twin: romatui::native::Capture| {
         assert!(frame.cells == twin.cells, "{name}\n{}\n---\n{}", frame.text(), twin.text());
     };
     let (frame, views, placeholders) = revisions(
@@ -1411,14 +1411,14 @@ fn what_a_mount_holds_goes_and_its_host_work_is_timed() {
     show(&harness, subject(move |_| items()));
     caught_up(&harness);
     let before = monitor.host_time(ID);
-    let wheel = opentui::prelude::MouseEvent {
-        kind: opentui::prelude::MouseEventKind::ScrollDown,
+    let wheel = romatui::prelude::MouseEvent {
+        kind: romatui::prelude::MouseEventKind::ScrollDown,
         x: 2,
         y: 2,
-        modifiers: opentui::prelude::Modifiers::NONE,
+        modifiers: romatui::prelude::Modifiers::NONE,
     };
     for _ in 0..10 {
-        harness.app.app().dispatch(opentui::prelude::Event::Mouse(wheel));
+        harness.app.app().dispatch(romatui::prelude::Event::Mouse(wheel));
         harness.app.render();
     }
     assert!(monitor.host_time(ID) > before, "a list's window is not host time");

@@ -55,7 +55,7 @@ pub fn HOME_PLACEHOLDER() -> Vec<HOME_PLACEHOLDERItem> {
     ]
 }
 pub type Deviation = String /* { file: string */; // original: type Deviation = { file: string
-pub type Step = String /* // Shortcuts in opentui-rust's syntax: "enter", "ctrl+x", "a".
+pub type Step = String /* // Shortcuts in romatui-rust's syntax: "enter", "ctrl+x", "a".
   | { keys: string[] }
   // Text, one key press per character.
   | { type: string }
@@ -69,7 +69,7 @@ pub type Step = String /* // Shortcuts in opentui-rust's syntax: "enter", "ctrl+
   | { hover: [number, number] }
   // One `/api/event` event.
   | { event: Record<string, unknown> }
-  // A left-button drag from one cell to another, `[[x, y], [x, y]]` */; // original: type Step = // Shortcuts in opentui-rust's syntax: "enter", "ctrl+x", "a".
+  // A left-button drag from one cell to another, `[[x, y], [x, y]]` */; // original: type Step = // Shortcuts in romatui-rust's syntax: "enter", "ctrl+x", "a".
   | { keys: string[] }
   // Text, one key press per character.
   | { type: string }

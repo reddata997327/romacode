@@ -3,8 +3,8 @@
 
 // Original imports (mapped to crate modules):
 //   import { expect, test } from "bun:test"
-//   import { TextRenderable, type Renderable } from "@opentui/core"
-//   import { createTestRenderer } from "@opentui/core/testing"
+//   import { TextRenderable, type Renderable } from "@romatui/core"
+//   import { createTestRenderer } from "@romatui/core/testing"
 //   import { Effect, FileSystem } from "effect"
 //   import { Global } from "@romacode/util/global"
 //   import type { SessionMessageInfo } from "@romacode/client"

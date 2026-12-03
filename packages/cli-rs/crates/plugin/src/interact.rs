@@ -11,9 +11,9 @@ use romacode_plugin_abi::interact::{
 };
 use romacode_ui::dialog::MODAL_MODE;
 use romacode_ui::keymap::{BASE_MODE, KeymapLayer, TuiCommand};
-use opentui::input::{Event as Input, KeyCode, KeyEvent, Modifiers, MouseButton, MouseEvent, MouseEventKind};
-use opentui::keymap::{Condition, Disposer, Stroke};
-use opentui::prelude::*;
+use romatui::input::{Event as Input, KeyCode, KeyEvent, Modifiers, MouseButton, MouseEvent, MouseEventKind};
+use romatui::keymap::{Condition, Disposer, Stroke};
+use romatui::prelude::*;
 
 use crate::Host;
 
@@ -118,7 +118,7 @@ struct Hold {
     owner: Weak<Owner>,
     /// New with every hold: a release or a timer of an earlier one does nothing to it.
     generation: u64,
-    /// The input after the hold key, in arrival order, each with the focus it came to: keys and pastes. OpenTUI gives
+    /// The input after the hold key, in arrival order, each with the focus it came to: keys and pastes. RomaTui gives
     /// a press to its widget before any host code sees it, so a press cannot wait.
     events: VecDeque<(Input, Option<u32>)>,
     timer: Option<TimerId>,
@@ -630,7 +630,7 @@ impl Owner {
         input::Focused { node, surface: self.scope_view().is_some_and(|view| path.contains(&view.id())) }
     }
 
-    /// Puts back a focus the mount's new tree took away (OpenTUI drops the focus of a widget it detaches): on node
+    /// Puts back a focus the mount's new tree took away (RomaTui drops the focus of a widget it detaches): on node
     /// `node` if the tree still holds it focusable, else on the surface's container, else the composer.
     pub(crate) fn restore_focus(&self, host: &dyn Host, node: Option<&str>) {
         if host.app().focused().is_some() {
@@ -1064,7 +1064,7 @@ impl Router {
     /// Offers `text`, pasted at `at`, to the paste listeners that hold there now, the newest first; whether one took
     /// it. Its effects apply before the paste returns. A global layer hears a paste wherever it lands: in the composer
     /// and in the plugins' surfaces before the host, as in TS, and elsewhere only once no host widget took it
-    /// (`Pasted::Elsewhere`), since OpenTUI routes a paste to the focused widget before anything else.
+    /// (`Pasted::Elsewhere`), since RomaTui routes a paste to the focused widget before anything else.
     pub fn paste(&self, host: &dyn Host, text: &str, at: Pasted) -> bool {
         // Behind a hold, it waits for the keys before it; behind the JS host's too.
         if !self.replaying.get() && self.held(Input::Paste(text.to_owned())) {
@@ -1163,7 +1163,7 @@ impl Router {
             let Some((x, y, w, h)) = self.place(host, &shown.plugin, &shown.anchor, shown.size, &opener) else {
                 continue;
             };
-            shown.frame.position(opentui::layout::Edge::Left, x).position(opentui::layout::Edge::Top, y);
+            shown.frame.position(romatui::layout::Edge::Left, x).position(romatui::layout::Edge::Top, y);
             shown.frame.width(w).height(h);
         }
         host.app().request_redraw();
@@ -1251,8 +1251,8 @@ impl Router {
         let backdrop = View::new(app).absolute().width(Length::percent(100.0)).height(Length::percent(100.0));
         let frame = View::new(app)
             .absolute()
-            .position(opentui::layout::Edge::Left, x)
-            .position(opentui::layout::Edge::Top, y)
+            .position(romatui::layout::Edge::Left, x)
+            .position(romatui::layout::Edge::Top, y)
             .width(w)
             .height(h)
             .focusable(true);
@@ -1430,7 +1430,7 @@ fn blurs(view: &impl Widget, host: &Weak<dyn Host>) {
 }
 
 /// Moves the focus with `move_focus`, and ends at the move the modes whose scope it leaves and a capture it moves away
-/// from: OpenTUI tells a widget of its focus after the event, when a second move may have brought the focus back.
+/// from: RomaTui tells a widget of its focus after the event, when a second move may have brought the focus back.
 pub fn refocus(host: &dyn Host, move_focus: impl FnOnce()) {
     let Some(router) = host.router() else {
         move_focus();
@@ -1637,7 +1637,7 @@ pub(crate) fn wire<W: Widget + Clone + 'static>(
 fn pointed(host: &dyn Host, owner: &Rc<Owner>, node: &str, view: &impl Widget, event: &MouseEvent) -> Handled {
     let Some(router) = host.router() else { return Handled::Pass };
     router.prune_capture(host);
-    // A dialog of the host over it: a release or a drag that OpenTUI still sends to the pressed node is not the plugin's.
+    // A dialog of the host over it: a release or a drag that RomaTui still sends to the pressed node is not the plugin's.
     if owner.modal_over(host) {
         return Handled::Pass;
     }

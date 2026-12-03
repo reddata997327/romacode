@@ -210,7 +210,7 @@ pub fn OpenTunnelMark() {
     //     </svg>
     //   )
 }
-pub fn OpenTUIMark() {
+pub fn RomaTuiMark() {
     // return (
     //     <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
     //       <path fill-rule="evenodd" d="M2 3h20v18H2Zm4 5v8h3V8Z" />
@@ -229,7 +229,7 @@ pub fn GitHubMark() {
 const _MODULE_REMAINDER: &str = r#"26; also public/apps/opentunnel-mark.svg): nested arches. */
 
 
-/** The OpenTUI mark, from its site's favicon (reddata997327/opentui packages/web): a frame with a cursor cut out. */
+/** The RomaTui mark, from its site's favicon (reddata997327/romatui packages/web): a frame with a cursor cut out. */
 
 
 /** The GitHub mark (Octicons mark-github). */"#;

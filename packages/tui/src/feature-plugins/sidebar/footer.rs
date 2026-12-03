@@ -4,7 +4,7 @@
 // Original imports (mapped to crate modules):
 //   import { Plugin } from "@romacode/plugin/tui"
 //   import { createMemo, Show } from "solid-js"
-//   import { useTerminalDimensions } from "@opentui/solid"
+//   import { useTerminalDimensions } from "@romatui/solid"
 //   import { FilePath } from "../../ui/file-path"
 //   import { useWorkingDirectoryActions } from "../../ui/working-directory-actions"
 //   import { usePromptMove } from "../../component/prompt/move"

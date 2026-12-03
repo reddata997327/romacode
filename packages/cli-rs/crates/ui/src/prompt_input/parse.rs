@@ -1,6 +1,6 @@
 //! Parses mention triggers, line ranges and slash commands.
 
-use opentui::App;
+use romatui::App;
 
 use crate::path::Flavor;
 

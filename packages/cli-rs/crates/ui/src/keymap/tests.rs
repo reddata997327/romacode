@@ -1,5 +1,5 @@
 use super::*;
-use opentui::input::{Event, Input, Parser};
+use romatui::input::{Event, Input, Parser};
 use serde_json::Value;
 use std::time::Instant;
 
@@ -149,7 +149,7 @@ fn layer_rejects_the_command_shapes_typescript_rejects() {
 #[test]
 fn a_binding_parses_as_its_layer_registers_it() {
     let tui = TuiKeymap::<u32>::new(Keybinds::defaults(), Options::default());
-    let strokes = |parts: &[opentui::keymap::KeySequencePart]| {
+    let strokes = |parts: &[romatui::keymap::KeySequencePart]| {
         parts.iter().map(|part| format!("{:?}", part.stroke)).collect::<Vec<_>>()
     };
     for key in [

@@ -2,7 +2,7 @@
 //! Same module identity, names and responsibilities; Rust semantics.
 
 // Original imports (mapped to crate modules):
-//   import { testRender } from "@opentui/solid"
+//   import { testRender } from "@romatui/solid"
 //   import { expect, test } from "bun:test"
 //   import { mkdir, rename, symlink } from "node:fs/promises"
 //   import path from "node:path"
@@ -13,7 +13,7 @@
 
 
 // ---- remaining module content (verbatim from the TypeScript original) ----
-const _MODULE_REMAINDER: &str = r#"/** @jsxImportSource @opentui/solid */
+const _MODULE_REMAINDER: &str = r#"/** @jsxImportSource @romatui/solid */
 
 
 

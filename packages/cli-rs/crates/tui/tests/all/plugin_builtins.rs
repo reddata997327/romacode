@@ -144,7 +144,7 @@ fn a_resized_stats_page_draws_its_first_frame_at_the_new_size() {
 
 #[test]
 fn the_stats_poster_selects_no_glyphs() {
-    use opentui::input::{MouseButton, MouseEventKind};
+    use romatui::input::{MouseButton, MouseEventKind};
     let harness = stats_route(44);
     let screen = harness.app.render().text();
     let (x, y) = support::at(&screen, "██").expect("the big number");

@@ -163,7 +163,7 @@ pub(crate) fn painting() -> bool {
     IN_FRAME.with(Cell::get)
 }
 
-/// Runs `work`, which runs inside a frame of OpenTUI's, after the paint counted its frame up: the plugin calls in it
+/// Runs `work`, which runs inside a frame of RomaTui's, after the paint counted its frame up: the plugin calls in it
 /// count in the frame the paint started in ([`Monitor::frame`]).
 pub(crate) fn in_frame<R>(work: impl FnOnce() -> R) -> R {
     let outer = IN_FRAME.with(|flag| flag.replace(true));
@@ -315,7 +315,7 @@ impl Monitor {
         *self.frame.borrow_mut() = Rc::new(frame);
     }
 
-    /// The frame calls count in now. OpenTUI counts a paint's frame up after its animations and deferred work and
+    /// The frame calls count in now. RomaTui counts a paint's frame up after its animations and deferred work and
     /// before its layout and draws; a call inside the frame ([`in_frame`]: `layout`, a canvas's draw) counts in the
     /// frame the paint started in. So a frame is a paint's calls and the calls since the paint before it.
     pub fn frame(&self) -> u64 {

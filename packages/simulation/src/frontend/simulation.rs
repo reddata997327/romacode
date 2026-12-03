@@ -2,7 +2,7 @@
 //! Same module identity, names and responsibilities; Rust semantics.
 
 // Original imports (mapped to crate modules):
-//   import { createCliRenderer, type CliRendererConfig } from "@opentui/core"
+//   import { createCliRenderer, type CliRendererConfig } from "@romatui/core"
 //   import { Config, Effect } from "effect"
 //   import { DriveManifest } from "../manifest"
 //   import { SimulationActions } from "./actions"

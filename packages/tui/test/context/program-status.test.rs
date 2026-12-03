@@ -3,7 +3,7 @@
 
 // Original imports (mapped to crate modules):
 //   import { expect, test } from "bun:test"
-//   import type { ProgramStatus } from "@opentui/core"
+//   import type { ProgramStatus } from "@romatui/core"
 //   import { createRoot, createSignal } from "solid-js"
 //   import { createProgramStatus, programStatusReports, type PendingSession } from "../../src/context/program-status"
 

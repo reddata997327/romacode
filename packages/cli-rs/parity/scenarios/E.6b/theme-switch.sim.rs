@@ -9,7 +9,7 @@
 
 // ---- remaining module content (verbatim from the TypeScript original) ----
 const _MODULE_REMAINDER: &str = r#"// A reply streams a Rust fence, holds inside it, and the theme changes through `/themes` while the fence streams and
-// again after the reply completes. TS restyles in place; Rust remounts the route, and OpenTUI #2091 restyles a kept
+// again after the reply completes. TS restyles in place; Rust remounts the route, and RomaTui #2091 restyles a kept
 // code view's highlight without parsing again. Both show the fence and the table in each new theme.
 
 const duration = { line: "· \\d.*", reason: "the turn duration depends on timing, also in length; the row ends there" }

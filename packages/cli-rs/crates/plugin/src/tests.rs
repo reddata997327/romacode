@@ -3,7 +3,7 @@ use std::rc::Rc;
 
 use romacode_ui::keymap::{Keybinds, Options};
 use romacode_ui::theme::{Catalog, ThemeMode};
-use opentui::testing::TestApp;
+use romatui::testing::TestApp;
 
 use super::slot::{self, Placement};
 use super::*;

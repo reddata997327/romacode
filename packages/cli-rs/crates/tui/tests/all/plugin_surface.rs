@@ -12,7 +12,7 @@ use romacode_plugin::abi::{self, v2};
 use romacode_plugin::reconcile;
 use romacode_plugin::surface::{self, Ledger};
 use romacode_tui::{Deps, Route};
-use opentui::widget::Widget;
+use romatui::widget::Widget;
 
 const ID: &str = "test.board";
 const ITEMS: usize = 6;
@@ -280,7 +280,7 @@ fn surface_mounts_hold_their_properties() {
 }
 
 /// The cells of the route after `commands`, with a plugin that reads the palette or not.
-fn frame_cells(commands: &[Command], palette: bool) -> Vec<opentui::testing::Cell> {
+fn frame_cells(commands: &[Command], palette: bool) -> Vec<romatui::testing::Cell> {
     board(|board| *board = Board { values: vec![0; ITEMS], palette, ..Board::default() });
     let harness = open_tui();
     for command in commands {
@@ -587,7 +587,7 @@ fn unbounded(setup: &mut abi::Setup) -> Result<(), String> {
 }
 
 // Expected: a route of ABI 1.x whose node nests 300 levels, or has an infinite width, is not drawn, and the TUI goes
-// on; OpenTUI would end it on either.
+// on; RomaTui would end it on either.
 #[test]
 fn a_node_the_layout_cannot_take_does_not_end_the_tui() {
     let deps = Deps {
@@ -883,7 +883,7 @@ fn restyling(setup: &mut abi::Setup) -> Result<(), String> {
     Ok(())
 }
 
-fn cell_of(harness: &Harness, text: &str) -> opentui::testing::Cell {
+fn cell_of(harness: &Harness, text: &str) -> romatui::testing::Cell {
     let capture = harness.app.render();
     let (x, y) = harness.find(text);
     capture.cells[usize::from(y) * capture.width as usize + usize::from(x)].clone()
@@ -1665,7 +1665,7 @@ fn a_dialog_changed_in_place_by_a_later_activation_leaves_no_owner() {
     h.app.press("escape");
     dialog_turns(&h);
     assert!(!h.app.text().contains("same body"), "escape left the dialog open");
-    h.tui.dialogs.replace(|cx| opentui::prelude::View::new(&cx.app), None, Default::default());
+    h.tui.dialogs.replace(|cx| romatui::prelude::View::new(&cx.app), None, Default::default());
     let close = abi::Dialog::Close { key: String::new() };
     romacode_tui::plugins::panel::show(&h.tui, "test.dlg", generation, close);
     assert!(h.tui.dialogs.is_open(), "the plugin closed the host's dialog");

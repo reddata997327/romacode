@@ -9,7 +9,7 @@ use std::sync::Arc;
 use romacode_api::generated::{SessionID, V2Event};
 use romacode_plugin::abi;
 use romacode_tui::{Deps, Route};
-use opentui::prelude::*;
+use romatui::prelude::*;
 use serde_json::json;
 
 /// A `home.footer.status` claim that shows the last session whose status changed, kept across mounts.

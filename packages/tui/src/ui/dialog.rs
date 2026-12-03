@@ -7,11 +7,11 @@
 //! port of `ui/dialog-select.tsx`'s new-designs layout).
 //!
 // Original imports (mapped to crate modules):
-//   import { useRenderer, useTerminalDimensions } from "@opentui/solid"
+//   import { useRenderer, useTerminalDimensions } from "@romatui/solid"
 //   import { batch, children, createContext, createEffect, createSignal, For, onCleanup, Show, useContext, type JSX, type ParentProps } from "solid-js"
 //   import { Keymap } from "../context/keymap"
 //   import { ThemeContextProvider, useTheme } from "../context/theme"
-//   import { InputRenderable, MouseButton, Renderable, RGBA, TextAttributes } from "@opentui/core"
+//   import { InputRenderable, MouseButton, Renderable, RGBA, TextAttributes } from "@romatui/core"
 //   import { createStore } from "solid-js/store"
 //   import { useToast } from "./toast"
 //   import { useClipboard } from "../context/clipboard"

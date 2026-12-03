@@ -1,7 +1,7 @@
 //! LSP error rows for file writes and edits.
 
 use romacode_ui::theme::Paints;
-use opentui::prelude::*;
+use romatui::prelude::*;
 use serde_json::{Map, Value};
 
 use crate::routes::session::messages::list::Context;

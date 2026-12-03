@@ -9,8 +9,8 @@ use std::sync::Arc;
 use std::sync::atomic::{AtomicBool, AtomicU8, AtomicU64, Ordering};
 use std::time::Duration;
 
-use opentui::app::ProxyError;
-use opentui::prelude::*;
+use romatui::app::ProxyError;
+use romatui::prelude::*;
 
 use crate::mailbox::Mailbox;
 use crate::node::Mount;

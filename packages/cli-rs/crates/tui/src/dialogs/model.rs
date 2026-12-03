@@ -417,12 +417,12 @@ pub fn install(tui: &Rc<Tui>) {
         TuiCommand::new(id, bind!(local, |local, _, _| run(&local))).bind(Bind::Off).group("Agent")
     };
     let slash = |name: &str, aliases: &[&str]| Slash::new(name).aliases(aliases.iter().copied());
-    let has_speeds = opentui::keymap::Condition::when(bind!(local, |local| !local.speeds().is_empty()));
+    let has_speeds = romatui::keymap::Condition::when(bind!(local, |local| !local.speeds().is_empty()));
     let commands = vec![
         command("model.list", |local| show(local, None))
             .title("Switch model")
             .palette()
-            .suggested(opentui::keymap::Condition::Always)
+            .suggested(romatui::keymap::Condition::Always)
             .slash(slash("models", &[])),
         command("model.cycle_recent", |local| local.cycle(1)).title("Model cycle"),
         command("model.cycle_recent_reverse", |local| local.cycle(-1)).title("Model cycle reverse"),
@@ -443,7 +443,7 @@ pub fn install(tui: &Rc<Tui>) {
             crate::dialogs::variant::show(local);
         })
         .title("Switch model variant")
-        .palette_when(opentui::keymap::Condition::when(bind!(local, |local| !local.variants().is_empty())))
+        .palette_when(romatui::keymap::Condition::when(bind!(local, |local| !local.variants().is_empty())))
         .slash(slash("variants", &["thinking", "effort"])),
         // Only for a model that has other speeds, so nothing about speeds shows for the rest.
         command("speed.cycle", |local| local.cycle_speed()).title("Speed cycle").palette().enabled(has_speeds.clone()),

@@ -3,7 +3,7 @@
 
 // Original imports (mapped to crate modules):
 //   import { expect, test } from "bun:test"
-//   import { testRender } from "@opentui/solid"
+//   import { testRender } from "@romatui/solid"
 //   import { mkdir } from "node:fs/promises"
 //   import path from "node:path"
 //   import { onCleanup } from "solid-js"
@@ -30,7 +30,7 @@
 
 
 // ---- remaining module content (verbatim from the TypeScript original) ----
-const _MODULE_REMAINDER: &str = r#"/** @jsxImportSource @opentui/solid */
+const _MODULE_REMAINDER: &str = r#"/** @jsxImportSource @romatui/solid */
 
 
 

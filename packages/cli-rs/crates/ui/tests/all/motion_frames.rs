@@ -3,9 +3,9 @@ use romacode_ui::motion::{
     FadeInText, ScannerOptions, ScannerStyle, ShimmerText, Spinner, one_cell_frame, scanner_colors, scanner_frames,
     set_running, work_spinner,
 };
-use opentui::AppOptions;
-use opentui::prelude::*;
-use opentui::testing::{Idle, TestApp};
+use romatui::AppOptions;
+use romatui::prelude::*;
+use romatui::testing::{Idle, TestApp};
 use std::collections::BTreeMap;
 use std::time::Duration;
 
@@ -16,7 +16,7 @@ const ACCENT: Color = Color::hex(0xfab283);
 const PAGE: Color = Color::hex(0x1a1b26);
 const FAINT: Color = Color::rgba(0xe4, 0xe4, 0xe4, 0x5e);
 
-// The TypeScript screen is transparent, while an opentui-rust app clears the screen with its theme background.
+// The TypeScript screen is transparent, while an romatui-rust app clears the screen with its theme background.
 fn test_app(width: u16) -> TestApp {
     let theme = Theme { background: Color::TRANSPARENT, ..Theme::default() };
     TestApp::with_options(width, 1, AppOptions { theme, light_theme: None, ..AppOptions::default() })
@@ -235,7 +235,7 @@ fn a_dropped_spinner_stops_its_timer() {
 }
 
 // An undrawn widget costs no frames and no wakeups. `TestApp::idle` sleeps as `App::run` does: until the next timer
-// or, while a frame is wanted, the next frame slot at 60 fps. A stepped spinner's ticks follow it, so OpenTUI parks
+// or, while a frame is wanted, the next frame slot at 60 fps. A stepped spinner's ticks follow it, so RomaTui parks
 // them, also while a scroll box clips it fully out of view, and resumes them when a frame draws it again; TS keeps
 // ticking there, which differs in wakeups only.
 #[test]

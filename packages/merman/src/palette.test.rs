@@ -3,7 +3,7 @@
 
 // Original imports (mapped to crate modules):
 //   import { describe, expect, test } from "bun:test"
-//   import { RGBA } from "@opentui/core"
+//   import { RGBA } from "@romatui/core"
 //   import { blendColor } from "./core/color/style.js"
 //   import { createRomacodeDiagramPalette, resolveRomacodeDiagramPalette } from "./palette.js"
 

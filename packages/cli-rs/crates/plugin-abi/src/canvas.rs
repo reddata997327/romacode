@@ -5,7 +5,7 @@
 //! A list is bytes, the same on every carrier: a version byte, then records. A record is its operation (one byte), the
 //! length of its payload (`u32`, little-endian) and the payload, so a reader skips an operation it does not know.
 //! Coordinates are cells relative to the canvas's top-left corner; drawing outside it is cut off. The operations
-//! mirror OpenTUI's `Painter`, and name no OpenTUI handle:
+//! mirror RomaTui's `Painter`, and name no RomaTui handle:
 //!
 //! | op | payload |
 //! | --- | --- |
@@ -40,7 +40,7 @@ pub const MAX_BYTES: usize = 1 << 20;
 pub const MAX_OPS: usize = 1 << 16;
 /// The most clips a list may have open at once.
 pub const MAX_CLIPS: usize = 32;
-/// The most bytes one text may have: OpenTUI's renderer records no longer text (`OT_BUFFER_TEXT_BYTES_MAX`), and a
+/// The most bytes one text may have: RomaTui's renderer records no longer text (`OT_BUFFER_TEXT_BYTES_MAX`), and a
 /// text past it would fail the whole frame, not the canvas.
 pub const MAX_TEXT_BYTES: usize = 1 << 16;
 

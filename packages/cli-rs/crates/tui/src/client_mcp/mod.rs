@@ -125,7 +125,7 @@ fn endpoint(base: &url::Url, auth: Option<&Auth>) -> (url::Url, Vec<(String, Str
     }
 }
 
-fn tools(proxy: opentui::prelude::AppProxy) -> Vec<Tool> {
+fn tools(proxy: romatui::prelude::AppProxy) -> Vec<Tool> {
     let tool = |name: &str, description: &str, schema: Value, kind: Kind| {
         let proxy = proxy.clone();
         Tool {

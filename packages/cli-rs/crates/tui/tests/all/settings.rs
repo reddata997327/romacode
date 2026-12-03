@@ -9,8 +9,8 @@ use romacode_parity::{Fixture, fixtures_dir};
 use romacode_tui::app::Roots;
 use romacode_tui::dialogs::{debug, experiments, settings};
 
-use opentui::prelude::{MouseButton, MouseEventKind};
-use opentui::testing::TestApp;
+use romatui::prelude::{MouseButton, MouseEventKind};
+use romatui::testing::TestApp;
 use serde_json::json;
 
 /// Compares the dialog panel with the fixture: every cell inside the bounding box of the cells that carry the
@@ -444,8 +444,8 @@ fn settings_writes_match_typescript_and_typescript_reads_them() {
 
 #[test]
 fn a_settings_step_while_saving_is_ignored_after_a_theme_change() {
-    use opentui::prelude::Event;
-    use opentui::theme::ThemeMode;
+    use romatui::prelude::Event;
+    use romatui::theme::ThemeMode;
 
     let home = romacode_util::temp::tempdir().unwrap();
     let paths = support::xdg_paths(home.path());
@@ -478,8 +478,8 @@ fn a_settings_step_while_saving_is_ignored_after_a_theme_change() {
 
 #[test]
 fn an_experiment_change_while_saving_is_ignored_also_after_a_theme_change() {
-    use opentui::prelude::Event;
-    use opentui::theme::ThemeMode;
+    use romatui::prelude::Event;
+    use romatui::theme::ThemeMode;
 
     let home = romacode_util::temp::tempdir().unwrap();
     let paths = support::xdg_paths(home.path());
@@ -559,8 +559,8 @@ fn an_experiment_write_that_lands_on_a_full_ui_queue_ends_saving() {
 fn an_outside_theme_change_restyles_each_kind_of_open_dialog_in_place() {
     use romacode_api::generated::SessionID;
     use romacode_tui::dialogs::rename;
-    use opentui::prelude::Event;
-    use opentui::theme::ThemeMode;
+    use romatui::prelude::Event;
+    use romatui::theme::ThemeMode;
 
     type Open = fn(&TestApp, &romacode_tui::app::Tui);
     let cases: [(&str, Open); 3] = [
@@ -582,7 +582,7 @@ fn an_outside_theme_change_restyles_each_kind_of_open_dialog_in_place() {
     ];
     let info =
         || romacode_local::cli_config::merge(&[Some(json!({ "theme": { "name": "romacode" }, "animations": false }))]);
-    let rows = |screen: &opentui::native::Capture| -> Vec<Vec<opentui::native::Cell>> {
+    let rows = |screen: &romatui::native::Capture| -> Vec<Vec<romatui::native::Cell>> {
         (0..screen.height)
             .filter(|&y| !screen.row(y).contains("Ask anything"))
             .map(|y| (0..screen.width).map(|x| screen.cell(x, y).unwrap().clone()).collect())

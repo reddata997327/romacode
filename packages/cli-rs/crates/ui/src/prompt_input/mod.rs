@@ -3,8 +3,8 @@ pub mod editor;
 pub mod parse;
 pub mod paste;
 
-use opentui::native::SelectionColors;
-use opentui::prelude::*;
+use romatui::native::SelectionColors;
+use romatui::prelude::*;
 
 /// The cursor offset of byte `index` of the textarea's text: display cells as the buffer counts them (a tab is the
 /// buffer's tab width), one per line break. Inside a grapheme rounds down; past the end is the end.

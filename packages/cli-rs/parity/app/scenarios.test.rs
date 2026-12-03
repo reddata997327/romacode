@@ -3,7 +3,7 @@
 
 // Original imports (mapped to crate modules):
 //   import { test } from "bun:test"
-//   import { CodeRenderable, type Renderable } from "@opentui/core"
+//   import { CodeRenderable, type Renderable } from "@romatui/core"
 //   import { Database } from "bun:sqlite"
 //   import type { ServerWebSocket } from "bun"
 //   import { mkdtemp, rm } from "node:fs/promises"

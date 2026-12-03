@@ -40,7 +40,7 @@ const _MODULE_REMAINDER: &str = r#"function coreClipboard(options: {
   }
 }
 
-test("adapts OpenTUI image and text reads", async () => {
+test("adapts RomaTui image and text reads", async () => {
   const requests: ClipboardReadOptions[] = []
   const image = createClipboardAdapter(
     coreClipboard({

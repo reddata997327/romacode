@@ -2,9 +2,9 @@
 //! Same module identity, names and responsibilities; Rust semantics.
 
 // Original imports (mapped to crate modules):
-//   import { testRender } from "@opentui/solid"
+//   import { testRender } from "@romatui/solid"
 //   import { expect, test } from "bun:test"
-//   import { RGBA } from "@opentui/core"
+//   import { RGBA } from "@romatui/core"
 //   import { createTuiResolvedConfig } from "../../fixture/tui-runtime"
 //   import { getRomacodeClassicTheme } from "../../../src/theme"
 //   import romacodeSource from "../../../src/theme/assets/romacode.json" with { type: "json" }
@@ -16,7 +16,7 @@
 
 
 // ---- remaining module content (verbatim from the TypeScript original) ----
-const _MODULE_REMAINDER: &str = r#"/** @jsxImportSource @opentui/solid */
+const _MODULE_REMAINDER: &str = r#"/** @jsxImportSource @romatui/solid */
 
 
 

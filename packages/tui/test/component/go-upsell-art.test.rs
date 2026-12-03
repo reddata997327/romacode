@@ -3,9 +3,9 @@
 
 // Original imports (mapped to crate modules):
 //   import { expect, spyOn, test } from "bun:test"
-//   import { OptimizedBuffer, RGBA } from "@opentui/core"
-//   import { ManualClock, setRendererCapabilities } from "@opentui/core/testing"
-//   import { testRender } from "@opentui/solid"
+//   import { OptimizedBuffer, RGBA } from "@romatui/core"
+//   import { ManualClock, setRendererCapabilities } from "@romatui/core/testing"
+//   import { testRender } from "@romatui/solid"
 //   import { createSignal, Show } from "solid-js"
 //   import "../../src/component/go-upsell-art"
 //   import type { GoUpsellArtRenderable } from "../../src/component/go-upsell-art"
@@ -15,7 +15,7 @@
 
 
 // ---- remaining module content (verbatim from the TypeScript original) ----
-const _MODULE_REMAINDER: &str = r#"/** @jsxImportSource @opentui/solid */
+const _MODULE_REMAINDER: &str = r#"/** @jsxImportSource @romatui/solid */
 
 
 

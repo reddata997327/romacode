@@ -11,7 +11,7 @@
 //!      theme assets.
 //!
 // Original imports (mapped to crate modules):
-//   import { RGBA } from "@opentui/core"
+//   import { RGBA } from "@romatui/core"
 //   import { ansiToRgba } from "./color"
 //   import type { ColorValue, Theme, ThemeV1Json } from "./v1"
 

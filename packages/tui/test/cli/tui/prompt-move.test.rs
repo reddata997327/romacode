@@ -3,8 +3,8 @@
 
 // Original imports (mapped to crate modules):
 //   import { expect, test } from "bun:test"
-//   import { InputRenderable, TextareaRenderable } from "@opentui/core"
-//   import { testRender } from "@opentui/solid"
+//   import { InputRenderable, TextareaRenderable } from "@romatui/core"
+//   import { testRender } from "@romatui/solid"
 //   import { usePromptMove } from "../../../src/component/prompt/move"
 //   import { ConfigProvider } from "../../../src/config"
 //   import { ClientProvider } from "../../../src/context/client"
@@ -25,7 +25,7 @@
 
 
 // ---- remaining module content (verbatim from the TypeScript original) ----
-const _MODULE_REMAINDER: &str = r#"/** @jsxImportSource @opentui/solid */
+const _MODULE_REMAINDER: &str = r#"/** @jsxImportSource @romatui/solid */
 
 
 

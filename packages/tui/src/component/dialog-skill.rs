@@ -2,7 +2,7 @@
 //! Same module identity, names and responsibilities; Rust semantics.
 
 // Original imports (mapped to crate modules):
-//   import { TextAttributes } from "@opentui/core"
+//   import { TextAttributes } from "@romatui/core"
 //   import { DialogSelect, type DialogSelectOption } from "../ui/dialog-select"
 //   import { createResource, createMemo, createSignal, Match, Switch } from "solid-js"
 //   import { DIALOG_LIST_INSET, useDialog } from "../ui/dialog"

@@ -9,7 +9,7 @@ use romacode_api::memory::{Memory, Route as MemoryRoute};
 use romacode_tui::Deps;
 use romacode_tui::dialogs::settings;
 use romacode_ui::motion::{SPINNER_FRAMES, SPINNER_INTERVAL};
-use opentui::prelude::Color;
+use romatui::prelude::Color;
 use serde_json::{Value, json};
 
 fn session(id: &str, parent: Option<&str>, title: &str) -> Value {

@@ -1,7 +1,7 @@
 //! Scroll commands, history loading, and the jump-to-latest hint.
 
 use romacode_local::cli_config::{Grouping, Info, SubmitScroll, Verbosity};
-use opentui::input::MouseEventKind;
+use romatui::input::MouseEventKind;
 
 use super::grouping::DEFAULT_VERBOSITY;
 use super::messages::list::{ScrollAnchor, Transcript};

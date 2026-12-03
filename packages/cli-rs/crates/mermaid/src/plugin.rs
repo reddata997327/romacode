@@ -101,8 +101,8 @@ mod tests {
     use romacode_plugin::node::{Fences, Reader};
     use romacode_ui::markdown::CodeBlockRenderers;
     use romacode_ui::theme::{Catalog, ThemeMode};
-    use opentui::prelude::*;
-    use opentui::testing::TestApp;
+    use romatui::prelude::*;
+    use romatui::testing::TestApp;
 
     #[test]
     fn removed_diagrams_leave_no_kinds() {

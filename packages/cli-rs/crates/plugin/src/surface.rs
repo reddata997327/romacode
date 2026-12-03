@@ -10,8 +10,8 @@ use std::sync::atomic::{AtomicU64, Ordering};
 use romacode_plugin_abi::v2::{self, ContentRef, Node, Source};
 use romacode_plugin_abi::{self as abi};
 use romacode_ui::theme::Theme;
-use opentui::keymap::Disposer;
-use opentui::prelude::*;
+use romatui::keymap::Disposer;
+use romatui::prelude::*;
 
 use crate::canvas;
 use crate::image::Picture;
@@ -395,7 +395,7 @@ pub(crate) trait Shows {
     fn pictures(&self) -> &Pictures;
     fn host_time(&self) -> &HostTime;
     /// Shows `image` in every image node of `key`'s source.
-    fn show(&self, key: ImageKey, image: &opentui::native::Image);
+    fn show(&self, key: ImageKey, image: &romatui::native::Image);
 }
 
 /// The pictures a mount holds: each image source's, admitted and decoded once however many nodes show it, and the
@@ -552,7 +552,7 @@ fn decoded_into(
     (mount.host_time())(&mut || {
         image = pixels.as_ref().and_then(|pixels| {
             let context = app.session().context();
-            opentui::native::Image::from_rgba(context, pixels.width, pixels.height, &pixels.rgba)
+            romatui::native::Image::from_rgba(context, pixels.width, pixels.height, &pixels.rgba)
                 .map_err(|error| log::warn!("an image node does not decode: {error}"))
                 .ok()
         });
@@ -1367,7 +1367,7 @@ impl Shows for Surface {
         &self.host_time
     }
 
-    fn show(&self, key: ImageKey, image: &opentui::native::Image) {
+    fn show(&self, key: ImageKey, image: &romatui::native::Image) {
         self.state.borrow().tree.each_image(&mut |source, view| {
             if ImageKey::of(source) == Some(key) {
                 view.image(Some(image.clone()));
@@ -1505,11 +1505,11 @@ fn decode(app: &App, bytes: &[u8]) -> Picture {
         return Picture::Over;
     }
     crate::reconcile::count_decoded();
-    let image = opentui::native::Image::decode(app.session().context(), bytes)
+    let image = romatui::native::Image::decode(app.session().context(), bytes)
         .map_err(|error| log::warn!("an image node does not decode: {error}"))
         .ok();
     // An image whose header names another size than it decodes to is not shown.
-    let named = |info: opentui::native::ImageInfo| {
+    let named = |info: romatui::native::ImageInfo| {
         (info.width, info.height) == (width, height) || (info.height, info.width) == (width, height)
     };
     match image {

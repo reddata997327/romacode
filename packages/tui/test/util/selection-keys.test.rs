@@ -3,8 +3,8 @@
 
 // Original imports (mapped to crate modules):
 //   import { expect, test } from "bun:test"
-//   import { EmbeddedTerminalRenderable, InputRenderable, TextareaRenderable, TextRenderable } from "@opentui/core"
-//   import { createTestRenderer, ManualClock } from "@opentui/core/testing"
+//   import { EmbeddedTerminalRenderable, InputRenderable, TextareaRenderable, TextRenderable } from "@romatui/core"
+//   import { createTestRenderer, ManualClock } from "@romatui/core/testing"
 //   import type { ClipboardService } from "../../src/context/clipboard"
 //   import { Selection } from "../../src/util/selection"
 

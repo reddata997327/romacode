@@ -22,7 +22,7 @@ pub fn tokyonight() -> Vec<TokyonightItem> {
 
 // ---- remaining module content (verbatim from the TypeScript original) ----
 const _MODULE_REMAINDER: &str = r#"// The `system` theme under a terminal that reports Tokyo Night's colors: the backgrounds of the footer's rows,
-// idle and after a reply. The footer keeps the terminal's background: Rust once painted OpenTUI's dark app
+// idle and after a reply. The footer keeps the terminal's background: Rust once painted RomaTui's dark app
 // background behind it, a darker panel around the composer.
 
 

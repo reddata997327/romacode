@@ -2,7 +2,7 @@
 //! Same module identity, names and responsibilities; Rust semantics.
 
 // Original imports (mapped to crate modules):
-//   import { testRender } from "@opentui/solid"
+//   import { testRender } from "@romatui/solid"
 //   import type { AgentInfo, ModelInfo, SessionInfo } from "@romacode/client"
 //   import path from "node:path"
 //   import { ConfigProvider } from "../../src/config"

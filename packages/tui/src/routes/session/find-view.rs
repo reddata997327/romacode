@@ -3,7 +3,7 @@
 
 // Original imports (mapped to crate modules):
 //   import {
-//   import { useTerminalDimensions } from "@opentui/solid"
+//   import { useTerminalDimensions } from "@romatui/solid"
 //   import { createEffect, createMemo, For, on, onCleanup, Show } from "solid-js"
 //   import { useCursorStyle } from "../../config"
 //   import { Keymap } from "../../context/keymap"

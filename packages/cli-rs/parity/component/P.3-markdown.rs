@@ -2,8 +2,8 @@
 //! Same module identity, names and responsibilities; Rust semantics.
 
 // Original imports (mapped to crate modules):
-//   import { createMarkdownCodeBlockRenderer } from "@opentui/core"
-//   import { useRenderer } from "@opentui/solid"
+//   import { createMarkdownCodeBlockRenderer } from "@romatui/core"
+//   import { useRenderer } from "@romatui/solid"
 //   import { useTheme, useThemes } from "../../../tui/src/context/theme"
 //   import { createMermaidCodeBlockRenderer } from "../../../merman/src/markdown"
 //   import { resolveRomacodeDiagramPalette } from "../../../merman/src/palette"
@@ -13,7 +13,7 @@
 
 
 // ---- remaining module content (verbatim from the TypeScript original) ----
-const _MODULE_REMAINDER: &str = r#"/** @jsxImportSource @opentui/solid */
+const _MODULE_REMAINDER: &str = r#"/** @jsxImportSource @romatui/solid */
 // P-COMP for P.3: `TextPart`'s <markdown> (routes/session/message-parts.tsx) with the `romacode.merman` plugin's
 // code-block renderer, as the TUI registers it, over a message with a flowchart and a sequence diagram fence.
 // crates/mermaid/tests/all/markdown.rs compares romacode_ui::markdown with the Mermaid plugin's renderer against it.

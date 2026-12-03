@@ -1,14 +1,14 @@
 //! Rust counterpart of the TypeScript module `romacode/packages/tui/src/theme/color.ts`.
 //!
 //! Color math (`ansiToRgba`, `tint`), ported 1:1. The `RGBA` value type from
-//! `@opentui/core` is mirrored by the std-only `Rgba` struct.
+//! `@romatui/core` is mirrored by the std-only `Rgba` struct.
 //!
 // Original imports (mapped to crate modules):
-//   import { RGBA } from "@opentui/core"
+//   import { RGBA } from "@romatui/core"
 
 #![allow(dead_code, unused_variables, unused_imports, non_upper_case_globals, non_snake_case)]
 
-/// The `RGBA` value type (`@opentui/core`): channels normalized to 0..1.
+/// The `RGBA` value type (`@romatui/core`): channels normalized to 0..1.
 #[derive(Debug, Clone, Copy, PartialEq)]
 pub struct Rgba {
     pub r: f32,

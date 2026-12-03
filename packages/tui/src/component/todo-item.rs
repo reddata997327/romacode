@@ -2,7 +2,7 @@
 //! Same module identity, names and responsibilities; Rust semantics.
 
 // Original imports (mapped to crate modules):
-//   import { TextAttributes } from "@opentui/core"
+//   import { TextAttributes } from "@romatui/core"
 //   import type { ResolvedTheme } from "@romacode/theme/tui"
 //   import { todoMarker, type Todo } from "../util/todo"
 

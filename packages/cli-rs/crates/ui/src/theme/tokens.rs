@@ -1,6 +1,6 @@
 //! Semantic tokens for one resolved theme view.
 
-use opentui::style::Color;
+use romatui::style::Color;
 
 /// Which states an action or form field is in. [`Stateful::state`] picks the first set state in the order
 /// disabled, pressed, focused, selected, hovered.

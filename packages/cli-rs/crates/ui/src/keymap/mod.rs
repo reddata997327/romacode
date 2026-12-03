@@ -9,14 +9,14 @@ mod tests;
 pub use config::{Keybinds, default_value, description};
 pub use generated::{DEFINITIONS, Definition, LEADER_DEFAULT};
 
-use opentui::input::KeyEvent;
-use opentui::keymap::addons::{self, EDIT_COMMANDS, ManagedTextarea, TimedLeader};
-use opentui::keymap::extras::{FormatOptions, format_command_bindings, format_key_sequence};
-use opentui::keymap::{
+use romatui::input::KeyEvent;
+use romatui::keymap::addons::{self, EDIT_COMMANDS, ManagedTextarea, TimedLeader};
+use romatui::keymap::extras::{FormatOptions, format_command_bindings, format_key_sequence};
+use romatui::keymap::{
     Binding, Command, CommandQuery, Condition, Disposer, Key, KeyReason, KeyResult, Keymap, Layer, Outcome, RunResult,
     Stroke, Visibility,
 };
-use opentui::widget::EditorAction;
+use romatui::widget::EditorAction;
 use std::cell::{Cell, RefCell};
 use std::rc::Rc;
 use std::time::Duration;
@@ -126,7 +126,7 @@ pub struct TuiCommand {
 
 impl TuiCommand {
     /// A named command.
-    pub fn new<R: opentui::keymap::IntoOutcome>(
+    pub fn new<R: romatui::keymap::IntoOutcome>(
         id: impl Into<String>,
         run: impl Fn(Option<&str>, Option<&KeyEvent>) -> R + 'static,
     ) -> Self {
@@ -134,7 +134,7 @@ impl TuiCommand {
     }
 
     /// An inline command bound to `bind`.
-    pub fn inline<R: opentui::keymap::IntoOutcome>(
+    pub fn inline<R: romatui::keymap::IntoOutcome>(
         bind: impl Into<String>,
         run: impl Fn(Option<&str>, Option<&KeyEvent>) -> R + 'static,
     ) -> Self {
@@ -604,7 +604,7 @@ impl<T: Clone + PartialEq + 'static> TuiKeymap<T> {
         let run = command.run.clone();
         let invocation = self.invocation.clone();
         let name = id.to_owned();
-        let mut engine = Command::new(id, move |context: &opentui::keymap::CommandContext<T>| {
+        let mut engine = Command::new(id, move |context: &romatui::keymap::CommandContext<T>| {
             let input = invocation
                 .borrow()
                 .as_ref()
@@ -810,7 +810,7 @@ impl<T: Clone + PartialEq + 'static> TuiKeymap<T> {
         read(labels.commands.entry(id.to_owned()).or_insert(shortcuts).as_ref())
     }
 
-    fn sequences(&self, id: &str) -> Option<Vec<Vec<opentui::keymap::KeySequencePart>>> {
+    fn sequences(&self, id: &str) -> Option<Vec<Vec<romatui::keymap::KeySequencePart>>> {
         let query =
             CommandQuery { names: Some(vec![id.to_owned()]), ..CommandQuery::visibility(Visibility::Registered) };
         if self.keymap.commands(&query).is_empty() {
@@ -836,14 +836,14 @@ impl<T: Clone + PartialEq + 'static> TuiKeymap<T> {
     /// description and group of what each runs (`Keymap.useState().active` in `keymap.tsx`).
     pub fn active(&self) -> Vec<Active> {
         self.sync_mode();
-        let options = opentui::keymap::ActiveKeyOptions { include_metadata: true, ..Default::default() };
+        let options = romatui::keymap::ActiveKeyOptions { include_metadata: true, ..Default::default() };
         self.keymap
             .active_keys(options)
             .into_iter()
             .map(|key| {
                 let command = key.command_info.as_deref();
                 let part =
-                    opentui::keymap::KeySequencePart { stroke: key.stroke, display: key.display, token: key.token };
+                    romatui::keymap::KeySequencePart { stroke: key.stroke, display: key.display, token: key.token };
                 Active {
                     key: format_key_sequence(std::slice::from_ref(&part), &self.format),
                     title: command.and_then(|command| command.title.clone()),

@@ -2,7 +2,7 @@
 //! Same module identity, names and responsibilities; Rust semantics.
 
 // Original imports (mapped to crate modules):
-//   import type { WidthMethod } from "@opentui/core"
+//   import type { WidthMethod } from "@romatui/core"
 //   import { promptOffsetIndex } from "./display"
 
 #![allow(dead_code, unused_variables, unused_imports, non_upper_case_globals, non_snake_case)]

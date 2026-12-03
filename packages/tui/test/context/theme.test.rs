@@ -2,8 +2,8 @@
 //! Same module identity, names and responsibilities; Rust semantics.
 
 // Original imports (mapped to crate modules):
-//   import { CliRenderEvents, RGBA, type TerminalColors } from "@opentui/core"
-//   import { testRender } from "@opentui/solid"
+//   import { CliRenderEvents, RGBA, type TerminalColors } from "@romatui/core"
+//   import { testRender } from "@romatui/solid"
 //   import { expect, test } from "bun:test"
 //   import { resolveThemeDocument } from "@romacode/theme/tui"
 //   import { ConfigProvider, useConfig, type Info } from "../../src/config"
@@ -17,7 +17,7 @@
 
 
 // ---- remaining module content (verbatim from the TypeScript original) ----
-const _MODULE_REMAINDER: &str = r#"/** @jsxImportSource @opentui/solid */
+const _MODULE_REMAINDER: &str = r#"/** @jsxImportSource @romatui/solid */
 
 
 
@@ -28,7 +28,7 @@ const _MODULE_REMAINDER: &str = r#"/** @jsxImportSource @opentui/solid */
 
 
 
-// OpenTUI emits palette again when an OSC reply arrives after its query ended at DA1.
+// RomaTui emits palette again when an OSC reply arrives after its query ended at DA1.
 test("the system theme follows a palette reply that arrives after the query", async () => {
   await using temporary = await tmpdir()
   const settings: Info = { theme: { name: "system" } }

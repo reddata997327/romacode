@@ -3,8 +3,8 @@
 
 // Original imports (mapped to crate modules):
 //   import { Plugin } from "@romacode/plugin/tui"
-//   import { TextAttributes, type ScrollBoxRenderable } from "@opentui/core"
-//   import { useKeyboard, useTerminalDimensions } from "@opentui/solid"
+//   import { TextAttributes, type ScrollBoxRenderable } from "@romatui/core"
+//   import { useKeyboard, useTerminalDimensions } from "@romatui/solid"
 //   import { createMemo, createSignal, Show } from "solid-js"
 //   import { Spinner } from "../../component/spinner"
 //   import { useConfig } from "../../config"

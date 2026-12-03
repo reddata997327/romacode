@@ -1,7 +1,7 @@
 //! The selected child's transcript follows new entries at the tail.
 
 use romacode_ui::motion::{SPINNER_FRAMES, Spinner};
-use opentui::widget::ScrollEdge;
+use romatui::widget::ScrollEdge;
 
 use crate::prelude::*;
 use crate::prompt::menu::fit;

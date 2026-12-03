@@ -2,8 +2,8 @@
 //! Same module identity, names and responsibilities; Rust semantics.
 
 // Original imports (mapped to crate modules):
-//   import { MouseButton, TextAttributes, type MouseEvent, type ScrollBoxRenderable } from "@opentui/core"
-//   import { useRenderer } from "@opentui/solid"
+//   import { MouseButton, TextAttributes, type MouseEvent, type ScrollBoxRenderable } from "@romatui/core"
+//   import { useRenderer } from "@romatui/solid"
 //   import { truncateFilePath } from "../../ui/file-path"
 //   import { stringWidth } from "../../util/string-width"
 //   import { useTheme } from "../../context/theme"
@@ -273,7 +273,7 @@ fn clampFileTreeScrollTop(scrollTop: f64, itemCount: f64, itemHeight: f64, viewp
 }
 
 // ---- remaining module content (verbatim from the TypeScript original) ----
-const _MODULE_REMAINDER: &str = r#"/** @jsxImportSource @opentui/solid */
+const _MODULE_REMAINDER: &str = r#"/** @jsxImportSource @romatui/solid */
 
 
 

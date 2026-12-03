@@ -9,10 +9,10 @@
 
 
 // ---- remaining module content (verbatim from the TypeScript original) ----
-const _MODULE_REMAINDER: &str = r#"/** @jsxImportSource @opentui/solid */
+const _MODULE_REMAINDER: &str = r#"/** @jsxImportSource @romatui/solid */
 // P-COMP fixtures for DialogSelect's scrolling (packages/tui/src/ui/dialog-select.tsx `scrollToSelection`):
 // crates/ui/tests/all/dialogs.rs. A list of 30 options in three categories, one with a detail row, at 72x30 (a list
-// of 9 rows). Keys sent with no frame between them reach OpenTUI's scroll box in one layout, which sums the
+// of 9 rows). Keys sent with no frame between them reach RomaTui's scroll box in one layout, which sums the
 // relative scrolls before it clamps them; "-frames" fixtures draw a frame after every key instead.
 
 

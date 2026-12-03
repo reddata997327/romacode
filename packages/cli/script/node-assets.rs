@@ -6,7 +6,7 @@
 //   import { copyFile, mkdir, readFile, stat } from "node:fs/promises"
 //   import path from "node:path"
 //   import { fileURLToPath } from "node:url"
-//   import { getNodeAssets } from "@opentui/core/node-assets"
+//   import { getNodeAssets } from "@romatui/core/node-assets"
 //   import { attentionSoundAssets, type NodeTarget, photonWasmAsset } from "../src/node/target"
 //   import { collectFiles } from "./files"
 //   import { resolveRomacodePty } from "./romacode-pty"

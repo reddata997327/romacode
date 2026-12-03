@@ -1,7 +1,7 @@
 //! Statically linked tree-sitter languages and their highlight queries.
 
-use opentui::syntax::tree_sitter::Language;
-use opentui::syntax::{self, CompiledGrammar, Grammar, GrammarError};
+use romatui::syntax::tree_sitter::Language;
+use romatui::syntax::{self, CompiledGrammar, Grammar, GrammarError};
 use std::collections::BTreeSet;
 use std::sync::{Mutex, Once, PoisonError};
 use std::thread;
@@ -31,7 +31,7 @@ macro_rules! entry {
     };
 }
 
-/// opentui-rust's Markdown injections, kept because the widget needs them. Core's nvim-treesitter query names a fence's
+/// romatui-rust's Markdown injections, kept because the widget needs them. Core's nvim-treesitter query names a fence's
 /// language with a directive only Core implements (`#set-lang-from-info-string!`), and its `inline` content leaves
 /// out the punctuation the inline grammar needs. The capture names come from the injected grammars, so the colors
 /// stay Core's.

@@ -10,7 +10,7 @@
 
 // ---- remaining module content (verbatim from the TypeScript original) ----
 const _MODULE_REMAINDER: &str = r#"// Mini starts under a shell's output in a terminal that draws OSC 66 as kitty does. The client takes kitty's text
-// sizing from its XTVERSION reply and draws no probe over the shell rows (OpenTUI #2056, on both sides since 0.9.4).
+// sizing from its XTVERSION reply and draws no probe over the shell rows (RomaTui #2056, on both sides since 0.9.4).
 
 
 export default definePty({

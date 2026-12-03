@@ -3,7 +3,7 @@
 
 // Original imports (mapped to crate modules):
 //   import { expect, test } from "bun:test"
-//   import { CliRenderEvents, InputRenderable } from "@opentui/core"
+//   import { CliRenderEvents, InputRenderable } from "@romatui/core"
 //   import { once } from "node:events"
 //   import { DialogVariant } from "../../src/component/dialog-variant"
 //   import { agent, model, renderLocal } from "../fixture/local"

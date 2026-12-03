@@ -20,9 +20,9 @@ use romacode_tui::Deps;
 use romacode_tui::plugins::host::host;
 use romacode_ui::markdown::CodeBlockRenderers;
 use romacode_ui::theme::Theme;
-use opentui::input::MouseEventKind;
-use opentui::prelude::*;
-use opentui::testing::{Capture, TestApp};
+use romatui::input::MouseEventKind;
+use romatui::prelude::*;
+use romatui::testing::{Capture, TestApp};
 use serde_json::{Value, json};
 
 const SESSION: &str = "ses_c";

@@ -8,8 +8,8 @@ use std::time::{Duration, Instant};
 use romacode_plugin_abi::canvas::{self as list, Op};
 use romacode_plugin_abi::v2::{Cause, Frame};
 use romacode_plugin_abi::{self as abi};
-use opentui::native::BoxSpec;
-use opentui::prelude::*;
+use romatui::native::BoxSpec;
+use romatui::prelude::*;
 
 /// How a mount's canvases call their plugin: `draw` runs the surface's draw for a canvas id, which gives a list or
 /// nothing (the canvas keeps its list; also when the call failed, and the host then ends the mount), and `fail` fails
@@ -29,7 +29,7 @@ pub const TOTAL_BYTES: i64 = 16 << 20;
 pub const LIST_RECORDING: usize = 4 << 20;
 /// The most cells one list may touch at that size, a fill counting each cell of it in the canvas.
 pub const LIST_CELLS: usize = 1 << 18;
-/// The most renderer recording the canvases of one frame may ask for together: half of what OpenTUI records in a
+/// The most renderer recording the canvases of one frame may ask for together: half of what RomaTui records in a
 /// frame (`OT_SCENE_RECORD_BYTES_MAX`, 64 MiB), the rest left to the host's own widgets.
 pub const FRAME_RECORDING: usize = 32 << 20;
 /// What the renderer records for one drawn operation, a text's bytes aside: a draw head and the largest draw record.
@@ -181,7 +181,7 @@ enum Shown {
     Over,
 }
 
-/// A list the canvas keeps: its bytes, what it costs at the size it was last costed for, and its cells as OpenTUI
+/// A list the canvas keeps: its bytes, what it costs at the size it was last costed for, and its cells as RomaTui
 /// records them, each of one column, made by the first paint that replays it.
 struct Kept {
     bytes: Rc<[u8]>,
@@ -299,7 +299,7 @@ impl State {
             work.draw_ns += took;
         });
         // What the call left for after the frame (a failure, the budget's reports) waits on the app's deferred queue,
-        // which OpenTUI's event loop drains once the frame is presented.
+        // which RomaTui's event loop drains once the frame is presented.
         if let Some(bytes) = bytes {
             self.present(drawer, bytes, size);
         }
@@ -596,7 +596,7 @@ fn rows(
     })
 }
 
-/// Which characters are one column wide by OpenTUI's measure, for a cell: the renderer writes a cell's character as
+/// Which characters are one column wide by RomaTui's measure, for a cell: the renderer writes a cell's character as
 /// one column, and one of another width (wide, combining, zero-width, a bidirectional control) would move the
 /// terminal's cursor off the row it draws. A direct-mapped cache of the last measures, as a list of thousands of cells
 /// is prepared at once and a hash a cell cost that a sixth.
@@ -629,7 +629,7 @@ impl Widths {
 
 /// Paints `ops` up to their end or the `pop` that closes the clip they are in, at `size`, culling what does not reach
 /// into the canvas; returns how many it painted. The one place a list becomes paint calls.
-/// The cells of the list `bytes`, a cell's and each of a run's, in order, as OpenTUI records them: a character of
+/// The cells of the list `bytes`, a cell's and each of a run's, in order, as RomaTui records them: a character of
 /// another width than one column is U+FFFD.
 fn prepare(painter: &Painter<'_>, bytes: &[u8]) -> Box<[PaintCell]> {
     let mut widths = Widths::default();
@@ -739,7 +739,7 @@ fn styled(style: list::Style) -> Style {
 mod tests {
     use std::time::{Duration, Instant};
 
-    use opentui::app::HeadlessOptions;
+    use romatui::app::HeadlessOptions;
 
     use super::*;
 

@@ -8,7 +8,7 @@
 //   import type { KeymapCommand, PanelInput, Route } from "@romacode/plugin/tui/context"
 //   import {
 //   import { filetype } from "../../util/filetype"
-//   import { useRenderer, useTerminalDimensions } from "@opentui/solid"
+//   import { useRenderer, useTerminalDimensions } from "@romatui/solid"
 //   import { createEffect, createMemo, createResource, createSignal, For, Match, onCleanup, Show, Switch } from "solid-js"
 //   import { DiffViewerFileTree } from "./diff-viewer-file-tree"
 //   import { DiffFileMenu } from "./diff-viewer-file-menu"
@@ -101,7 +101,7 @@ pub fn DiffViewerContent(_props______context__Plugin_Context___files__readonly_D
 }
 
 // ---- remaining module content (verbatim from the TypeScript original) ----
-const _MODULE_REMAINDER: &str = r#"/** @jsxImportSource @opentui/solid */
+const _MODULE_REMAINDER: &str = r#"/** @jsxImportSource @romatui/solid */
 
 
 

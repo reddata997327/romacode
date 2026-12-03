@@ -3,7 +3,7 @@
 
 // Original imports (mapped to crate modules):
 //   import { expect, test } from "bun:test"
-//   import { BoxRenderable, ImageRenderable, NativeImage, TextRenderable } from "@opentui/core"
+//   import { BoxRenderable, ImageRenderable, NativeImage, TextRenderable } from "@romatui/core"
 //   import { Effect } from "effect"
 //   import { capture, createHarness, execute, type Harness, matches, snapshot, state } from "../src/frontend/actions"
 //   import { SimulationRenderer } from "../src/frontend/renderer"
@@ -34,7 +34,7 @@ test("omits an absent focused renderable from state", () => {
   expect(state(harness)).toEqual({ focused: { editor: false }, elements: [] })
 })
 
-test("normalizes named keys for OpenTUI", async () => {
+test("normalizes named keys for RomaTui", async () => {
   const pressed: Array<readonly [string, object | undefined]> = []
   const harness = {
     renderer: {

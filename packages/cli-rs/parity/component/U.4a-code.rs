@@ -10,7 +10,7 @@
 
 
 // ---- remaining module content (verbatim from the TypeScript original) ----
-const _MODULE_REMAINDER: &str = r#"/** @jsxImportSource @opentui/solid */
+const _MODULE_REMAINDER: &str = r#"/** @jsxImportSource @romatui/solid */
 // P-COMP fixtures of highlighted code and a patch as the transcript's Write and Edit tools show them
 // (routes/session/index.tsx): <code> inside <line_number>, and PatchDiff in the unified view with word wrap.
 // crates/ui/tests/all/content.rs compares romacode_ui::code and romacode_ui::diff with them.

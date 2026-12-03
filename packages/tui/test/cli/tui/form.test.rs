@@ -3,8 +3,8 @@
 
 // Original imports (mapped to crate modules):
 //   import type { RomacodeEvent } from "@romacode/client"
-//   import { InputRenderable, TextareaRenderable } from "@opentui/core"
-//   import { testRender } from "@opentui/solid"
+//   import { InputRenderable, TextareaRenderable } from "@romatui/core"
+//   import { testRender } from "@romatui/solid"
 //   import { expect, test } from "bun:test"
 //   import { mkdir } from "node:fs/promises"
 //   import path from "node:path"
@@ -27,7 +27,7 @@
 
 
 // ---- remaining module content (verbatim from the TypeScript original) ----
-const _MODULE_REMAINDER: &str = r#"/** @jsxImportSource @opentui/solid */
+const _MODULE_REMAINDER: &str = r#"/** @jsxImportSource @romatui/solid */
 
 
 

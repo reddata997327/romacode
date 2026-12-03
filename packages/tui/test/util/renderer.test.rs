@@ -3,8 +3,8 @@
 
 // Original imports (mapped to crate modules):
 //   import { expect, test } from "bun:test"
-//   import { RendererControlState } from "@opentui/core"
-//   import { createTestRenderer } from "@opentui/core/testing"
+//   import { RendererControlState } from "@romatui/core"
+//   import { createTestRenderer } from "@romatui/core/testing"
 //   import { destroyRenderer, setTerminalTitle } from "../../src/util/renderer"
 
 #![allow(dead_code, unused_variables, unused_imports, non_upper_case_globals, non_snake_case)]

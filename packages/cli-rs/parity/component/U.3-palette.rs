@@ -13,7 +13,7 @@
 
 
 // ---- remaining module content (verbatim from the TypeScript original) ----
-const _MODULE_REMAINDER: &str = r#"/** @jsxImportSource @opentui/solid */
+const _MODULE_REMAINDER: &str = r#"/** @jsxImportSource @romatui/solid */
 // P-COMP fixtures for the command palette (packages/tui/src/component/command-palette.tsx) and the help dialog
 // (packages/tui/src/ui/dialog-help.tsx): crates/ui/tests/all/dialogs.rs registers the same global layer of palette
 // commands. "U.3/palette" is the palette as opened, with one suggested command; "U.3/help" is the help dialog.

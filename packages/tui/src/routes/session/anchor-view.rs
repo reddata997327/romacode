@@ -3,8 +3,8 @@
 
 // Original imports (mapped to crate modules):
 //   import { createEffect, createSignal, onCleanup, type Accessor } from "solid-js"
-//   import type { BoxRenderable } from "@opentui/core"
-//   import type { JSX } from "@opentui/solid"
+//   import type { BoxRenderable } from "@romatui/core"
+//   import type { JSX } from "@romatui/solid"
 //   import type { SessionEntry, SessionNode } from "./grouping/session"
 //   import { entryRef } from "./anchors"
 //   import { use } from "./render-context"

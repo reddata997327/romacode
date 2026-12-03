@@ -32,7 +32,7 @@ pub fn TestTuiContexts(_props__ParentProps_______cwd___string_____directory___st
 }
 
 // ---- remaining module content (verbatim from the TypeScript original) ----
-const _MODULE_REMAINDER: &str = r#"/** @jsxImportSource @opentui/solid */
+const _MODULE_REMAINDER: &str = r#"/** @jsxImportSource @romatui/solid */
 
 
 

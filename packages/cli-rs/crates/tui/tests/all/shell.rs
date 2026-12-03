@@ -3,8 +3,8 @@ use crate::support;
 use std::sync::Arc;
 
 use romacode_tui::{Deps, Route};
-use opentui::prelude::*;
-use opentui::testing::TestApp;
+use romatui::prelude::*;
+use romatui::testing::TestApp;
 
 #[test]
 fn a_theme_change_keeps_a_pending_leader_and_the_focus() {
@@ -14,7 +14,7 @@ fn a_theme_change_keeps_a_pending_leader_and_the_focus() {
 
     // The terminal reports a light background between the leader and its second key.
     app.press("ctrl+x");
-    app.event(Event::ThemeMode(opentui::theme::ThemeMode::Light));
+    app.event(Event::ThemeMode(romatui::theme::ThemeMode::Light));
     app.press("l");
     assert!(tui.dialogs.is_open(), "the session list did not open:\n{}", app.text());
     support::wait_for(&app, "Search sessions");
@@ -25,14 +25,14 @@ fn a_theme_change_keeps_a_pending_leader_and_the_focus() {
     app.app().focus(&prompt);
     app.type_text("draft");
     support::wait_for(&app, "draft");
-    app.event(Event::ThemeMode(opentui::theme::ThemeMode::Dark));
+    app.event(Event::ThemeMode(romatui::theme::ThemeMode::Dark));
     app.type_text(" kept");
     support::wait_for(&app, "draft kept");
 }
 
 #[test]
 fn the_system_theme_follows_the_terminal_palette_after_a_color_scheme_change() {
-    use opentui::input::OscColor;
+    use romatui::input::OscColor;
     let app = TestApp::with_options(80, 30, AppOptions { palette_size: 16, ..AppOptions::default() });
     let theme = romacode_local::cli_config::Theme { name: Some("system".into()), mode: None };
     let info = romacode_local::cli_config::Info { theme: Some(theme), ..Default::default() };

@@ -3,9 +3,9 @@
 
 // Original imports (mapped to crate modules):
 //   import { expect, test } from "bun:test"
-//   import { testRender } from "@opentui/solid"
+//   import { testRender } from "@romatui/solid"
 //   import { createSignal } from "solid-js"
-//   import { addDefaultParsers, CodeRenderable, MarkdownRenderable, type Renderable } from "@opentui/core"
+//   import { addDefaultParsers, CodeRenderable, MarkdownRenderable, type Renderable } from "@romatui/core"
 //   import parsers from "../../../src/parsers-config"
 //   import { ConfigProvider } from "../../../src/config"
 //   import { ThemeProvider } from "../../../src/context/theme"

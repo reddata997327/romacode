@@ -2,8 +2,8 @@
 //! Same module identity, names and responsibilities; Rust semantics.
 
 // Original imports (mapped to crate modules):
-//   import { createMarkdownCodeBlockRenderer } from "@opentui/core"
-//   import { useRenderer } from "@opentui/solid"
+//   import { createMarkdownCodeBlockRenderer } from "@romatui/core"
+//   import { useRenderer } from "@romatui/solid"
 //   import { createLatexCodeBlockRenderer } from "../../../latex/src/markdown"
 //   import { useTheme, useThemes } from "../../../tui/src/context/theme"
 //   import { renderComponent } from "../lib/component"
@@ -12,7 +12,7 @@
 
 
 // ---- remaining module content (verbatim from the TypeScript original) ----
-const _MODULE_REMAINDER: &str = r#"/** @jsxImportSource @opentui/solid */
+const _MODULE_REMAINDER: &str = r#"/** @jsxImportSource @romatui/solid */
 // P-COMP fixtures of the LaTeX plugin (packages/latex/src/plugin.ts) in `TextPart`'s <markdown>
 // (routes/session/message-parts.tsx): fences from packages/latex/src/markdown.test.ts, rendered, wide, and
 // invalid. crates/latex/src/tests.rs renders the same documents with romacode_latex::renderer.

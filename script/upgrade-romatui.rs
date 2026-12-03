@@ -1,4 +1,4 @@
-//! Rust counterpart of the TypeScript module `romacode/script/upgrade-opentui.rs`.
+//! Rust counterpart of the TypeScript module `romacode/script/upgrade-romatui.rs`.
 //! Same module identity, names and responsibilities; Rust semantics.
 
 // Original imports (mapped to crate modules):
@@ -9,7 +9,7 @@
 
 // ---- remaining module content (verbatim from the TypeScript original) ----
 const _MODULE_REMAINDER: &str = r#"const args = process.argv.slice(2)
-const usage = "Usage: bun run script/upgrade-opentui.ts [--snapshot] <version>"
+const usage = "Usage: bun run script/upgrade-romatui.ts [--snapshot] <version>"
 
 if (args.includes("--help") || args.includes("-h")) {
   console.log(usage)
@@ -42,7 +42,7 @@ const ver = raw.replace(/^v/, "")
 const root = path.resolve(import.meta.dir, "..")
 const lockfile = path.join(root, "bun.lock")
 const skip = new Set([".git", ".romacode", ".turbo", "dist", "node_modules"])
-const keys = ["@opentui/core", "@opentui/keymap", "@opentui/solid"] as const
+const keys = ["@romatui/core", "@romatui/keymap", "@romatui/solid"] as const
 
 const files = (await Array.fromAsync(new Bun.Glob("**/package.json").scan({ cwd: root }))).filter(
   (file) => !file.split(/[\\/]/).some((part) => skip.has(part)),
@@ -57,7 +57,7 @@ const setVersion = (cur: string) => {
   return ver
 }
 
-// Peer ranges are left alone: @romacode/plugin's @opentui peers are public API, raised only when a type it exports changes.
+// Peer ranges are left alone: @romacode/plugin's @romatui peers are public API, raised only when a type it exports changes.
 const editDeps = (obj: unknown) => {
   if (!obj || typeof obj !== "object") return false
   const map = obj as Record<string, unknown>
@@ -121,11 +121,11 @@ const out = (
 ).filter((item): item is string => item !== null)
 
 if (out.length === 0) {
-  console.log(`No opentui manifest updates needed for ${ver}`)
+  console.log(`No romatui manifest updates needed for ${ver}`)
 }
 
 if (out.length > 0) {
-  console.log(`Updated opentui${snapshot ? " snapshot" : ""} to ${ver} in:`)
+  console.log(`Updated romatui${snapshot ? " snapshot" : ""} to ${ver} in:`)
   for (const file of out) {
     console.log(`- ${file}`)
   }
@@ -142,18 +142,18 @@ if (installCode !== 0) process.exit(installCode)
 
 const stale = await findStaleLockfileEntries()
 if (stale.length > 0) {
-  console.error(`bun.lock still contains stale opentui versions after upgrading to ${ver}:`)
+  console.error(`bun.lock still contains stale romatui versions after upgrading to ${ver}:`)
   for (const item of stale) {
     console.error(`- ${item.entry}: ${item.pkg}@${item.version}`)
   }
   process.exit(1)
 }
 
-console.log("bun.lock opentui versions are consistent")
+console.log("bun.lock romatui versions are consistent")
 
 async function findStaleLockfileEntries() {
   const txt = await Bun.file(lockfile).text()
-  return Array.from(txt.matchAll(/^    "([^"]+)": \["(@opentui\/(?:core(?:-[^@"]+)?|keymap|solid))@([^"]+)"/gm))
+  return Array.from(txt.matchAll(/^    "([^"]+)": \["(@romatui\/(?:core(?:-[^@"]+)?|keymap|solid))@([^"]+)"/gm))
     .map((match) => ({
       entry: match[1]!,
       pkg: match[2]!,

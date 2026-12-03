@@ -2,8 +2,8 @@
 //! Same module identity, names and responsibilities; Rust semantics.
 
 // Original imports (mapped to crate modules):
-//   import { CliRenderEvents, SyntaxStyle, type TerminalColors } from "@opentui/core"
-//   import { useRenderer } from "@opentui/solid"
+//   import { CliRenderEvents, SyntaxStyle, type TerminalColors } from "@romatui/core"
+//   import { useRenderer } from "@romatui/solid"
 //   import {
 //   import {
 //   import { generateSystem, terminalMode } from "../theme/system"
@@ -241,7 +241,7 @@ const themeContext = createSimpleContext({
     let probing = false
     let queued = false
     let disposed = false
-    // OpenTUI emits palette for each query result and again for a reply that arrives after its query ended.
+    // RomaTui emits palette for each query result and again for a reply that arrives after its query ended.
     const handlePalette = (colors: TerminalColors) => {
       if (disposed || !usablePalette(colors)) return
       palette = colors

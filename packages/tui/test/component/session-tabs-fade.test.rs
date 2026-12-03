@@ -3,7 +3,7 @@
 
 // Original imports (mapped to crate modules):
 //   import { describe, expect, test } from "bun:test"
-//   import { RGBA } from "@opentui/core"
+//   import { RGBA } from "@romatui/core"
 //   import { fadeTitleColor } from "../../src/component/session-tabs"
 
 #![allow(dead_code, unused_variables, unused_imports, non_upper_case_globals, non_snake_case)]

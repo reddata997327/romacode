@@ -156,10 +156,10 @@ impl Flood {
                     waiting[plugin].extend(accepted);
                 }
                 Command::Key => {
-                    harness.app.app().dispatch(opentui::prelude::Event::Wake);
+                    harness.app.app().dispatch(romatui::prelude::Event::Wake);
                     harness.app.press("k");
                 }
-                Command::Poll => harness.app.event(opentui::prelude::Event::Wake),
+                Command::Poll => harness.app.event(romatui::prelude::Event::Wake),
                 Command::Frame => {
                     harness.app.render();
                     log(Event::Frame);
@@ -340,7 +340,7 @@ fn a_key_between_paints_is_in_the_next_paints_frame() {
     DRAW_COST.with(|cost| cost.set(Duration::from_micros(400)));
     for _ in 0..40 {
         send(0, 1);
-        harness.app.app().dispatch(opentui::prelude::Event::Wake);
+        harness.app.app().dispatch(romatui::prelude::Event::Wake);
         harness.app.press("j");
         harness.app.advance(Duration::from_millis(16));
         harness.app.render();
@@ -388,7 +388,7 @@ fn sends_between_paints_wake_the_ui_thread_once() {
         let before = romacode_plugin::schedule::work().wakes;
         for _ in 0..25 {
             send(0, 1);
-            harness.app.event(opentui::prelude::Event::Wake);
+            harness.app.event(romatui::prelude::Event::Wake);
         }
         let wakes = romacode_plugin::schedule::work().wakes - before;
         assert_eq!(wakes, 1, "round {round}: wakes between two paints");
@@ -418,7 +418,7 @@ fn the_last_frame_over_the_budget_ends_without_a_call() {
 fn a_wake_handlers_toast_shows_in_the_frame_that_ran_it() {
     let harness = open(Duration::from_millis(4));
     WAKER_B.with(|waker| waker.borrow().as_ref().unwrap().wake());
-    harness.app.event(opentui::prelude::Event::Wake);
+    harness.app.event(romatui::prelude::Event::Wake);
     let toast = || harness.tui.toasts.current().is_some_and(|toast| toast.message == "b woke");
     assert!(!toast(), "the wake ran before a paint");
     let frame = harness.app.render().text();

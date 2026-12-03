@@ -2,7 +2,7 @@
 //! Same module identity, names and responsibilities; Rust semantics.
 
 // Original imports (mapped to crate modules):
-//   import type { RGBA } from "@opentui/core"
+//   import type { RGBA } from "@romatui/core"
 //   import type { Accessor } from "solid-js"
 //   import type { ResolvedTheme, SurfaceName } from "@romacode/theme/tui"
 

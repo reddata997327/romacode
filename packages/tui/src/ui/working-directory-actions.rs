@@ -4,7 +4,7 @@
 // Original imports (mapped to crate modules):
 //   import { createSignal } from "solid-js"
 //   import { openPath } from "@romacode/util/open"
-//   import { useRenderer } from "@opentui/solid"
+//   import { useRenderer } from "@romatui/solid"
 //   import { useClipboard } from "../context/clipboard"
 //   import { useDialog } from "./dialog"
 //   import { DialogSelect } from "./dialog-select"

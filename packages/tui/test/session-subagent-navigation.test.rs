@@ -3,7 +3,7 @@
 
 // Original imports (mapped to crate modules):
 //   import { expect, test } from "bun:test"
-//   import { TextareaRenderable } from "@opentui/core"
+//   import { TextareaRenderable } from "@romatui/core"
 //   import { createAppFixture } from "./fixture/app"
 //   import { session } from "./fixture/local"
 //   import { directory, json } from "./fixture/tui-client"

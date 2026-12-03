@@ -2,8 +2,8 @@
 //! Same module identity, names and responsibilities; Rust semantics.
 
 // Original imports (mapped to crate modules):
-//   import { measureEditText, type BoxRenderable, type ScrollBoxRenderable, type TextareaRenderable } from "@opentui/core"
-//   import { useKeyboard, useRenderer, useTerminalDimensions } from "@opentui/solid"
+//   import { measureEditText, type BoxRenderable, type ScrollBoxRenderable, type TextareaRenderable } from "@romatui/core"
+//   import { useKeyboard, useRenderer, useTerminalDimensions } from "@romatui/solid"
 //   import { For, Show, createEffect, createMemo, createSignal, onCleanup } from "solid-js"
 //   import {
 //   import type { FormBodyState } from "./form.shared"

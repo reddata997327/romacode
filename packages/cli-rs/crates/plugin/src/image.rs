@@ -8,10 +8,10 @@ use std::collections::HashMap;
 use std::rc::{Rc, Weak};
 use std::sync::{Arc, Condvar, Mutex, OnceLock, PoisonError, mpsc};
 
-use opentui::app::ProxyError;
-use opentui::native::{Context, ContextOptions};
-use opentui::prelude::{App, AppProxy};
-use opentui::sys;
+use romatui::app::ProxyError;
+use romatui::native::{Context, ContextOptions};
+use romatui::prelude::{App, AppProxy};
+use romatui::sys;
 
 use crate::limits;
 
@@ -267,7 +267,7 @@ pub(crate) fn size(bytes: &[u8]) -> Option<(u32, u32)> {
 #[derive(Clone)]
 pub enum Picture {
     /// Decoded, in the app's context.
-    Ready(opentui::native::Image),
+    Ready(romatui::native::Image),
     /// Admitted, and decoding on a worker; or bytes that did not decode, which show nothing.
     Pending,
     /// Past a limit: the node shows a placeholder.

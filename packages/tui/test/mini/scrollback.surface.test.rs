@@ -6,7 +6,7 @@
 //   import type { SessionMessageAssistantTool } from "@romacode/client/promise"
 //   import { Writable } from "node:stream"
 //   import {
-//   import { ManualClock, MockTreeSitterClient, createTestRenderer, type TestRenderer } from "@opentui/core/testing"
+//   import { ManualClock, MockTreeSitterClient, createTestRenderer, type TestRenderer } from "@romatui/core/testing"
 //   import { monoSnapshot } from "../../src/mini/mono"
 //   import { RunScrollbackStream } from "../../src/mini/scrollback.surface"
 //   import { entryLook } from "../../src/mini/scrollback.shared"
@@ -39,7 +39,7 @@ afterEach(async () => {
 })
 
 function claim(renderer: TestRenderer): ClaimedCommit[] {
-  // oxlint-disable-next-line no-restricted-globals -- OpenTUI does not expose its external-output queue publicly.
+  // oxlint-disable-next-line no-restricted-globals -- RomaTui does not expose its external-output queue publicly.
   const queue = Reflect.get(renderer, "externalOutputQueue")
   if (!queue || typeof queue !== "object" || !("claim" in queue) || typeof queue.claim !== "function") {
     throw new Error("renderer missing external output queue")

@@ -7,8 +7,8 @@ use std::rc::Rc;
 use romacode_ui::dialog::DialogKeymap;
 use romacode_ui::keymap::{Keybinds, Options};
 use romacode_ui::theme::{Catalog, Theme, ThemeMode};
-use opentui::prelude::*;
-use opentui::testing::TestApp;
+use romatui::prelude::*;
+use romatui::testing::TestApp;
 
 use romacode_plugin_abi::types::{ModelRef, SessionInfo, SessionMessageInfo};
 
@@ -231,10 +231,10 @@ impl Host for TestHost {
         &self,
         _: crate::EventKinds,
         run: Rc<dyn Fn(&abi::types::V2Event)>,
-    ) -> Option<opentui::keymap::Disposer> {
+    ) -> Option<romatui::keymap::Disposer> {
         self.events.borrow_mut().push(run.clone());
         let events = Rc::downgrade(&self.events);
-        Some(opentui::keymap::Disposer::new(move || {
+        Some(romatui::keymap::Disposer::new(move || {
             if let Some(events) = events.upgrade() {
                 events.borrow_mut().retain(|known| !Rc::ptr_eq(known, &run));
             }
@@ -306,10 +306,10 @@ impl Host for TestHost {
         self.verb(format!("install {name} {theme}"));
     }
 
-    fn on_deltas(&self, run: crate::Deltas) -> Option<opentui::keymap::Disposer> {
+    fn on_deltas(&self, run: crate::Deltas) -> Option<romatui::keymap::Disposer> {
         self.deltas.borrow_mut().push(run.clone());
         let deltas = Rc::downgrade(&self.deltas);
-        Some(opentui::keymap::Disposer::new(move || {
+        Some(romatui::keymap::Disposer::new(move || {
             if let Some(deltas) = deltas.upgrade() {
                 deltas.borrow_mut().retain(|known| !Rc::ptr_eq(known, &run));
             }
@@ -1231,7 +1231,7 @@ pub(crate) mod script_loader_tests {
     }
 
     pub(crate) fn footer_text(host: &Rc<TestHost>, registry: &Registry) -> String {
-        let parent = opentui::prelude::View::new(host.app());
+        let parent = romatui::prelude::View::new(host.app());
         parent.add(&registry.mount(&**host, slot::HOME_FOOTER, &SlotInput::default()));
         host.app().root().clear();
         host.app().root().add(&parent);
@@ -1369,7 +1369,7 @@ pub(crate) mod script_loader_tests {
 }
 
 /// `text` as the transcript draws Markdown: in the host's theme, with the registry's fence renderers.
-pub(crate) fn fence_view(host: &dyn Host, registry: &crate::Registry, text: &str) -> opentui::widget::Markdown {
+pub(crate) fn fence_view(host: &dyn Host, registry: &crate::Registry, text: &str) -> romatui::widget::Markdown {
     let theme = host.theme();
     let syntax = romacode_ui::code::syntax_theme(&theme);
     let renderers = registry.code_blocks({

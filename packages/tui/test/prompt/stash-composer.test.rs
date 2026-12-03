@@ -2,7 +2,7 @@
 //! Same module identity, names and responsibilities; Rust semantics.
 
 // Original imports (mapped to crate modules):
-//   import { InputRenderable } from "@opentui/core"
+//   import { InputRenderable } from "@romatui/core"
 //   import { expect, test } from "bun:test"
 //   import { takeDraft } from "../../src/component/prompt/draft-stash"
 //   import { createAppFixture } from "../fixture/app"

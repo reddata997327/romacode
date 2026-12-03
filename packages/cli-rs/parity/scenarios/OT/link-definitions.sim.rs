@@ -9,7 +9,7 @@
 
 // ---- remaining module content (verbatim from the TypeScript original) ----
 const _MODULE_REMAINDER: &str = r#"// A reply with reference links, a table, and the link reference definitions at its end: the definitions hide and
-// every link resolves, as CommonMark says (OpenTUI #2049, on both sides since 0.9.4).
+// every link resolves, as CommonMark says (RomaTui #2049, on both sides since 0.9.4).
 
 const duration = { line: "· \\d.*", reason: "the turn duration depends on timing, also in length; the row ends there" }
 

@@ -3,7 +3,7 @@
 
 // Original imports (mapped to crate modules):
 //   import { expect, test } from "bun:test"
-//   import { BoxRenderable } from "@opentui/core"
+//   import { BoxRenderable } from "@romatui/core"
 //   import { Effect } from "effect"
 //   import { SimulationSemantics as Reader } from "@romacode/simulation/frontend/semantics"
 //   import { SimulationRenderer } from "@romacode/simulation/frontend/renderer"

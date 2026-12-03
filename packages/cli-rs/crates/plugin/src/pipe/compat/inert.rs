@@ -2,7 +2,7 @@
 //! Same module identity, names and responsibilities; Rust semantics.
 
 // Original imports (mapped to crate modules):
-//   import { core, promises, solid } from "./opentui.gen"
+//   import { core, promises, solid } from "./romatui.gen"
 
 #![allow(dead_code, unused_variables, unused_imports, non_upper_case_globals, non_snake_case)]
 
@@ -42,7 +42,7 @@ pub fn exports(_module: String /* "core" | "solid" */, _own: String /* Record<st
 }
 
 // ---- remaining module content (verbatim from the TypeScript original) ----
-const _MODULE_REMAINDER: &str = r#"// Stand-ins let unused OpenTUI imports link. Report the first actual use of an unsupported export.
+const _MODULE_REMAINDER: &str = r#"// Stand-ins let unused RomaTui imports link. Report the first actual use of an unsupported export.
 
 const warned = new Set<string>()
 const promised = new Set(promises)
@@ -50,7 +50,7 @@ const promised = new Set(promises)
 function warn(name: string) {
   if (warned.has(name)) return
   warned.add(name)
-  console.warn(`${name} from @opentui is not supported by romacode-native yet; it does nothing`)
+  console.warn(`${name} from @romatui is not supported by romacode-native yet; it does nothing`)
 }
 
 // Methods of an inert instance, and of a class that extends an inert class, do nothing and answer nothing.

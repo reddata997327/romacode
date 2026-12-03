@@ -3,7 +3,7 @@
 
 // Original imports (mapped to crate modules):
 //   import { createMemo } from "solid-js"
-//   import { useRenderer } from "@opentui/solid"
+//   import { useRenderer } from "@romatui/solid"
 //   import { useData } from "../../context/data"
 //   import { DialogSelect } from "../../ui/dialog-select"
 //   import { useClipboard } from "../../context/clipboard"

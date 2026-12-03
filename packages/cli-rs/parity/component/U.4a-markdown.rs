@@ -9,7 +9,7 @@
 
 
 // ---- remaining module content (verbatim from the TypeScript original) ----
-const _MODULE_REMAINDER: &str = r#"/** @jsxImportSource @opentui/solid */
+const _MODULE_REMAINDER: &str = r#"/** @jsxImportSource @romatui/solid */
 // P-COMP fixtures of assistant text as the transcript shows it (`TextPart`, routes/session/message-parts.tsx): the
 // TUI's <markdown> props, rendered and completed, over a small corpus. crates/ui/tests/all/content.rs compares
 // romacode_ui::markdown with them. The documents are shared with Rust through parity/fixtures/U.4a/corpus.json.

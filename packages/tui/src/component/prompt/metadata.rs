@@ -2,8 +2,8 @@
 //! Same module identity, names and responsibilities; Rust semantics.
 
 // Original imports (mapped to crate modules):
-//   import { RGBA, TextAttributes, type BoxRenderable } from "@opentui/core"
-//   import { useTerminalDimensions } from "@opentui/solid"
+//   import { RGBA, TextAttributes, type BoxRenderable } from "@romatui/core"
+//   import { useTerminalDimensions } from "@romatui/solid"
 //   import { createMemo, createSignal, Show } from "solid-js"
 //   import { useTheme } from "../../context/theme"
 //   import { Locale } from "../../util/locale"

@@ -3,8 +3,8 @@
 
 // Original imports (mapped to crate modules):
 //   import { expect, test } from "bun:test"
-//   import { ScrollBoxRenderable, type Renderable } from "@opentui/core"
-//   import { TestRecorder } from "@opentui/core/testing"
+//   import { ScrollBoxRenderable, type Renderable } from "@romatui/core"
+//   import { TestRecorder } from "@romatui/core/testing"
 //   import type { SessionMessageInfo } from "@romacode/client"
 //   import { mkdir } from "node:fs/promises"
 //   import { createAppFixture } from "./fixture/app"

@@ -2,7 +2,7 @@
 //! Same module identity, names and responsibilities; Rust semantics.
 
 // Original imports (mapped to crate modules):
-//   import type { ProgramStatus, ProgramStatusKind } from "@opentui/core"
+//   import type { ProgramStatus, ProgramStatusKind } from "@romatui/core"
 //   import { createHash } from "node:crypto"
 //   import { createEffect, onCleanup } from "solid-js"
 

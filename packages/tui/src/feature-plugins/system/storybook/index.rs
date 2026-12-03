@@ -3,7 +3,7 @@
 
 // Original imports (mapped to crate modules):
 //   import { Plugin } from "@romacode/plugin/tui"
-//   import { useTerminalDimensions } from "@opentui/solid"
+//   import { useTerminalDimensions } from "@romatui/solid"
 //   import { createSignal, For, type JSX } from "solid-js"
 //   import { StoryFooter } from "./footer"
 //   import { mermanLayoutsStory } from "./merman-layouts"

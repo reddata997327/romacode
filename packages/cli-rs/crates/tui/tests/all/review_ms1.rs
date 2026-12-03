@@ -8,8 +8,8 @@ use std::time::Duration;
 use romacode_api::memory::{Memory, Route as MemoryRoute};
 use romacode_api::transport::{BoxFuture, Request, Response, Transport};
 use romacode_tui::{Deps, Route, Tui};
-use opentui::testing::TestApp;
-use opentui::widget::Widget;
+use romatui::testing::TestApp;
+use romatui::widget::Widget;
 use serde_json::{Value, json};
 
 const DIRECTORY: &str = "/project";

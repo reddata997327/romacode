@@ -4,7 +4,7 @@
 // Original imports (mapped to crate modules):
 //   import { createEffect, createMemo, createSignal, on, onCleanup } from "solid-js"
 //   import { createStore } from "solid-js/store"
-//   import { useKeyboard, useRenderer } from "@opentui/solid"
+//   import { useKeyboard, useRenderer } from "@romatui/solid"
 //   import { isDeepEqual } from "remeda"
 //   import { createSimpleContext } from "./helper"
 //   import { useClient } from "./client"

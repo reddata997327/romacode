@@ -13,7 +13,7 @@ pub struct Capture;
 
 #[cfg(not(any(unix, windows)))]
 impl Capture {
-    pub fn start(_app: &opentui::prelude::App) -> std::io::Result<Self> {
+    pub fn start(_app: &romatui::prelude::App) -> std::io::Result<Self> {
         Ok(Self)
     }
 
@@ -28,7 +28,7 @@ mod capture {
     use std::sync::atomic::{AtomicBool, Ordering};
     use std::thread::JoinHandle;
 
-    use opentui::prelude::*;
+    use romatui::prelude::*;
 
     use super::{Line, sys};
 

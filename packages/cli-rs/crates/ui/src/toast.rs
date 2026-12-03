@@ -2,7 +2,7 @@
 
 use crate::bind;
 use crate::theme::{Theme, ThemeError};
-use opentui::prelude::*;
+use romatui::prelude::*;
 use std::cell::{Cell, RefCell};
 use std::collections::VecDeque;
 use std::rc::{Rc, Weak};

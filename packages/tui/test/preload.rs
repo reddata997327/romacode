@@ -2,13 +2,13 @@
 //! Same module identity, names and responsibilities; Rust semantics.
 
 // Original imports (mapped to crate modules):
-//   import { NativeError, NativeStatus, OptimizedBuffer } from "@opentui/core"
+//   import { NativeError, NativeStatus, OptimizedBuffer } from "@romatui/core"
 
 #![allow(dead_code, unused_variables, unused_imports, non_upper_case_globals, non_snake_case)]
 
 
 // ---- remaining module content (verbatim from the TypeScript original) ----
-const _MODULE_REMAINDER: &str = r#"// Workaround: OpenTUI's test renderer can read a frame while the native writer is still flushing
+const _MODULE_REMAINDER: &str = r#"// Workaround: RomaTui's test renderer can read a frame while the native writer is still flushing
 // output, which throws OutputBusy until the event loop runs. Frame reads poll, so fall back to the
 // last frame read from the buffer. Remove once captureCharFrame waits for output idle upstream.
 const frames = new WeakMap<OptimizedBuffer, Uint8Array>()

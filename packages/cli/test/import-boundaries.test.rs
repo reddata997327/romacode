@@ -97,7 +97,7 @@ async function bundleInputs(entrypoint: string) {
         "--target=bun",
         "--format=esm",
         "--packages=bundle",
-        "--external=@opentui/core-*",
+        "--external=@romatui/core-*",
         `--metafile=${metafile}`,
         `--outdir=${path.join(temporary, "out")}`,
       ],

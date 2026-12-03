@@ -7,7 +7,7 @@ use std::time::Duration;
 use romacode_api::memory::{Logged, Memory, Route as MemoryRoute};
 use romacode_api::pty::{self, Incoming, Remote};
 use romacode_tui::Deps;
-use opentui::keymap::RunResult;
+use romatui::keymap::RunResult;
 use serde_json::{Value, json};
 
 use crate::support::{self, Harness, WAIT, deref_harness};

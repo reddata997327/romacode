@@ -2,8 +2,8 @@
 //! Same module identity, names and responsibilities; Rust semantics.
 
 // Original imports (mapped to crate modules):
-//   import { TextAttributes, type MarkdownInlineHook, type MarkdownRenderable } from "@opentui/core"
-//   import { useRenderer } from "@opentui/solid"
+//   import { TextAttributes, type MarkdownInlineHook, type MarkdownRenderable } from "@romatui/core"
+//   import { useRenderer } from "@romatui/solid"
 //   import { createEffect, createSignal, untrack } from "solid-js"
 //   import { parseSessionMention, sessionMentions } from "@romacode/util/session-mention"
 //   import { displayLabel } from "@romacode/util/session-title-fallback"

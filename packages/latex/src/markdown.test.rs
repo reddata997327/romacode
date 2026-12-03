@@ -4,7 +4,7 @@
 // Original imports (mapped to crate modules):
 //   import { afterEach, expect, test } from "bun:test"
 //   import {
-//   import { createTestRenderer } from "@opentui/core/testing"
+//   import { createTestRenderer } from "@romatui/core/testing"
 //   import { renderLatex } from "./render"
 //   import { createLatexCodeBlockRenderer } from "./markdown"
 

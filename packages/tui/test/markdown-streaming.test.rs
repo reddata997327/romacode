@@ -3,8 +3,8 @@
 
 // Original imports (mapped to crate modules):
 //   import { afterEach, expect, test } from "bun:test"
-//   import { CodeRenderable, MarkdownRenderable, SyntaxStyle } from "@opentui/core"
-//   import { testRender, useRenderer } from "@opentui/solid"
+//   import { CodeRenderable, MarkdownRenderable, SyntaxStyle } from "@romatui/core"
+//   import { testRender, useRenderer } from "@romatui/solid"
 //   import { batch, createSignal } from "solid-js"
 
 #![allow(dead_code, unused_variables, unused_imports, non_upper_case_globals, non_snake_case)]

@@ -2,7 +2,7 @@
 //! Same module identity, names and responsibilities; Rust semantics.
 
 // Original imports (mapped to crate modules):
-//   import { useRenderer } from "@opentui/solid"
+//   import { useRenderer } from "@romatui/solid"
 //   import { useClient } from "../context/client"
 //   import { useToast } from "../ui/toast"
 //   import { isMissingMedia } from "../util/media"

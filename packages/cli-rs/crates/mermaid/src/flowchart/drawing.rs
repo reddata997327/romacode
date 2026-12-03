@@ -33,12 +33,12 @@ pub enum Style {
 
 pub type Grid = Canvas<Style>;
 
-/// OpenTUI's `ITALIC` attribute bit, as TS stores it.
+/// RomaTui's `ITALIC` attribute bit, as TS stores it.
 pub fn italic() -> u8 {
     4
 }
 
-/// OpenTUI's `BOLD` attribute bit, as TS stores it.
+/// RomaTui's `BOLD` attribute bit, as TS stores it.
 pub fn bold() -> u8 {
     1
 }

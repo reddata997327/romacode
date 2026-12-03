@@ -2,7 +2,7 @@
 //! Same module identity, names and responsibilities; Rust semantics.
 
 // Original imports (mapped to crate modules):
-//   import { useKeyboard, useTerminalDimensions } from "@opentui/solid"
+//   import { useKeyboard, useTerminalDimensions } from "@romatui/solid"
 //   import type { VcsFileStatus } from "@romacode/client"
 //   import { createMemo, For } from "solid-js"
 //   import { createStore } from "solid-js/store"

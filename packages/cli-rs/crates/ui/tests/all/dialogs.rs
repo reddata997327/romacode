@@ -5,8 +5,8 @@ use romacode_ui::keymap::{KeymapLayer, TuiCommand};
 use romacode_ui::select::{self, SelectAction, SelectOption, SelectProps};
 use romacode_ui::theme::{Catalog, Theme, ThemeError, ThemeMode};
 use romacode_ui::{alert, confirm, fuzzy, help, palette, path, prompt, toast};
-use opentui::prelude::*;
-use opentui::testing::TestApp;
+use romatui::prelude::*;
+use romatui::testing::TestApp;
 use std::cell::RefCell;
 use std::rc::Rc;
 use std::time::Duration;
@@ -27,7 +27,7 @@ fn kit(width: u16, height: u16) -> Kit {
         width,
         height,
         AppOptions {
-            theme: opentui::theme::Theme { background: theme().background.base, ..opentui::theme::Theme::default() },
+            theme: romatui::theme::Theme { background: theme().background.base, ..romatui::theme::Theme::default() },
             light_theme: None,
             ..AppOptions::default()
         },
@@ -311,7 +311,7 @@ fn a_drag_over_a_toast_selects_its_text_without_running_the_action() {
     kit.app.hover(action, y as u16);
     let capture = kit.app.render();
     let cell = capture.cell(action.into(), y as u32).unwrap();
-    assert!(cell.attributes.contains(opentui::style::Attributes::BOLD));
+    assert!(cell.attributes.contains(romatui::style::Attributes::BOLD));
     // A plain click still runs it.
     kit.app.advance(Duration::from_millis(600));
     kit.app.click(x, y as u16);

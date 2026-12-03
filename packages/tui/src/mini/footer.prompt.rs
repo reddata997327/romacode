@@ -3,7 +3,7 @@
 
 // Original imports (mapped to crate modules):
 //   import {
-//   import { useRenderer, useTerminalDimensions } from "@opentui/solid"
+//   import { useRenderer, useTerminalDimensions } from "@romatui/solid"
 //   import { deleteCells, normalizePromptContent } from "../prompt/content"
 //   import { deduplicatePromptImages, promptAttachmentLabel } from "../prompt/attachment"
 //   import { resolvePastedAttachments } from "../component/prompt/local-attachment"
@@ -215,7 +215,7 @@ const _MODULE_REMAINDER: &str = r#"// Prompt composer and its state machine for 
 // `@` autocomplete for files, subagents, and project references.
 // It produces a PromptState that RunPromptBody renders as a slim single-line
 // composer while the footer view renders any active menus below it.
-/** @jsxImportSource @opentui/solid */
+/** @jsxImportSource @romatui/solid */
 
 
 

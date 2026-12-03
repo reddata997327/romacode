@@ -9,7 +9,7 @@ use crate::support::{self, Harness};
 use romacode_plugin::abi;
 use romacode_plugin::interact::{self, Ledger};
 use romacode_tui::{Deps, Tui};
-use opentui::input::{Event as Input, KeyCode, KeyEvent, Modifiers, MouseButton, MouseEventKind};
+use romatui::input::{Event as Input, KeyCode, KeyEvent, Modifiers, MouseButton, MouseEventKind};
 
 #[derive(Clone, Copy, Debug, PartialEq, Eq)]
 enum Key {

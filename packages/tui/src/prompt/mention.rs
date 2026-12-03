@@ -8,7 +8,7 @@
 //!
 // Original imports (mapped to crate modules):
 //   import type { PromptInput, PromptMention } from "@romacode/schema"
-//   import { measureEditText, type WidthMethod } from "@opentui/core"
+//   import { measureEditText, type WidthMethod } from "@romatui/core"
 //   import type { EditablePromptInput } from "./codec"
 //   import { expandTrackedPastedText } from "./part"
 

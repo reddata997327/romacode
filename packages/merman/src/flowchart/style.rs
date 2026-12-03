@@ -2,7 +2,7 @@
 //! Same module identity, names and responsibilities; Rust semantics.
 
 // Original imports (mapped to crate modules):
-//   import { RGBA, type StyledText } from "@opentui/core"
+//   import { RGBA, type StyledText } from "@romatui/core"
 //   import type { DiagramCanvas } from "../core/canvas.js"
 //   import { renderDiagramGridStyledTextByStyle } from "../core/render-grid.js"
 //   import {

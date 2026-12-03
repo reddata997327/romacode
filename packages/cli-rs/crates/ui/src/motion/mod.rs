@@ -13,10 +13,10 @@ pub use scanner::{ScannerOptions, ScannerStyle, scanner_colors, scanner_frames};
 pub use spinner::{ColorFn, SPINNER_FRAMES, SPINNER_INTERVAL, Spinner, SpinnerColor, one_cell_color, spinner_frame};
 pub use text::{FadeInText, ShimmerText, fade_strength, shimmer_strength};
 
-use opentui::App;
-use opentui::app::{AnimationTick, Cx};
-use opentui::style::Color;
-use opentui::widget::{Painter, WeakWidget, Widget};
+use romatui::App;
+use romatui::app::{AnimationTick, Cx};
+use romatui::style::Color;
+use romatui::widget::{Painter, WeakWidget, Widget};
 use std::cell::{Cell, OnceCell, RefCell};
 use std::rc::Rc;
 use std::time::Duration;
@@ -51,7 +51,7 @@ pub fn set_running(app: &App, running: bool) {
 /// motion runs. With a `step` below the app's frame rate it ticks `1 / step` times a second and moves one step per
 /// tick; otherwise it moves on every frame ([`App::animate`]) by the time between frames. It stops at `limit`.
 ///
-/// The ticks follow the widget, so OpenTUI parks them while no frame draws it: hidden, detached, culled, or scrolled
+/// The ticks follow the widget, so RomaTui parks them while no frame draws it: hidden, detached, culled, or scrolled
 /// fully out of view. A parked widget wakes the app at most twice more, and its next draw resumes the ticks. The
 /// per-frame form follows no widget, so a frame that did not paint the widget in view stops it, and the widget's next
 /// paint starts it again. So an undrawn widget costs no frames and no wakeups. A still motion never moves. With the

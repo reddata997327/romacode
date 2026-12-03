@@ -46,7 +46,7 @@ pub fn createMermaidCodeBlockRenderer(_ctx: RenderContext, _input: String /* Mer
     //   return (token, context) => {
     //     const kind = detectMermaidDiagram(token.text)
     //     if (!kind) return undefined
-    //     // OpenTUI's default block ID is the stable identity available for this fence across st
+    //     // RomaTui's default block ID is the stable identity available for this fence across st
 }
 
 // ---- remaining module content (verbatim from the TypeScript original) ----

@@ -3,7 +3,7 @@
 
 // Original imports (mapped to crate modules):
 //   import { expect, test } from "bun:test"
-//   import { ResourceContext, RGBA } from "@opentui/core"
+//   import { ResourceContext, RGBA } from "@romatui/core"
 //   import {
 //   import {
 

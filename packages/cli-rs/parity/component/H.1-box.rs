@@ -8,9 +8,9 @@
 
 
 // ---- remaining module content (verbatim from the TypeScript original) ----
-const _MODULE_REMAINDER: &str = r#"/** @jsxImportSource @opentui/solid */
-// P-COMP fixture of plain OpenTUI elements with explicit colors, the cross-language check of the harness:
-// crates/parity/tests/component.rs draws the same box with opentui-rust and expects equal cells.
+const _MODULE_REMAINDER: &str = r#"/** @jsxImportSource @romatui/solid */
+// P-COMP fixture of plain RomaTui elements with explicit colors, the cross-language check of the harness:
+// crates/parity/tests/component.rs draws the same box with romatui-rust and expects equal cells.
 
 await renderComponent({
   fixture: "H.1/box",

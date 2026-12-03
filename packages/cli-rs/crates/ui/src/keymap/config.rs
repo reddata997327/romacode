@@ -1,8 +1,8 @@
 //! Applies keybind overrides to the generated defaults.
 
 use super::generated::DEFINITIONS;
-use opentui::keymap::extras::{BindingItem, BindingLookup, BindingValue};
-use opentui::keymap::{Binding, Key, KeyEventType, Stroke};
+use romatui::keymap::extras::{BindingItem, BindingLookup, BindingValue};
+use romatui::keymap::{Binding, Key, KeyEventType, Stroke};
 use serde_json::{Map, Value};
 
 /// Every keybind name with its bindings: the user's value, else the default.

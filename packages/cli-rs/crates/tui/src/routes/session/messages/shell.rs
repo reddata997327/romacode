@@ -8,7 +8,7 @@ use romacode_api::generated::{
 use romacode_store::Data;
 use romacode_ui::motion::Spinner;
 use romacode_util::text_boundary;
-use opentui::input::strip_ansi_sequences;
+use romatui::input::strip_ansi_sequences;
 use unicode_width::UnicodeWidthChar;
 
 use super::list::{Context, Switch};

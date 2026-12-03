@@ -10,9 +10,9 @@ use romacode_plugin_abi::v2::{ContentRef, DiffView, Node, Source};
 use romacode_plugin_abi::{self as abi};
 use romacode_ui::diff::Patch;
 use romacode_ui::theme::Theme;
-use opentui::prelude::*;
-use opentui::style::Color;
-use opentui::syntax::SyntaxTheme;
+use romatui::prelude::*;
+use romatui::style::Color;
+use romatui::syntax::SyntaxTheme;
 
 use crate::canvas::{Canvas, Drawer};
 use crate::image::Picture;
@@ -85,7 +85,7 @@ fn count(f: impl FnOnce(&mut Work)) {
     crate::tally(&WORK, f);
 }
 
-/// The deepest a plugin's tree may nest, in OpenTUI layout levels. OpenTUI refuses a node past 256 levels with an
+/// The deepest a plugin's tree may nest, in RomaTui layout levels. RomaTui refuses a node past 256 levels with an
 /// error that ends the TUI; the host's own views take the levels above a surface, and a nested slot's claims nest
 /// their own trees, each held to this bound, below it.
 pub const MAX_DEPTH: u16 = 64;
@@ -129,7 +129,7 @@ pub(crate) fn count_decoded() {
     count(|work| work.parses += 1);
 }
 
-/// The most rows a list's estimates may add up to. OpenTUI lays out in `f32`, which holds whole rows exactly up to
+/// The most rows a list's estimates may add up to. RomaTui lays out in `f32`, which holds whole rows exactly up to
 /// 2^24: past it rows would collide, and the window would never settle.
 pub const MAX_ROWS: u64 = 1 << 24;
 
@@ -152,10 +152,10 @@ pub enum Refused {
     Kept(String),
     /// A node shows content the mount does not have.
     Content(ContentRef),
-    /// The widgets the tree would hold nest deeper than [`MAX_DEPTH`], kept subtrees included; OpenTUI's layout
+    /// The widgets the tree would hold nest deeper than [`MAX_DEPTH`], kept subtrees included; RomaTui's layout
     /// fails the whole TUI past its own limit.
     Deep,
-    /// A size in percent that is not a finite number of 0 or more, which OpenTUI's layout refuses with an error that
+    /// A size in percent that is not a finite number of 0 or more, which RomaTui's layout refuses with an error that
     /// ends the TUI.
     Number,
     /// A node with state, verbs or events without an id: a scroll, a canvas, a list or its item, an input, an anchor,
@@ -313,18 +313,18 @@ pub(crate) enum Extra {
     /// An added file over 3,000 lines, in chunks mounted near the view, and the text it shows.
     Chunked(Rc<romacode_ui::diff::Chunked>, Rc<str>),
     /// The Markdown, and the text it shows.
-    Markdown(opentui::widget::Markdown, Rc<str>),
+    Markdown(romatui::widget::Markdown, Rc<str>),
     Slot(Option<SlotMount>),
     Canvas(Canvas),
     /// The field, the value the tree gave it last, and the edits it reported as `change` since ([`Edits`]).
     Input(Field, RefCell<String>, Edits),
     List(Box<List>),
     /// The code and the text it shows.
-    Code(opentui::widget::Code, Rc<str>),
+    Code(romatui::widget::Code, Rc<str>),
     /// The box that holds the host's code view of the claimed fence: its background restyles with the theme.
     Fence(View),
     /// The image.
-    Image(opentui::widget::ImageView),
+    Image(romatui::widget::ImageView),
     /// In the tree before, a subtree that the tree being adopted holds again; its widget moved to wherever the tree
     /// has its id now.
     Taken,
@@ -354,8 +354,8 @@ fn echo(edits: &mut std::collections::VecDeque<(u64, String)>, value: &str, seen
 /// An input of one line or many.
 #[derive(Clone)]
 pub(crate) enum Field {
-    Line(opentui::widget::Input),
-    Lines(opentui::widget::Textarea),
+    Line(romatui::widget::Input),
+    Lines(romatui::widget::Textarea),
 }
 
 impl Field {
@@ -466,7 +466,7 @@ impl Tree {
         for doomed in pass.doomed.drain(..) {
             drop_mounted(doomed);
         }
-        // A box built again takes the focus from the subtrees it held (OpenTUI's `subtree_removed`): it comes back, or
+        // A box built again takes the focus from the subtrees it held (RomaTui's `subtree_removed`): it comes back, or
         // goes to the widget that took over from a focused one.
         if app.focused().is_none()
             && let Some(widget) = pass.refocus.take().or(focused.filter(|widget| attached(app, widget)))
@@ -553,7 +553,7 @@ impl Tree {
     }
 
     /// Calls `f` with each image widget the tree shows and its source, in the items of its lists too.
-    pub(crate) fn each_image(&self, f: &mut dyn FnMut(&Source, &opentui::widget::ImageView)) {
+    pub(crate) fn each_image(&self, f: &mut dyn FnMut(&Source, &romatui::widget::ImageView)) {
         each(&self.nodes, &mut |node| {
             if let (Node::Image { content, .. }, Extra::Image(image)) = (&node.node, &node.extra) {
                 f(content, image);
@@ -701,7 +701,7 @@ impl Tree {
     }
 
     /// The ids of the boxes and the fields that can take the focus, in the mounted items of lists too: none in a
-    /// hidden box, which OpenTUI focuses not.
+    /// hidden box, which RomaTui focuses not.
     pub fn focusable(&self) -> Vec<String> {
         let field = crate::loader::requests::serves(abi::FOCUS_INPUT);
         fn walk(nodes: &[Mounted], field: bool, out: &mut Vec<String>) {
@@ -1896,7 +1896,7 @@ impl Pass<'_, '_> {
     }
 
     /// Shows a patch's or a Markdown's node in its widget: `text` when it is new, else its view when it changed and
-    /// its theme. OpenTUI's diff builds its lines again on any setter, so nothing unchanged is set.
+    /// its theme. RomaTui's diff builds its lines again on any setter, so nothing unchanged is set.
     fn show(&mut self, mounted: &mut Mounted, text: Option<Rc<str>>, rebuild: bool, view_changed: bool) {
         let env = self.env;
         let syntax = self.syntax();
@@ -2065,7 +2065,7 @@ impl Pass<'_, '_> {
             let slot = (self.env.slot)(path);
             let widget = match &slot {
                 Some(slot) => slot.as_any(),
-                None => opentui::widget::Fragment::new(self.env.host.app()).as_any(),
+                None => romatui::widget::Fragment::new(self.env.host.app()).as_any(),
             };
             let extra = Extra::Slot(slot);
             return Mounted {
@@ -2201,7 +2201,7 @@ impl Pass<'_, '_> {
             Node::Scroll { height, follow, layout, scrollbar, .. } => {
                 // A scroll may be smaller than its content, as CSS's `overflow` makes `min-height: auto` zero; one that
                 // cannot shrink below its content takes the content's height, and every row is laid out and painted.
-                // Its scrollbar in OpenTUI Core's own colors, as a TS plugin's `<scrollbox>` draws it.
+                // Its scrollbar in RomaTui Core's own colors, as a TS plugin's `<scrollbox>` draws it.
                 let scroll = ScrollBox::new(app)
                     .scrollbars(*scrollbar)
                     .scrollbar_colors(Color::rgb(0x9a, 0x9e, 0xa3), Color::rgb(0x25, 0x25, 0x27))
@@ -2222,9 +2222,9 @@ impl Pass<'_, '_> {
             }
             Node::Input { id, value, placeholder, lines, layout, .. } => {
                 let field = match lines {
-                    None => Field::Line(opentui::widget::Input::new(app).placeholder(placeholder).set_value(value)),
+                    None => Field::Line(romatui::widget::Input::new(app).placeholder(placeholder).set_value(value)),
                     Some(rows) => Field::Lines(
-                        opentui::widget::Textarea::new(app)
+                        romatui::widget::Textarea::new(app)
                             .placeholder(placeholder)
                             .set_text(value)
                             .height(u32::from(*rows))
@@ -2284,7 +2284,7 @@ impl Pass<'_, '_> {
                 (code.as_any(), Extra::Code(code, text))
             }
             Node::Image { content, fit, layout, .. } => {
-                let image = opentui::widget::ImageView::new(app).fit(image_fit(*fit)).image(decoded(env, content));
+                let image = romatui::widget::ImageView::new(app).fit(image_fit(*fit)).image(decoded(env, content));
                 lay_out(&image, layout);
                 (image.as_any(), Extra::Image(image))
             }
@@ -2335,7 +2335,7 @@ impl Pass<'_, '_> {
     }
 }
 
-/// Puts the widgets of `out` in `parent` in their order, moving only those out of place. OpenTUI paints and hit-tests
+/// Puts the widgets of `out` in `parent` in their order, moving only those out of place. RomaTui paints and hit-tests
 /// siblings of one z-index in child order, so they paint as a fresh mount's do where they overlap. The parent's other
 /// children are the old ones that go after the pass; they are stepped over.
 fn place(parent: &View, out: &[Mounted], reused: &[bool]) {
@@ -2352,7 +2352,7 @@ fn place(parent: &View, out: &[Mounted], reused: &[bool]) {
             at += 1;
         }
         if children.get(at) != Some(&widget.id()) {
-            // Not yet placed, so it is after `at` or in another parent; OpenTUI's index counts the other children.
+            // Not yet placed, so it is after `at` or in another parent; RomaTui's index counts the other children.
             children.retain(|id| *id != widget.id());
             children.insert(at, widget.id());
             parent.insert(at, widget);
@@ -2424,10 +2424,10 @@ fn dynamic(node: &Node, children: &[Mounted]) -> bool {
     ) || children.iter().any(|child| child.dynamic)
 }
 
-fn diff_view(view: DiffView) -> opentui::widget::DiffView {
+fn diff_view(view: DiffView) -> romatui::widget::DiffView {
     match view {
-        DiffView::Unified => opentui::widget::DiffView::Unified,
-        DiffView::Split => opentui::widget::DiffView::Split,
+        DiffView::Unified => romatui::widget::DiffView::Unified,
+        DiffView::Split => romatui::widget::DiffView::Split,
     }
 }
 
@@ -2606,18 +2606,18 @@ fn paint_field(field: &Field, theme: &Theme) {
 }
 
 /// The image `source` decoded to, once its worker is done.
-fn decoded(env: &Env<'_>, source: &Source) -> Option<opentui::native::Image> {
+fn decoded(env: &Env<'_>, source: &Source) -> Option<romatui::native::Image> {
     match (env.image)(source) {
         Picture::Ready(image) => Some(image),
         Picture::Pending | Picture::Over => None,
     }
 }
 
-fn image_fit(fit: romacode_plugin_abi::v2::Fit) -> opentui::native::ImageFit {
+fn image_fit(fit: romacode_plugin_abi::v2::Fit) -> romatui::native::ImageFit {
     match fit {
-        romacode_plugin_abi::v2::Fit::Contain => opentui::native::ImageFit::Contain,
-        romacode_plugin_abi::v2::Fit::Cover => opentui::native::ImageFit::Cover,
-        romacode_plugin_abi::v2::Fit::Fill => opentui::native::ImageFit::Fill,
+        romacode_plugin_abi::v2::Fit::Contain => romatui::native::ImageFit::Contain,
+        romacode_plugin_abi::v2::Fit::Cover => romatui::native::ImageFit::Cover,
+        romacode_plugin_abi::v2::Fit::Fill => romatui::native::ImageFit::Fill,
     }
 }
 

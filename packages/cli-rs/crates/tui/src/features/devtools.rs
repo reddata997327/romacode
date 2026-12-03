@@ -401,7 +401,7 @@ impl Bar {
         tui.app.request_redraw();
     }
 
-    /// Keeps the widget a press lands on until the release, and tells whether `event` is that release. OpenTUI keeps
+    /// Keeps the widget a press lands on until the release, and tells whether `event` is that release. RomaTui keeps
     /// the pressed widget weakly; a redraw in between would otherwise free it and the release would be lost.
     fn release(&self, event: &MouseEvent, widget: &std::rc::Weak<View>) -> bool {
         match event.kind {

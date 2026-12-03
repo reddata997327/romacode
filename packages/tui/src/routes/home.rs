@@ -20,7 +20,7 @@
 //   import { useLocation } from "../context/location"
 //   import { FormPrompt } from "./session/form"
 //   import { Slot } from "../plugin/render"
-//   import { useTerminalDimensions } from "@opentui/solid"
+//   import { useTerminalDimensions } from "@romatui/solid"
 //   import { useTheme } from "../context/theme"
 //   import { useUpdateNotification } from "../context/update-notification"
 //   import { useExit } from "../context/exit"

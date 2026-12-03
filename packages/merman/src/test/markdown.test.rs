@@ -6,8 +6,8 @@
 //   import { mkdir } from "node:fs/promises"
 //   import { tmpdir } from "node:os"
 //   import { join } from "node:path"
-//   import { CodeRenderable, MarkdownRenderable, RGBA, SyntaxStyle, TextRenderable, TreeSitterClient } from "@opentui/core"
-//   import { createTestRenderer } from "@opentui/core/testing"
+//   import { CodeRenderable, MarkdownRenderable, RGBA, SyntaxStyle, TextRenderable, TreeSitterClient } from "@romatui/core"
+//   import { createTestRenderer } from "@romatui/core/testing"
 //   import { createMermaidMarkdownRenderer } from "../markdown.js"
 
 #![allow(dead_code, unused_variables, unused_imports, non_upper_case_globals, non_snake_case)]

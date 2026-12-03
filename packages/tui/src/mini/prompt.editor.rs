@@ -2,7 +2,7 @@
 //! Same module identity, names and responsibilities; Rust semantics.
 
 // Original imports (mapped to crate modules):
-//   import type { WidthMethod } from "@opentui/core"
+//   import type { WidthMethod } from "@romatui/core"
 //   import type { RunPromptPart } from "./types"
 //   import { realignPromptMentions } from "../prompt/mention"
 //   import { parseSlashHead } from "../prompt/parse"

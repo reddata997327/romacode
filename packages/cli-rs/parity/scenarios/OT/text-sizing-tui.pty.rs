@@ -10,7 +10,7 @@
 
 // ---- remaining module content (verbatim from the TypeScript original) ----
 const _MODULE_REMAINDER: &str = r#"// The TUI starts under a shell's output in a terminal that draws OSC 66 as kitty does. After exit the shell rows come
-// back whole: no text sizing probe overwrites them (OpenTUI #2056, on both sides since 0.9.4).
+// back whole: no text sizing probe overwrites them (RomaTui #2056, on both sides since 0.9.4).
 
 
 export default definePty({

@@ -13,8 +13,8 @@ pub use romacode_ui::keymap::{Bind, KeymapLayer, TuiCommand};
 pub use romacode_ui::select::{self, SelectOption, SelectProps};
 pub use romacode_ui::theme::{Live, Paints, Theme};
 pub use romacode_ui::toast::{ToastOptions, Variant};
-pub use opentui::keymap::{Condition, Disposer};
-pub use opentui::prelude::*;
+pub use romatui::keymap::{Condition, Disposer};
+pub use romatui::prelude::*;
 pub use serde_json::{Value, json};
 
 pub use crate::app::Tui;

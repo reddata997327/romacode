@@ -43,9 +43,9 @@ romacode-tui = { path = "crates/tui", default-features = false }
 romacode-ui = { path = "crates/ui" }
 romacode-util = { path = "crates/util" }
 
-# OpenTUI's Rust crates (`packages/rust` of reddata997327/opentui), pinned exactly to a release on crates.io. The crate
-# has no native library: script/opentui-native.ts installs the release's, checked against its table; see README.md.
-opentui = { version = "=0.9.12", features = ["static", "tokio", "tree-sitter"] }
+# RomaTui's Rust crates (`packages/rust` of reddata997327/romatui), from the self-hosted rename of OpenTUI v0.9.12.
+# The crate has no native library: script/romatui-native.rs installs the release's, checked against its table; see README.md.
+romatui = { git = "https://github.com/reddata997327/romatui", rev = "85b981a560b9b3a1a778144bd90b62bcf40ff18a", dir = "packages/rust/crates/romatui", features = ["static", "tokio", "tree-sitter"] }
 
 # Expected third-party crates, declared once so steps rarely edit manifests. A crate takes one with
 # `name.workspace = true` and adds features with `features = [...]`.
@@ -61,7 +61,7 @@ log = { version = "0.4", features = ["std"] }
 memchr = "2"
 # Script plugins, behind romacode-plugin's default feature `script`: psychoscript's VM and compiler.
 # Pinned to the `romacode-carrier` integration branch until the psychoscript changes land upstream.
-psychoscript = { git = "https://github.com/reddata997327/psychoscript", rev = "52337cb6114aa93ad24e2303984257b41fda7c52" }
+psychoscript = { git = "https://github.com/reddata997327/psychoscript", rev = "156fc9da148faf3a701b8cd314c29bfed01ade2c" }
 notify = "8"
 percent-encoding = "2"
 rand = "0.10"
@@ -86,7 +86,7 @@ url = "2"
 windows-sys = "0.61"
 
 # Tree-sitter grammars for romacode-ui's `grammars` feature (crates/ui/src/grammars), pinned to
-# the WASM releases packages/tui/src/parsers-config.ts loads where crates.io has them. The five opentui bundles take
+# the WASM releases packages/tui/src/parsers-config.ts loads where crates.io has them. The five romatui bundles take
 # its versions.
 tree-sitter-javascript = "0.25"
 tree-sitter-md = "0.5"
@@ -108,7 +108,7 @@ tree-sitter-clojure-orchard = "0.2.9"
 tree-sitter-cpp = "=0.23.4"
 tree-sitter-elixir = "=0.3.5"
 tree-sitter-haskell = "=0.23.1"
-tree-sitter-hcl = { git = "https://github.com/tree-sitter-grammars/tree-sitter-hcl", tag = "v1.2.0" }
+tree-sitter-hcl = { git = "https://github.com/reddata997327/tree-sitter-hcl", tag = "v1.2.0" }
 tree-sitter-java = "=0.23.5"
 tree-sitter-julia = "=0.23.1"
 tree-sitter-lua = "=0.5.0"
@@ -133,11 +133,11 @@ debug = "line-tables-only"
 # Dependencies optimised a little, which the workspace's tests run on: a workspace test run took 166 s instead of 185 s,
 # for 8 to 14 s more in a cold build and 3% more in target/. The workspace's own crates stay at 0, so an edit rebuilds
 # as fast as before (opt-level 1 for them took an edit in tui from 5 s to 9-25 s). Full optimisation for the ones that
-# do the most work in the tests: OpenTUI's Rust side, JSON, and tree-sitter's runtime.
+# do the most work in the tests: RomaTui's Rust side, JSON, and tree-sitter's runtime.
 [profile.dev.package."*"]
 opt-level = 1
 
-[profile.dev.package.opentui]
+[profile.dev.package.romatui]
 opt-level = 3
 
 [profile.dev.package.serde_json]

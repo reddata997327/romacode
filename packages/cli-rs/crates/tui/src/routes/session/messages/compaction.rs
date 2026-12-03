@@ -2,7 +2,7 @@
 
 use romacode_api::generated::{SessionMessageCompaction, TokenUsageInfo};
 use romacode_ui::motion::Spinner;
-use opentui::widget::Markdown;
+use romatui::widget::Markdown;
 
 use super::super::find::FindPartId;
 use super::super::find_view::FindMarkdown;

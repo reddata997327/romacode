@@ -7,8 +7,8 @@ use std::sync::Arc;
 use std::time::{Duration, Instant};
 
 use romacode_api::memory::{Memory, Route as MemoryRoute};
-use opentui::app::HeadlessOptions;
-use opentui::prelude::*;
+use romatui::app::HeadlessOptions;
+use romatui::prelude::*;
 use serde_json::{Value, json};
 use tokio_tungstenite::tungstenite::{self, Message};
 

@@ -9,11 +9,11 @@ use std::time::Duration;
 
 use romacode_plugin_abi::{self as abi, Fence, Fenced, Line, v2};
 use romacode_ui::theme::Theme;
-use opentui::input::{MouseButton, MouseEventKind};
-use opentui::keymap::Disposer;
-use opentui::prelude::*;
-use opentui::style::Color;
-use opentui::widget::CodeBlock;
+use romatui::input::{MouseButton, MouseEventKind};
+use romatui::keymap::Disposer;
+use romatui::prelude::*;
+use romatui::style::Color;
+use romatui::widget::CodeBlock;
 
 use crate::{Claimed, Host, SlotInput, reconcile, slot};
 
@@ -54,7 +54,7 @@ pub(crate) struct Mount {
 /// The plugin a render's mount is charged to, and what times the host's work for its nodes as the plugin's.
 pub(crate) type Charge = (Rc<str>, crate::surface::HostTime);
 
-/// The renders for a new size a claim gets within one frame; OpenTUI lays a frame out at most 8 times.
+/// The renders for a new size a claim gets within one frame; RomaTui lays a frame out at most 8 times.
 const RESIZE_DRAWS: u8 = 2;
 
 impl Mount {
@@ -109,7 +109,7 @@ impl Mount {
 
     /// Gives the claim its laid-out size, and renders it again when the size changes. It renders in the frame that
     /// laid it out, which lays the new node out again, so the frame shows the claim at its size. A claim whose node
-    /// changes its own size each time could lay out without end, and OpenTUI fails the frame past a few rounds: past
+    /// changes its own size each time could lay out without end, and RomaTui fails the frame past a few rounds: past
     /// [`RESIZE_DRAWS`] in one frame, the claim renders after it, from a timer, which wakes the loop.
     fn size(&self, weak: Weak<Self>, owner: Weak<dyn Host>) {
         self.root.on_resize(move |cx, rect| {
@@ -159,7 +159,7 @@ impl Mount {
             abi::Render::Hide => None,
             abi::Render::Show(node) if fits(&node) => Some(node),
             abi::Render::Show(_) => {
-                log::error!("a claim in slot {}: its node nests too deep or has a size OpenTUI refuses", self.path);
+                log::error!("a claim in slot {}: its node nests too deep or has a size RomaTui refuses", self.path);
                 return;
             }
         };
@@ -284,7 +284,7 @@ pub(crate) fn root_layout(root: &View, layout: &abi::Layout) {
         .min_height(Length::Undefined)
         .max_height(Length::Undefined);
     [Edge::Top, Edge::Right, Edge::Bottom, Edge::Left].into_iter().for_each(|edge| drop(root.margin_edge(edge, 0)));
-    // OpenTUI has no way back from absolute: a root an earlier layout made absolute stays out of the flow, at the
+    // RomaTui has no way back from absolute: a root an earlier layout made absolute stays out of the flow, at the
     // edges it was given.
     lay_out(root, layout);
 }
@@ -459,7 +459,7 @@ pub(crate) fn clickable(widget: &impl Widget, click: abi::Click, act: &Act) -> R
     cell
 }
 
-/// OpenTUI's wrap of `wrap`.
+/// RomaTui's wrap of `wrap`.
 pub(crate) fn wrap_mode(wrap: abi::Wrap) -> WrapMode {
     match wrap {
         abi::Wrap::Word => WrapMode::Word,
@@ -529,8 +529,8 @@ pub(crate) fn style_box(
     }
 }
 
-/// Whether OpenTUI can lay out `node`: it nests no deeper than [`reconcile::MAX_DEPTH`] levels and its sizes in
-/// percent are finite numbers of 0 or more. OpenTUI ends the TUI on either, so a node that fails is not drawn. The
+/// Whether RomaTui can lay out `node`: it nests no deeper than [`reconcile::MAX_DEPTH`] levels and its sizes in
+/// percent are finite numbers of 0 or more. RomaTui ends the TUI on either, so a node that fails is not drawn. The
 /// walk stops at the bound.
 /// Whether `lines` are within one node's text and a tree's rows ([`crate::limits`]).
 fn admits_lines(lines: &[Line]) -> Result<(), crate::limits::Over> {
@@ -601,7 +601,7 @@ pub fn fits(node: &abi::Node) -> bool {
 }
 
 pub(crate) fn lay_out<W: Widget>(widget: &W, layout: &abi::Layout) -> W {
-    // A size OpenTUI refuses never reaches it; `fits` keeps such a node from being drawn at all.
+    // A size RomaTui refuses never reaches it; `fits` keeps such a node from being drawn at all.
     if !reconcile::sizes_ok(layout) {
         return widget.clone();
     }
@@ -661,7 +661,7 @@ fn length(value: abi::Width) -> Length {
     }
 }
 
-/// The cells of `edges` at each of OpenTUI's edges.
+/// The cells of `edges` at each of RomaTui's edges.
 pub(crate) fn edges_of(edges: &abi::Edges) -> [(Edge, i16); 4] {
     [(Edge::Top, edges.top), (Edge::Right, edges.right), (Edge::Bottom, edges.bottom), (Edge::Left, edges.left)]
 }
@@ -680,9 +680,9 @@ pub(crate) fn bordered(view: &View, theme: &Theme, border: &abi::Border) {
     view.border(border_style(border.style))
         .border_sides(sides)
         .border_color(color(theme, border.color.as_ref()).unwrap_or(Color::rgb(255, 255, 255)));
-    // OpenTUI refuses a longer title with an error that ends the TUI; no title that long fits a row anyway.
+    // RomaTui refuses a longer title with an error that ends the TUI; no title that long fits a row anyway.
     let cut =
-        |title: &String| title[..title.floor_char_boundary(opentui::sys::OT_BUFFER_TEXT_BYTES_MAX as usize)].to_owned();
+        |title: &String| title[..title.floor_char_boundary(romatui::sys::OT_BUFFER_TEXT_BYTES_MAX as usize)].to_owned();
     let alignment = |align: abi::TitleAlign| match align {
         abi::TitleAlign::Left => Alignment::Left,
         abi::TitleAlign::Center => Alignment::Center,
@@ -696,7 +696,7 @@ pub(crate) fn bordered(view: &View, theme: &Theme, border: &abi::Border) {
     }
 }
 
-/// OpenTUI's border style of `border`.
+/// RomaTui's border style of `border`.
 pub(crate) fn border_style(border: abi::BorderStyle) -> BorderStyle {
     match border {
         abi::BorderStyle::Single => BorderStyle::Single,
@@ -979,7 +979,7 @@ pub(crate) fn color(theme: &Theme, value: Option<&abi::Color>) -> Option<Color> 
 mod tests {
     use super::*;
     use romacode_ui::theme::{Catalog, ThemeMode};
-    use opentui::testing::TestApp;
+    use romatui::testing::TestApp;
 
     #[test]
     fn a_box_lays_out_its_1_5_properties() {
@@ -1037,8 +1037,8 @@ mod tests {
         let rigid = || rows(2).into_iter().map(|row| row.layout(abi::Layout::default().shrink(false))).collect();
         assert_eq!(draw(abi::Node::column(rigid()).layout(low)).3, 2);
         assert_eq!(draw(abi::Node::column(rigid()).overflow(abi::Overflow::Hidden).layout(low)).3, 1);
-        // A title past OpenTUI's limit for a box's titles is cut, at a character, and the frame still renders.
-        let long = format!("{}é", "t".repeat(opentui::sys::OT_BUFFER_TEXT_BYTES_MAX as usize - 1));
+        // A title past RomaTui's limit for a box's titles is cut, at a character, and the frame still renders.
+        let long = format!("{}é", "t".repeat(romatui::sys::OT_BUFFER_TEXT_BYTES_MAX as usize - 1));
         let (_, _, corner, _) = draw(abi::Node::column(rows(1)).border(abi::Border::new().title(long)));
         assert_eq!(corner.symbol.as_str(), "┌");
     }
@@ -1163,7 +1163,7 @@ mod tests {
         assert_eq!(gone.borrow().len(), 2);
         // Keep with no previous widget, or with a foreign widget this Fences instance never drew, falls back to code.
         assert!(fences.render(&block(&app, None), &theme, |_| Fenced::Keep).is_none());
-        let foreign = opentui::widget::Text::new(&app, "foreign").as_any();
+        let foreign = romatui::widget::Text::new(&app, "foreign").as_any();
         assert!(fences.render(&block(&app, Some(&foreign)), &theme, |_| Fenced::Keep).is_none());
         assert_eq!(gone.borrow().len(), 2);
     }

@@ -11,8 +11,8 @@ use romacode_ui::keymap::{COMMAND_PALETTE_COMMAND, Keybinds, Slash};
 use romacode_ui::theme::{Effect, ModeSetting, TerminalColors, ThemeMode, ThemeState, ThemeStateOptions};
 use romacode_ui::toast::Toasts;
 use romacode_ui::{help, palette};
-use opentui::app::ProxyError;
-use opentui::widget::Textarea;
+use romatui::app::ProxyError;
+use romatui::widget::Textarea;
 
 use crate::features::startup::{Args, Startup};
 use crate::prelude::*;
@@ -650,7 +650,7 @@ pub fn options() -> AppOptions {
 }
 
 /// Runs the TUI on the terminal until it quits.
-pub fn run(launch: Launch) -> opentui::Result<()> {
+pub fn run(launch: Launch) -> romatui::Result<()> {
     let mut options = options();
     options.host.terminal.mouse = crate::features::system_commands::mouse_tracking(&launch.deps.config);
     if let Some(manifest) = crate::features::drive::manifest() {
@@ -668,7 +668,7 @@ pub fn run(launch: Launch) -> opentui::Result<()> {
 }
 
 /// Runs the TUI on `app` until it quits; `started` runs once the TUI is mounted.
-pub fn run_on(app: App, launch: Launch, started: impl FnOnce(&Rc<Tui>) -> opentui::Result<()>) -> opentui::Result<()> {
+pub fn run_on(app: App, launch: Launch, started: impl FnOnce(&Rc<Tui>) -> romatui::Result<()>) -> romatui::Result<()> {
     let tui = mount_with(&app, launch.deps, launch.args);
     if let Some(external) = launch.plugins {
         crate::plugins::host::external(&tui, external);
@@ -1027,14 +1027,14 @@ fn slash(name: &str, aliases: &[&str]) -> Slash {
     Slash::new(name).aliases(aliases.iter().copied())
 }
 
-fn app_theme(theme: &Theme) -> opentui::theme::Theme {
-    opentui::theme::Theme {
+fn app_theme(theme: &Theme) -> romatui::theme::Theme {
+    romatui::theme::Theme {
         background: theme.background.base,
         foreground: theme.text.base,
         muted: theme.text.muted,
         selection_bg: theme.background.selection,
         selection_fg: theme.text.selection,
-        ..opentui::theme::Theme::default()
+        ..romatui::theme::Theme::default()
     }
 }
 
@@ -1098,7 +1098,7 @@ fn persist(files: &Files, effects: Vec<Effect>) {
 mod tests {
     use super::*;
     use events::{State, Status};
-    use opentui::testing::TestApp;
+    use romatui::testing::TestApp;
 
     fn state(status: Status) -> State {
         State { status, attempt: 0, error: None }

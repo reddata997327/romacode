@@ -11,14 +11,14 @@ use romacode_plugin_abi::v2::{
     Target, Top, TranscriptView,
 };
 use romacode_plugin_abi::{self as abi};
-use opentui::input::MouseEventKind;
-use opentui::prelude::*;
-use opentui::widget::ScrollCause;
+use romatui::input::MouseEventKind;
+use romatui::prelude::*;
+use romatui::widget::ScrollCause;
 
 use crate::reconcile::{Extra, Mounted};
 use crate::surface::Surface;
 
-/// Rounds of the hook in one frame. OpenTUI's stepper allows 8 solves a frame, and other widgets need some.
+/// Rounds of the hook in one frame. RomaTui's stepper allows 8 solves a frame, and other widgets need some.
 pub const ROUNDS: u32 = 6;
 /// `layout` calls a mount gets in a frame: one, and one more after the view the first asked for with `again`.
 pub const DELIVERIES: u32 = 2;
@@ -1390,7 +1390,7 @@ fn hashers() -> (impl Hasher, impl Hasher, impl Hasher) {
 
 /// The offset `scrollIntoView({ block: "nearest" })` gives rows `y..y + height` from offset `top`, below `inset` rows of
 /// a `viewport`: no move when the node is inside, or covers the view from above and below; otherwise the edge that is
-/// out comes in, but a node taller than the view shows its start (OpenTUI's `scroll_into_view` does the same).
+/// out comes in, but a node taller than the view shows its start (RomaTui's `scroll_into_view` does the same).
 fn nearest(y: i32, height: i32, top: i32, viewport: i32, inset: i32) -> i32 {
     let (y, height, top, viewport, inset) =
         (i64::from(y), i64::from(height), i64::from(top), i64::from(viewport), i64::from(inset));
@@ -1460,7 +1460,7 @@ impl SplitState {
         let bar = View::new(app).width(1).height(Length::percent(100.0));
         let handle = View::new(app)
             .absolute()
-            .position(opentui::layout::Edge::Top, 0)
+            .position(romatui::layout::Edge::Top, 0)
             .width(2)
             .height(Length::percent(100.0))
             .z_index(10)
@@ -1492,11 +1492,11 @@ impl SplitState {
             let rect = state.view.rect();
             let column = i32::from(event.x) - rect.screen_x.round() as i32;
             match event.kind {
-                MouseEventKind::Down(opentui::input::MouseButton::Left) => {
+                MouseEventKind::Down(romatui::input::MouseButton::Left) => {
                     state.dragging.set(true);
                     state.paint();
                 }
-                MouseEventKind::Drag(opentui::input::MouseButton::Left) if state.dragging.get() => {
+                MouseEventKind::Drag(romatui::input::MouseButton::Left) if state.dragging.get() => {
                     let width = state.fit(column, rect.width);
                     if width != state.width.get() {
                         state.width.set(width);
@@ -1549,7 +1549,7 @@ impl SplitState {
         if let Some(first) = &*self.first.borrow() {
             first.width(u32::from(width)).shrink(0.0);
         }
-        self.handle.position(opentui::layout::Edge::Left, width.saturating_sub(1));
+        self.handle.position(romatui::layout::Edge::Left, width.saturating_sub(1));
     }
 
     fn paint(&self) {

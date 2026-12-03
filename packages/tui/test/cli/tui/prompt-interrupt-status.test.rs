@@ -2,8 +2,8 @@
 //! Same module identity, names and responsibilities; Rust semantics.
 
 // Original imports (mapped to crate modules):
-//   import { RGBA } from "@opentui/core"
-//   import { testRender } from "@opentui/solid"
+//   import { RGBA } from "@romatui/core"
+//   import { testRender } from "@romatui/solid"
 //   import { expect, test } from "bun:test"
 //   import { PromptInterruptStatus } from "../../../src/component/prompt"
 
@@ -11,7 +11,7 @@
 
 
 // ---- remaining module content (verbatim from the TypeScript original) ----
-const _MODULE_REMAINDER: &str = r#"/** @jsxImportSource @opentui/solid */
+const _MODULE_REMAINDER: &str = r#"/** @jsxImportSource @romatui/solid */
 
 
 

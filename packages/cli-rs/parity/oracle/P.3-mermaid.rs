@@ -2,8 +2,8 @@
 //! Same module identity, names and responsibilities; Rust semantics.
 
 // Original imports (mapped to crate modules):
-//   import { createTestRenderer } from "@opentui/core/testing"
-//   import type { TextRenderable } from "@opentui/core"
+//   import { createTestRenderer } from "@romatui/core/testing"
+//   import type { TextRenderable } from "@romatui/core"
 //   import { resolveThemeDocument } from "../../../theme/src/tui/index.ts"
 //   import { allThemes, parseTheme } from "../../../tui/src/theme/index.ts"
 //   import { createMermaidCodeBlockRenderer } from "../../../merman/src/markdown.ts"

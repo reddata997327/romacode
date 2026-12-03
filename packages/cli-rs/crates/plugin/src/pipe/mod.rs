@@ -17,8 +17,8 @@ use std::rc::{Rc, Weak};
 use std::time::{Duration, Instant};
 
 use romacode_plugin_abi::{HostRequest, Request};
-use opentui::keymap::Disposer;
-use opentui::prelude::*;
+use romatui::keymap::Disposer;
+use romatui::prelude::*;
 
 use crate::interact::{Heard, InputHold};
 use crate::{Definition, ErrorFn, Host};
@@ -2254,7 +2254,7 @@ impl Scripts {
 
     /// Takes `key` into the hold while one holds; remembers each press for a chord's strokes.
     fn intercept(&self, key: KeyEvent, consume: impl FnOnce()) {
-        if key.kind != opentui::input::KeyEventKind::Release && !matches!(key.code, opentui::input::KeyCode::Other(_)) {
+        if key.kind != romatui::input::KeyEventKind::Release && !matches!(key.code, romatui::input::KeyCode::Other(_)) {
             let mut recent = self.recent.borrow_mut();
             if recent.len() == RECENT {
                 recent.pop_front();
@@ -2266,7 +2266,7 @@ impl Scripts {
         if let Some(host) = self.host.upgrade()
             && crate::interact::reserved(&*host, &crate::interact::key_of(&key).0)
         {
-            if key.kind != opentui::input::KeyEventKind::Release {
+            if key.kind != romatui::input::KeyEventKind::Release {
                 self.escape();
             }
             return;
@@ -2282,7 +2282,7 @@ impl Scripts {
         let mut past = self.past();
         // Input while a plugin's dialog that just opened has not focused its field yet waits for that focus; escape does
         // not, as it closes the dialog at once.
-        let escape = matches!(&input, Held::Key(key) if key.code == opentui::input::KeyCode::Escape);
+        let escape = matches!(&input, Held::Key(key) if key.code == romatui::input::KeyCode::Escape);
         let opening = {
             let hold = self.hold.borrow();
             !escape && !hold.holding() && !hold.replaying
@@ -2461,8 +2461,8 @@ impl Scripts {
                 input
             };
             host.app().dispatch(match input {
-                Held::Key(key) => opentui::prelude::Event::Key(key),
-                Held::Paste(text) => opentui::prelude::Event::Paste(text),
+                Held::Key(key) => romatui::prelude::Event::Key(key),
+                Held::Paste(text) => romatui::prelude::Event::Paste(text),
             });
             *self.replayed.borrow_mut() = Past::default();
             self.hold.borrow_mut().replaying = false;
@@ -2545,10 +2545,10 @@ impl Drop for Scripts {
 
 /// Posts a [`Woken`], from the reader thread; a full queue is retried on a thread of its own, as a plugin's wake is.
 fn post(proxy: &AppProxy, id: u64) {
-    if proxy.send(Woken(id)) == Err(opentui::app::ProxyError::Full) {
+    if proxy.send(Woken(id)) == Err(romatui::app::ProxyError::Full) {
         let proxy = proxy.clone();
         let spawned = std::thread::Builder::new().name("js-host-wake".to_owned()).spawn(move || {
-            while proxy.send(Woken(id)) == Err(opentui::app::ProxyError::Full) {
+            while proxy.send(Woken(id)) == Err(romatui::app::ProxyError::Full) {
                 std::thread::sleep(Duration::from_millis(1));
             }
         });
@@ -2638,8 +2638,8 @@ fn palette(host: &dyn Host) -> proto::Palette {
 /// The theme's mode as the setup context names it.
 fn theme_mode(host: &dyn Host) -> String {
     match host.theme_mode() {
-        opentui::theme::ThemeMode::Light => "light".to_owned(),
-        opentui::theme::ThemeMode::Dark => "dark".to_owned(),
+        romatui::theme::ThemeMode::Light => "light".to_owned(),
+        romatui::theme::ThemeMode::Dark => "dark".to_owned(),
     }
 }
 
@@ -3421,8 +3421,8 @@ mod tests {
         let typed = Rc::new(RefCell::new(Vec::new()));
         let seen = typed.clone();
         host.app.app().on_key(move |_, key| {
-            if key.kind == opentui::input::KeyEventKind::Press {
-                seen.borrow_mut().push(opentui::keymap::Stroke::from_event(key).to_string());
+            if key.kind == romatui::input::KeyEventKind::Press {
+                seen.borrow_mut().push(romatui::keymap::Stroke::from_event(key).to_string());
             }
         });
         let seen = typed.clone();

@@ -35,7 +35,7 @@ pub const wheelUp_SOURCE: &str = r#"(x: number, y: number) => `\x1b[<64"#;
 // initialization is performed by the corresponding runtime module.
 
 // ---- remaining module content (verbatim from the TypeScript original) ----
-const _MODULE_REMAINDER: &str = r#"// The TUI home against the fake server, as E.20/copy runs it, for the OpenTUI deviation scenarios.
+const _MODULE_REMAINDER: &str = r#"// The TUI home against the fake server, as E.20/copy runs it, for the RomaTui deviation scenarios.
 const config = JSON.stringify({ experimental: { "new-designs": true }, debug: { devtools: false } })
 
 // SGR mouse reports, 1-based cells.

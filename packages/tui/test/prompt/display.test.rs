@@ -3,8 +3,8 @@
 
 // Original imports (mapped to crate modules):
 //   import { afterAll, describe, expect, test } from "bun:test"
-//   import { measureEditText, TextareaRenderable } from "@opentui/core"
-//   import { createTestRenderer } from "@opentui/core/testing"
+//   import { measureEditText, TextareaRenderable } from "@romatui/core"
+//   import { createTestRenderer } from "@romatui/core/testing"
 //   import { mentionTriggerIndex, promptOffsetIndex, slashTriggerIndex } from "../../src/prompt/display"
 
 #![allow(dead_code, unused_variables, unused_imports, non_upper_case_globals, non_snake_case)]

@@ -11,8 +11,8 @@ use romacode_ui::motion::{Spinner, SpinnerColor};
 use romacode_ui::theme::ThemeMode;
 use romacode_util::error::{self, Context as _};
 use romacode_util::path::Flavor;
-use opentui::native::{Control, KittyKeyboard, MouseTracking};
-use opentui::split::{Scrollback, SplitFooter};
+use romatui::native::{Control, KittyKeyboard, MouseTracking};
+use romatui::split::{Scrollback, SplitFooter};
 
 use crate::footers::Footers;
 use crate::prelude::*;
@@ -232,7 +232,7 @@ struct ShellWait {
     /// The shell's ID, from the `session.shell.started` event of this message.
     shell_id: Option<String>,
     ended: bool,
-    task: Option<opentui::app::TaskHandle>,
+    task: Option<romatui::app::TaskHandle>,
     /// `session.shell` answered; the turn waits for `session.shell.ended` until this timer fires.
     grace: Option<TimerId>,
 }

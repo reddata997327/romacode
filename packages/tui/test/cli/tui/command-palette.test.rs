@@ -2,8 +2,8 @@
 //! Same module identity, names and responsibilities; Rust semantics.
 
 // Original imports (mapped to crate modules):
-//   import { InputRenderable } from "@opentui/core"
-//   import { testRender } from "@opentui/solid"
+//   import { InputRenderable } from "@romatui/core"
+//   import { testRender } from "@romatui/solid"
 //   import { expect, test } from "bun:test"
 //   import { onMount } from "solid-js"
 //   import { ConfigProvider, resolve, type Info, type Interface } from "../../../src/config"
@@ -25,7 +25,7 @@
 
 
 // ---- remaining module content (verbatim from the TypeScript original) ----
-const _MODULE_REMAINDER: &str = r#"/** @jsxImportSource @opentui/solid */
+const _MODULE_REMAINDER: &str = r#"/** @jsxImportSource @romatui/solid */
 
 
 

@@ -319,7 +319,7 @@ fn build(cx: &Rc<DialogCx>, local: &Rc<Local>, offer: Offer) -> View {
         );
     }
     paint();
-    cx.on_close(opentui::keymap::Disposer::new(move || buttons.borrow_mut().clear()));
+    cx.on_close(romatui::keymap::Disposer::new(move || buttons.borrow_mut().clear()));
     match art {
         Some(art) => View::new(app).child(&art).child(&root),
         None => root,

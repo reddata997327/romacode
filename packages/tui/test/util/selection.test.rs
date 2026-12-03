@@ -3,7 +3,7 @@
 
 // Original imports (mapped to crate modules):
 //   import { expect, test } from "bun:test"
-//   import type { SelectionBehavior } from "@opentui/core"
+//   import type { SelectionBehavior } from "@romatui/core"
 //   import type { ClipboardService } from "../../src/context/clipboard"
 //   import { Selection, copy, copyOnSelectRelease } from "../../src/util/selection"
 

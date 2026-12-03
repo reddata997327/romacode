@@ -147,7 +147,7 @@ const SAMPLE_MARKDOWN = [
   "| Area | Before | After | Notes |",
   "| --- | --- | --- | --- |",
   "| Direct mode | Missing final rows | Stable | Final markdown block now flushes on idle |",
-  "| Tables | Dropped in streaming mode | Visible | Block-based commits match the working OpenTUI demo |",
+  "| Tables | Dropped in streaming mode | Visible | Block-based commits match the working RomaTui demo |",
   "| Tests | Partial coverage | Broader coverage | Includes a footer-level split render capture |",
   "",
   "> This sample intentionally includes a wide table so you can spot wrapping and commit bugs quickly.",

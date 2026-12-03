@@ -4,8 +4,8 @@
 // Original imports (mapped to crate modules):
 //   import type { Plugin } from "@romacode/plugin/tui"
 //   import { Goal } from "@romacode/schema/goal"
-//   import type { ScrollBoxRenderable } from "@opentui/core"
-//   import { useTerminalDimensions } from "@opentui/solid"
+//   import type { ScrollBoxRenderable } from "@romatui/core"
+//   import { useTerminalDimensions } from "@romatui/solid"
 //   import { createEffect, createMemo, createSignal, on, onCleanup, Show, type Accessor } from "solid-js"
 //   import { useConfig } from "../../config"
 //   import { Keymap } from "../../context/keymap"

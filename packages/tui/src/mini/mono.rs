@@ -158,7 +158,7 @@ function monoCode(renderable: CodeRenderable): void {
   const initialSetter = initialDescriptor.set.bind(renderable)
   const contentGetter = contentDescriptor.get.bind(renderable)
   const contentSetter = contentDescriptor.set.bind(renderable)
-  // oxlint-disable-next-line no-restricted-globals -- OpenTUI does not expose its eager styled-text cache publicly.
+  // oxlint-disable-next-line no-restricted-globals -- RomaTui does not expose its eager styled-text cache publicly.
   const initial = Reflect.get(renderable, "_initialStyledText")
   Object.defineProperty(renderable, "initialStyledText", {
     configurable: true,
@@ -170,7 +170,7 @@ function monoCode(renderable: CodeRenderable): void {
     configurable: true,
     get: contentGetter,
     set(value: string) {
-      // oxlint-disable-next-line no-restricted-globals -- OpenTUI does not expose its eager styled-text cache publicly.
+      // oxlint-disable-next-line no-restricted-globals -- RomaTui does not expose its eager styled-text cache publicly.
       if (renderable.filetype !== "markdown" || !isStyledText(Reflect.get(renderable, "_initialStyledText"))) {
         renderable.drawUnstyledText = true
         renderable.initialStyledText = stringToStyledText(value)
@@ -199,7 +199,7 @@ function monoTreeSitter(client: TreeSitterClient): TreeSitterClient {
     get(target, property) {
       // oxlint-disable-next-line no-restricted-globals -- Proxy forwarding requires receiver-aware property access.
       if (property !== "highlightOnce") return Reflect.get(target, property, target)
-      // Keep parser failures on the chunk path instead of OpenTUI's raw-text fallback.
+      // Keep parser failures on the chunk path instead of RomaTui's raw-text fallback.
       return (...args: Parameters<TreeSitterClient["highlightOnce"]>) =>
         target.highlightOnce(...args).catch(() => ({ highlights: [] }))
     },

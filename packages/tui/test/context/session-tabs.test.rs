@@ -4,7 +4,7 @@
 // Original imports (mapped to crate modules):
 //   import { expect, test } from "bun:test"
 //   import type { RomacodeEvent } from "@romacode/client"
-//   import { testRender } from "@opentui/solid"
+//   import { testRender } from "@romatui/solid"
 //   import { mkdirSync, watch } from "fs"
 //   import path from "path"
 //   import { ConfigProvider, useConfig } from "../../src/config"
@@ -25,7 +25,7 @@
 
 
 // ---- remaining module content (verbatim from the TypeScript original) ----
-const _MODULE_REMAINDER: &str = r#"/** @jsxImportSource @opentui/solid */
+const _MODULE_REMAINDER: &str = r#"/** @jsxImportSource @romatui/solid */
 
 
 

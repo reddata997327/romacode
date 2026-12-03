@@ -1,5 +1,5 @@
 //! The prompt terminal where there is no backend (neither Unix nor Windows): never interactive, so prompts
-//! fail as they do without a terminal, and the input ends at once. Sizes come from OpenTUI's console.
+//! fail as they do without a terminal, and the input ends at once. Sizes come from RomaTui's console.
 
 use std::io::IsTerminal;
 use std::time::Duration;
@@ -12,17 +12,17 @@ pub fn interactive() -> bool {
 
 /// `process.stdout.columns`: unset when stdout is not a terminal.
 pub fn columns() -> Option<usize> {
-    std::io::stdout().is_terminal().then(|| opentui::term::size().ok()).flatten().map(|size| usize::from(size.0))
+    std::io::stdout().is_terminal().then(|| romatui::term::size().ok()).flatten().map(|size| usize::from(size.0))
 }
 
 /// `process.stdout.rows`: unset when stdout is not a terminal.
 pub fn stdout_rows() -> Option<usize> {
-    std::io::stdout().is_terminal().then(|| opentui::term::size().ok()).flatten().map(|size| usize::from(size.1))
+    std::io::stdout().is_terminal().then(|| romatui::term::size().ok()).flatten().map(|size| usize::from(size.1))
 }
 
 /// The rows of the prompt's output terminal, or 10 when it is not one (`limitOptions`).
 pub fn rows(output: Output) -> usize {
-    output.is_terminal().then(|| opentui::term::size().ok()).flatten().map_or(10, |size| usize::from(size.1))
+    output.is_terminal().then(|| romatui::term::size().ok()).flatten().map_or(10, |size| usize::from(size.1))
 }
 
 impl Output {

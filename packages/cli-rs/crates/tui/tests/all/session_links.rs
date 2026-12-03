@@ -7,7 +7,7 @@ use std::sync::Arc;
 use romacode_api::generated::V2Event;
 use romacode_local::cli_config::{Info, Markdown, Session};
 use romacode_tui::Deps;
-use opentui::prelude::Attributes;
+use romatui::prelude::Attributes;
 use serde_json::json;
 
 fn id(name: &str) -> String {

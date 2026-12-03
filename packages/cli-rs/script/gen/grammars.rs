@@ -11,14 +11,14 @@
 const _MODULE_REMAINDER: &str = r#"// Writes assets/queries/<filetype>/highlights.scm: the highlight queries the TypeScript TUI uses, so the linked
 // grammars capture the same names. The TUI's 34 grammars take theirs from packages/tui/src/parsers-config.ts,
 // downloaded and joined as Core's DownloadUtils.fetchHighlightQueries does. Core's own grammars (JavaScript,
-// TypeScript, TSX, Markdown, Markdown inline, Zig) take the queries bundled in @opentui/core. Every query then gets
+// TypeScript, TSX, Markdown, Markdown inline, Zig) take the queries bundled in @romatui/core. Every query then gets
 // Core's #lua-match? rewrite, so the files hold what Core compiles. The manifest lists
 // each linked filetype with its aliases and sources (parity/deviations/H06-highlight-queries.md).
 
 const root = new URL("../../assets/queries/", import.meta.url).pathname
-const core = Bun.resolveSync("@opentui/core/package.json", import.meta.dir).replace(/package\.json$/, "")
+const core = Bun.resolveSync("@romatui/core/package.json", import.meta.dir).replace(/package\.json$/, "")
 // Core's query cache: getDataPaths().globalDataPath, then tree-sitter/queries.
-const cache = `${process.env.XDG_DATA_HOME || `${process.env.HOME}/.local/share`}/opentui/tree-sitter/queries`
+const cache = `${process.env.XDG_DATA_HOME || `${process.env.HOME}/.local/share`}/romatui/tree-sitter/queries`
 const bundled = ["javascript", "typescript", "typescriptreact", "markdown", "markdown_inline", "zig"]
 const coreVersion = (await Bun.file(`${core}package.json`).json()).version
 
@@ -37,7 +37,7 @@ const own = await Promise.all(
   bundled.map(async (filetype) => ({
     filetype,
     aliases: filetype === "javascript" ? ["javascriptreact"] : [],
-    sources: [`@opentui/core@${coreVersion}/assets/${filetype}/highlights.scm`],
+    sources: [`@romatui/core@${coreVersion}/assets/${filetype}/highlights.scm`],
     query: await Bun.file(`${core}assets/${filetype}/highlights.scm`).text(),
   })),
 )

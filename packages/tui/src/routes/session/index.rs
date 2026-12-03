@@ -15,7 +15,7 @@
 //   import { Spinner, SPINNER_FRAMES } from "../../component/spinner"
 //   import { PatchDiff } from "../../component/patch-diff"
 //   import { useTheme, useThemes } from "../../context/theme"
-//   import { BoxRenderable, ScrollBoxRenderable, addDefaultParsers, TextAttributes, RGBA, MouseEvent } from "@opentui/core"
+//   import { BoxRenderable, ScrollBoxRenderable, addDefaultParsers, TextAttributes, RGBA, MouseEvent } from "@romatui/core"
 //   import { Prompt, type PromptRef } from "../../component/prompt"
 //   import {
 //   import { useLocal } from "../../context/local"
@@ -24,7 +24,7 @@
 //   import {
 //   import { DialogExecute } from "./dialog-execute"
 //   import { RetryProvider } from "../../component/retry-provider"
-//   import { useRenderer, useTerminalDimensions, type JSX } from "@opentui/solid"
+//   import { useRenderer, useTerminalDimensions, type JSX } from "@romatui/solid"
 //   import { useClient } from "../../context/client"
 
 #![allow(dead_code, unused_variables, unused_imports, non_upper_case_globals, non_snake_case)]

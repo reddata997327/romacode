@@ -4,7 +4,7 @@
 // Original imports (mapped to crate modules):
 //   import { createMemo, For, Show, createEffect, onMount, onCleanup } from "solid-js"
 //   import { createStore } from "solid-js/store"
-//   import { TextAttributes, ScrollBoxRenderable } from "@opentui/core"
+//   import { TextAttributes, ScrollBoxRenderable } from "@romatui/core"
 //   import { useData } from "../../../context/data"
 //   import { useClient } from "../../../context/client"
 //   import { useTheme } from "../../../context/theme"

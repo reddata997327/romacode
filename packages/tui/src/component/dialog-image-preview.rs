@@ -2,7 +2,7 @@
 //! Same module identity, names and responsibilities; Rust semantics.
 
 // Original imports (mapped to crate modules):
-//   import { useTerminalDimensions } from "@opentui/solid"
+//   import { useTerminalDimensions } from "@romatui/solid"
 //   import { createMemo, createSignal } from "solid-js"
 //   import { Keymap } from "../context/keymap"
 //   import { useTheme } from "../context/theme"

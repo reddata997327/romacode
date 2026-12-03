@@ -1,13 +1,13 @@
 //! The app root's children. Each layout round walks the tree depth first in paint order, z-index then child order, so
 //! the root's last child is resized after every earlier subtree; but a node added or moved in a frame is resized before
-//! its siblings in it, and re-adding a child in place is a move (OpenTUI's walk order). A node whose resize must come
+//! its siblings in it, and re-adding a child in place is a move (RomaTui's walk order). A node whose resize must come
 //! last (the plugin behaviors' hook) is therefore put in once and kept last: every child added after it goes in before
 //! it, through [`add`].
 
 use std::cell::RefCell;
 use std::collections::HashMap;
 
-use opentui::prelude::*;
+use romatui::prelude::*;
 
 thread_local! {
     /// Each app's node kept last, by the address of its session, which lives as long as the app.

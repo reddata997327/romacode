@@ -15,7 +15,7 @@ const _MODULE_REMAINDER: &str = r#"// A running child waits on a permission and 
 //
 // The child's permission list is held until each side has drawn the global form, so both show the form first (17
 // rows) and then shrink to the permission (15). A split footer that shrinks keeps its top row and clears the freed rows below (Core 0.9.4 and
-// OpenTUI's Rust crates). Without the hold, which comes first raced: a client that learned of the permission before
+// RomaTui's Rust crates). Without the hold, which comes first raced: a client that learned of the permission before
 // it drew the form never shrank, and its panel sat two rows lower.
 
 

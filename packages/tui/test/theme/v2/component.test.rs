@@ -4,7 +4,7 @@
 // Original imports (mapped to crate modules):
 //   import { expect, test } from "bun:test"
 //   import { createSignal } from "solid-js"
-//   import { RGBA } from "@opentui/core"
+//   import { RGBA } from "@romatui/core"
 //   import { resolveTheme, selectTheme } from "@romacode/theme/tui"
 //   import { createComponentTheme } from "../../../src/theme/component"
 //   import { getRomacodeClassicTheme } from "../../../src/theme"

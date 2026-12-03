@@ -2,8 +2,8 @@
 //! Same module identity, names and responsibilities; Rust semantics.
 
 // Original imports (mapped to crate modules):
-//   import { CodeRenderable, type Renderable } from "@opentui/core"
-//   import type { TestRendererSetup, TestWaitForOptions } from "@opentui/core/testing"
+//   import { CodeRenderable, type Renderable } from "@romatui/core"
+//   import type { TestRendererSetup, TestWaitForOptions } from "@romatui/core/testing"
 
 #![allow(dead_code, unused_variables, unused_imports, non_upper_case_globals, non_snake_case)]
 

@@ -5,7 +5,7 @@
 //! JSON reader from `theme/resolve` parses the lock files.
 //!
 // Original imports (mapped to crate modules):
-//   import type { CliRenderer } from "@opentui/core"
+//   import type { CliRenderer } from "@romatui/core"
 //   import { existsSync, readdirSync, readFileSync, statSync } from "node:fs"
 //   import { readFile, rm, writeFile } from "node:fs/promises"
 //   import os from "node:os"

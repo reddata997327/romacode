@@ -1,6 +1,6 @@
 use base64::Engine;
-use opentui::input::decode_paste_bytes;
-use opentui::native::ClipboardOutcome;
+use romatui::input::decode_paste_bytes;
+use romatui::native::ClipboardOutcome;
 
 /// The clipboard as `clipboard.read` returns it.
 #[derive(Clone, Debug, PartialEq)]

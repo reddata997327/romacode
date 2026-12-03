@@ -32,7 +32,7 @@ tokio.workspace = true
 unicode-width.workspace = true
 url.workspace = true
 # The terminal size and raw reads of the prompt kit.
-opentui.workspace = true
+romatui.workspace = true
 romacode-acp.workspace = true
 romacode-api.workspace = true
 romacode-latex.workspace = true

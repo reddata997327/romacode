@@ -1,9 +1,9 @@
 //! H.1 proofs: the fixtures the TypeScript scripts write parse and reformat byte for byte, an injected one-cell
-//! change is reported, and an opentui-rust widget matches the TypeScript render of the same OpenTUI elements.
+//! change is reported, and an romatui-rust widget matches the TypeScript render of the same RomaTui elements.
 
 use romacode_parity::{Fixture, assert_fixture, compare, fixtures_dir};
-use opentui::prelude::*;
-use opentui::testing::TestApp;
+use romatui::prelude::*;
+use romatui::testing::TestApp;
 
 fn load(name: &str) -> (Fixture, String) {
     let path = fixtures_dir().join(format!("{name}.json"));
@@ -60,7 +60,7 @@ fn a_size_change_is_reported() {
 }
 
 // The same tree as parity/component/H.1-box.tsx. The TypeScript screen is transparent outside the box, while an
-// opentui-rust app clears the screen with its theme background, so that background is transparent here.
+// romatui-rust app clears the screen with its theme background, so that background is transparent here.
 fn box_app(word: &str) -> TestApp {
     let theme = Theme { background: Color::TRANSPARENT, ..Theme::default() };
     let app = TestApp::with_options(24, 5, AppOptions { theme, light_theme: None, ..AppOptions::default() });

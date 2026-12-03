@@ -4,7 +4,7 @@ use std::cell::Cell;
 use std::rc::Rc;
 use std::time::Instant;
 
-use opentui::widget::{MacOsScroll, ScrollAcceleration, ScrollBox};
+use romatui::widget::{MacOsScroll, ScrollAcceleration, ScrollBox};
 
 /// TS `ScrollConfig`: `scroll.speed` in rows a wheel step moves, and `scroll.acceleration`, which overrides it.
 #[derive(Clone, Copy, Debug, PartialEq)]

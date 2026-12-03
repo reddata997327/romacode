@@ -313,8 +313,8 @@ fn exiting(setup: &mut abi::Setup) -> Result<(), String> {
 
 #[test]
 fn the_tui_disposes_its_plugins_as_it_exits() {
-    let options = opentui::AppOptions { exit_on_ctrl_c: false, ..opentui::AppOptions::default() };
-    let app = opentui::App::headless(opentui::app::HeadlessOptions { width: 80, height: 24, app: options }).unwrap();
+    let options = romatui::AppOptions { exit_on_ctrl_c: false, ..romatui::AppOptions::default() };
+    let app = romatui::App::headless(romatui::app::HeadlessOptions { width: 80, height: 24, app: options }).unwrap();
     let launch = romacode_tui::app::Launch {
         deps: Deps { route: Route::Home, ..support::deps(Arc::new(support::empty())) },
         args: romacode_tui::Args { version: "9.9.9".to_owned(), ..romacode_tui::Args::default() },
@@ -344,8 +344,8 @@ fn running(setup: &mut abi::Setup) -> Result<(), String> {
 
 #[test]
 fn a_headless_tui_refuses_a_program_in_the_foreground() {
-    let options = opentui::AppOptions { exit_on_ctrl_c: false, ..opentui::AppOptions::default() };
-    let app = opentui::App::headless(opentui::app::HeadlessOptions { width: 80, height: 24, app: options }).unwrap();
+    let options = romatui::AppOptions { exit_on_ctrl_c: false, ..romatui::AppOptions::default() };
+    let app = romatui::App::headless(romatui::app::HeadlessOptions { width: 80, height: 24, app: options }).unwrap();
     let launch = romacode_tui::app::Launch {
         deps: Deps { route: Route::Home, ..support::deps(Arc::new(support::empty())) },
         args: romacode_tui::Args::default(),
@@ -380,8 +380,8 @@ fn saving(setup: &mut abi::Setup) -> Result<(), String> {
 #[ignore = "run by a_storage_write_made_on_exit_reaches_the_disk"]
 fn exit_with_a_saving_plugin() {
     let home = std::path::PathBuf::from(std::env::var_os("ROMACODE_TEST_HOME").unwrap());
-    let options = opentui::AppOptions { exit_on_ctrl_c: false, ..opentui::AppOptions::default() };
-    let app = opentui::App::headless(opentui::app::HeadlessOptions { width: 80, height: 24, app: options }).unwrap();
+    let options = romatui::AppOptions { exit_on_ctrl_c: false, ..romatui::AppOptions::default() };
+    let app = romatui::App::headless(romatui::app::HeadlessOptions { width: 80, height: 24, app: options }).unwrap();
     let launch = romacode_tui::app::Launch {
         deps: Deps {
             route: Route::Home,

@@ -5,8 +5,8 @@ use std::sync::{Arc, Mutex};
 
 use romacode_local::jsonl::{self, empty_prompt};
 use romacode_local::serial::Serial;
-use opentui::native::EditorQuery;
-use opentui::prelude::*;
+use romatui::native::EditorQuery;
+use romatui::prelude::*;
 use serde_json::Value;
 use std::cell::{Cell, RefCell};
 

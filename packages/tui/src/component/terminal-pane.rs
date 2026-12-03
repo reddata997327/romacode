@@ -2,10 +2,10 @@
 //! Same module identity, names and responsibilities; Rust semantics.
 
 // Original imports (mapped to crate modules):
-//   import { EmbeddedTerminalRenderable, type RGBA } from "@opentui/core"
+//   import { EmbeddedTerminalRenderable, type RGBA } from "@romatui/core"
 //   import { decodePersistentPtyMessage, persistentPtyFrame } from "@romacode/client/solid"
 //   import { rgbToOklch, type ResolvedThemeTokens } from "@romacode/theme/tui"
-//   import { extend, useRenderer } from "@opentui/solid"
+//   import { extend, useRenderer } from "@romatui/solid"
 //   import { Option } from "effect"
 //   import { createEffect, createSignal, onCleanup, onMount, Show } from "solid-js"
 //   import { useClient } from "../context/client"
@@ -110,8 +110,8 @@ pub fn terminalPalette(_theme: ResolvedThemeTokens, _mode: String /* "light" | "
 }
 
 // ---- remaining module content (verbatim from the TypeScript original) ----
-const _MODULE_REMAINDER: &str = r#"declare module "@opentui/solid" {
-  interface OpenTUIComponents {
+const _MODULE_REMAINDER: &str = r#"declare module "@romatui/solid" {
+  interface RomaTuiComponents {
     embeddedTerminal: typeof EmbeddedTerminalRenderable
   }
 }

@@ -14,8 +14,8 @@ use romacode_plugin::{Host, SlotMount};
 use romacode_ui::dialog::DialogKeymap;
 use romacode_ui::keymap::{Keybinds, Options};
 use romacode_ui::theme::{Catalog, Theme, ThemeMode};
-use opentui::prelude::*;
-use opentui::testing::{Capture, TestApp};
+use romatui::prelude::*;
+use romatui::testing::{Capture, TestApp};
 
 const WIDTH: u16 = 40;
 const HEIGHT: u16 = 14;
@@ -92,7 +92,7 @@ fn apply_in(
     parent: &View,
     nodes: &[v2::Node],
     act: Act,
-    fence: Option<&dyn Fn(Option<opentui::style::Color>) -> Option<AnyWidget>>,
+    fence: Option<&dyn Fn(Option<romatui::style::Color>) -> Option<AnyWidget>>,
 ) -> Result<(), Refused> {
     let theme = host.theme();
     let slot = |_: &str| -> Option<SlotMount> { None };
@@ -241,8 +241,8 @@ impl Twin<'_> {
             v2::Node::Diff { content: v2::Source::Text(patch), view, filetype, .. } => {
                 let syntax = romacode_ui::code::syntax_theme(&self.theme);
                 let view = match view {
-                    v2::DiffView::Unified => opentui::widget::DiffView::Unified,
-                    v2::DiffView::Split => opentui::widget::DiffView::Split,
+                    v2::DiffView::Unified => romatui::widget::DiffView::Unified,
+                    v2::DiffView::Split => romatui::widget::DiffView::Split,
                 };
                 let patch = romacode_ui::diff::view(
                     app,
@@ -345,8 +345,8 @@ fn frame(host: &TestHost) -> Seen {
         .into_iter()
         .map(|cell| {
             let (x, y) = ((cell % usize::from(WIDTH)) as u16, (cell / usize::from(WIDTH)) as u16);
-            host.app.mouse(opentui::input::MouseEventKind::Down(opentui::input::MouseButton::Left), x, y);
-            host.app.mouse(opentui::input::MouseEventKind::Up(opentui::input::MouseButton::Left), x, y);
+            host.app.mouse(romatui::input::MouseEventKind::Down(romatui::input::MouseButton::Left), x, y);
+            host.app.mouse(romatui::input::MouseEventKind::Up(romatui::input::MouseButton::Left), x, y);
             std::mem::take(&mut *host.clicks.borrow_mut())
         })
         .collect();

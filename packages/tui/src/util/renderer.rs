@@ -2,7 +2,7 @@
 //! Same module identity, names and responsibilities; Rust semantics.
 
 // Original imports (mapped to crate modules):
-//   import { RendererControlState, type CliRenderer } from "@opentui/core"
+//   import { RendererControlState, type CliRenderer } from "@romatui/core"
 
 #![allow(dead_code, unused_variables, unused_imports, non_upper_case_globals, non_snake_case)]
 
@@ -19,4 +19,4 @@ pub fn destroyRenderer(_renderer: String /* TitleRenderer & Pick<CliRenderer */,
 // ---- remaining module content (verbatim from the TypeScript original) ----
 const _MODULE_REMAINDER: &str = r#"type TitleRenderer = Pick<CliRenderer, "isDestroyed" | "controlState" | "setTerminalTitle">
 
-// OpenTUI rejects terminal control from suspend() until resume() completes, e.g. while $EDITOR runs."#;
+// RomaTui rejects terminal control from suspend() until resume() completes, e.g. while $EDITOR runs."#;

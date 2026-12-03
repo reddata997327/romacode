@@ -3,7 +3,7 @@
 use std::cell::OnceCell;
 use std::f64::consts::PI;
 
-use opentui::widget::WeakWidget;
+use romatui::widget::WeakWidget;
 
 use crate::prelude::*;
 

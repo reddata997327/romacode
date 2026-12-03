@@ -2,8 +2,8 @@
 
 use std::collections::HashMap;
 
-use opentui::style::Color;
-use opentui::theme::ThemeMode;
+use romatui::style::Color;
+use romatui::theme::ThemeMode;
 use serde_json::{Map, Value, json};
 
 use super::color::{Oklch, ansi, from_hex, hex, hex_ints, luminance, oklch_to_hex, to_oklch};

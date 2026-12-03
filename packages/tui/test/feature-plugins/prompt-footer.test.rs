@@ -3,8 +3,8 @@
 
 // Original imports (mapped to crate modules):
 //   import { expect, test } from "bun:test"
-//   import { RGBA, TextRenderable, type Renderable } from "@opentui/core"
-//   import { testRender } from "@opentui/solid"
+//   import { RGBA, TextRenderable, type Renderable } from "@romatui/core"
+//   import { testRender } from "@romatui/solid"
 //   import type { Context } from "@romacode/plugin/tui/context"
 //   import { createSignal } from "solid-js"
 //   import { PromptFooter } from "../../src/feature-plugins/prompt/footer"
@@ -13,7 +13,7 @@
 
 
 // ---- remaining module content (verbatim from the TypeScript original) ----
-const _MODULE_REMAINDER: &str = r#"/** @jsxImportSource @opentui/solid */
+const _MODULE_REMAINDER: &str = r#"/** @jsxImportSource @romatui/solid */
 
 
 

@@ -9,7 +9,7 @@ use romacode_tui::Tui;
 use romacode_tui::app::Roots;
 use romacode_tui::dialogs::settings;
 use romacode_tui::tabs::Tabs;
-use opentui::testing::TestApp;
+use romatui::testing::TestApp;
 use serde_json::{Value, json};
 
 use crate::support::{self, WAIT};

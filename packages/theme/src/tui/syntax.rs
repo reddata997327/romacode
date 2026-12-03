@@ -2,7 +2,7 @@
 //! Same module identity, names and responsibilities; Rust semantics.
 
 // Original imports (mapped to crate modules):
-//   import { SyntaxStyle, type NativeResourceOwner, type RGBA, type ThemeTokenStyle } from "@opentui/core"
+//   import { SyntaxStyle, type NativeResourceOwner, type RGBA, type ThemeTokenStyle } from "@romatui/core"
 //   import type { ResolvedThemeTokens } from "./index.js"
 
 #![allow(dead_code, unused_variables, unused_imports, non_upper_case_globals, non_snake_case)]

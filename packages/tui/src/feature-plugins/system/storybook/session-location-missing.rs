@@ -3,8 +3,8 @@
 
 // Original imports (mapped to crate modules):
 //   import type { Plugin } from "@romacode/plugin/tui"
-//   import { useTerminalDimensions } from "@opentui/solid"
-//   import { TextAttributes } from "@opentui/core"
+//   import { useTerminalDimensions } from "@romatui/solid"
+//   import { TextAttributes } from "@romatui/core"
 //   import { createSignal } from "solid-js"
 //   import { DialogWorkspaces } from "../../../component/dialog-workspaces"
 //   import { SessionLocationUnavailable } from "../../../routes/session/location-missing"

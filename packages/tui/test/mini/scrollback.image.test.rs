@@ -4,7 +4,7 @@
 // Original imports (mapped to crate modules):
 //   import { afterEach, expect, test } from "bun:test"
 //   import {
-//   import { createTestRenderer } from "@opentui/core/testing"
+//   import { createTestRenderer } from "@romatui/core/testing"
 //   import { RunScrollbackStream } from "../../src/mini/scrollback.surface"
 //   import { RUN_THEME_FALLBACK, RUN_THEME_MONO } from "../../src/mini/theme"
 //   import type { StreamCommit } from "../../src/mini/types"
@@ -129,7 +129,7 @@ test("reserves wrapped caption rows and allows caption-only output in a short te
 
 test("uses physical cell geometry without enlarging a small image", async () => {
   const out = await setup({ imagePreview: true })
-  // oxlint-disable-next-line no-restricted-globals -- OpenTUI does not expose test resolution mutation publicly.
+  // oxlint-disable-next-line no-restricted-globals -- RomaTui does not expose test resolution mutation publicly.
   Reflect.set(out.renderer, "_resolution", { width: 800, height: 720 })
   await out.scrollback.append(image(wide))
   expect(out.previews[0]!.size).toEqual({ width: 6, height: 1 })

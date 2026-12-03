@@ -62,7 +62,7 @@ impl Write {
         let children = self.block.children();
         children.clear();
         self.paints.clear();
-        let filetype = opentui::syntax::filetype_for_path(path);
+        let filetype = romatui::syntax::filetype_for_path(path);
         let code = romacode_ui::code::view_painted(cx.app, cx.theme, filetype, content, &self.paints);
         let numbered = romacode_ui::code::numbered(cx.app, cx.theme, &code);
         children.add(&numbered);

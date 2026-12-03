@@ -5,8 +5,8 @@ use std::collections::VecDeque;
 use romacode_local::cli_config::PromptPaste;
 use romacode_ui::prompt_input;
 use romacode_ui::prompt_input::paste::{Content, content};
-use opentui::input::strip_ansi_sequences;
-use opentui::native::ClipboardOutcome;
+use romatui::input::strip_ansi_sequences;
+use romatui::native::ClipboardOutcome;
 use serde_json::Map;
 
 use super::attach::{self, Resolved};
@@ -291,7 +291,7 @@ fn clear_selection(textarea: &Textarea) {
     }
 }
 
-fn expand(prompt: &Inner, mark: opentui::widget::ExtmarkId) -> bool {
+fn expand(prompt: &Inner, mark: romatui::widget::ExtmarkId) -> bool {
     let textarea = &prompt.textarea;
     let Some(extmark) = textarea.extmark(mark) else { return false };
     let Some((Kind::Pasted, index)) = prompt.parts.get(mark) else { return false };
@@ -438,7 +438,7 @@ mod tests {
             "files": [{ "uri": "file:///a.ts", "mention": { "start": 22, "end": 27, "text": "@a.ts" } }],
             "agents": [],
         });
-        let expanded = expand_prompt(&opentui::testing::TestApp::new(10, 2), &prompt, |offset| offset as usize);
+        let expanded = expand_prompt(&romatui::testing::TestApp::new(10, 2), &prompt, |offset| offset as usize);
         assert_eq!(expanded["text"], "x\ny\nz see @a.ts");
         assert_eq!(expanded["files"][0]["mention"]["start"], 10);
         assert_eq!(expanded["files"][0]["mention"]["end"], 15);

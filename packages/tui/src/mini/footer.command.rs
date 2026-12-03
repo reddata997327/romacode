@@ -2,8 +2,8 @@
 //! Same module identity, names and responsibilities; Rust semantics.
 
 // Original imports (mapped to crate modules):
-//   import { TextAttributes, type InputRenderable, type KeyEvent } from "@opentui/core"
-//   import { useKeyboard, useRenderer, useTerminalDimensions, type JSX } from "@opentui/solid"
+//   import { TextAttributes, type InputRenderable, type KeyEvent } from "@romatui/core"
+//   import { useKeyboard, useRenderer, useTerminalDimensions, type JSX } from "@romatui/solid"
 //   import fuzzysort from "fuzzysort"
 //   import { createEffect, createMemo, createSignal, type Accessor } from "solid-js"
 //   import { Keymap } from "../context/keymap"
@@ -465,7 +465,7 @@ pub fn RunModelSelectBody(_props______theme__Accessor_RunFooterTheme____provider
 }
 
 // ---- remaining module content (verbatim from the TypeScript original) ----
-const _MODULE_REMAINDER: &str = r#"/** @jsxImportSource @opentui/solid */
+const _MODULE_REMAINDER: &str = r#"/** @jsxImportSource @romatui/solid */
 
 
 

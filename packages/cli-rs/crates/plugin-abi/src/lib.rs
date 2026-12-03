@@ -492,7 +492,7 @@ pub struct Span {
     #[serde(default, skip_serializing_if = "is_false")]
     pub strikethrough: bool,
     /// An OSC 8 hyperlink to this URL; a terminal without OSC 8 shows the text alone. The host draws the text without
-    /// it for a URL with a C0 or C1 control character or DEL (OpenTUI writes no such link).
+    /// it for a URL with a C0 or C1 control character or DEL (RomaTui writes no such link).
     #[serde(default, skip_serializing_if = "Option::is_none")]
     pub link: Option<String>,
 }

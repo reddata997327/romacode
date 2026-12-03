@@ -2,7 +2,7 @@
 //! Same module identity, names and responsibilities; Rust semantics.
 
 // Original imports (mapped to crate modules):
-//   import { BorderChars, TextAttributes, type BorderCharacters, type BorderStyle } from "@opentui/core"
+//   import { BorderChars, TextAttributes, type BorderCharacters, type BorderStyle } from "@romatui/core"
 //   import { walkOrthogonalSegment, type DiagramDirection } from "../core/geometry.js"
 //   import { DiagramCanvas, type DiagramCanvasCell } from "../core/canvas.js"
 //   import { DIAGRAM_LABEL_PADDING_X, parseDiagramTextLines } from "../core/text.js"

@@ -3,8 +3,8 @@
 
 // Original imports (mapped to crate modules):
 //   import { expect, test } from "bun:test"
-//   import { RGBA, TextAttributes, type ScrollbackWriter } from "@opentui/core"
-//   import { createTestRenderer } from "@opentui/core/testing"
+//   import { RGBA, TextAttributes, type ScrollbackWriter } from "@romatui/core"
+//   import { createTestRenderer } from "@romatui/core/testing"
 //   import { entrySplash, entrySplashLayout, exitSplash } from "../../src/mini/splash"
 //   import { stringWidth } from "../../src/util/string-width"
 

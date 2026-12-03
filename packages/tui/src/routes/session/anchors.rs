@@ -2,7 +2,7 @@
 //! Same module identity, names and responsibilities; Rust semantics.
 
 // Original imports (mapped to crate modules):
-//   import type { Renderable } from "@opentui/core"
+//   import type { Renderable } from "@romatui/core"
 //   import type { PartRef, SessionEntry, SessionNode } from "./grouping/session"
 
 #![allow(dead_code, unused_variables, unused_imports, non_upper_case_globals, non_snake_case)]
@@ -93,4 +93,4 @@ function firstRef(nodes: readonly SessionNode[]): PartRef | undefined {
 
 
 
-/** Only mounted parts and actual group headers register. Geometry stays in OpenTUI. */"#;
+/** Only mounted parts and actual group headers register. Geometry stays in RomaTui. */"#;

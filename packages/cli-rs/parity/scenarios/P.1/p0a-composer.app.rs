@@ -21,7 +21,7 @@ export default defineApp({
   config: { plugins: ["./plugins/p0a"] },
   env: { ROMACODE_PARITY_PLUGIN: "p0a" },
   steps: [
-    // With `@opentui/core` 0.9.9 under the step's CPU cap, keys typed before TS has loaded the plugin were lost every
+    // With `@romatui/core` 0.9.9 under the step's CPU cap, keys typed before TS has loaded the plugin were lost every
     // time, so typing waits for its box.
     { checkpoint: "loaded", until: "alpha beta gamma", masks: [startup, { ...HOME_PLACEHOLDER, y: 14 }] },
     { type: "hello world" },

@@ -9,7 +9,7 @@
 
 
 // ---- remaining module content (verbatim from the TypeScript original) ----
-const _MODULE_REMAINDER: &str = r#"// A file mention long enough to wrap over three rows. Up from its end moves before the mention (OpenTUI #2104, on
+const _MODULE_REMAINDER: &str = r#"// A file mention long enough to wrap over three rows. Up from its end moves before the mention (RomaTui #2104, on
 // both sides since 0.9.4). A typed key shows where the cursor is.
 
 

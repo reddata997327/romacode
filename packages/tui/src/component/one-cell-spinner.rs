@@ -5,8 +5,8 @@
 //! by `speed` and pausable. Frame evaluation mirrors `ui/one-cell-motion.ts`.
 //!
 // Original imports (mapped to crate modules):
-//   import { parseColor, RGBA, type ColorInput } from "@opentui/core"
-//   import { onAnimationTick, useRenderer } from "@opentui/solid"
+//   import { parseColor, RGBA, type ColorInput } from "@romatui/core"
+//   import { onAnimationTick, useRenderer } from "@romatui/solid"
 //   import { createEffect, createMemo, createSignal, onCleanup, Show } from "solid-js"
 //   import { oneCellFrame, type OneCellMotion } from "../ui/one-cell-motion"
 //   import "./spinner-renderable"

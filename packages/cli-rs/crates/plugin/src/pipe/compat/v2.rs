@@ -9,7 +9,7 @@
 //   import { Romacode } from "../../../../../../client/src/promise/generated/index"
 //   import { RGBA, hexToRgb, infoStringToFiletype } from "./core"
 //   import { eventTypes } from "./events.gen"
-//   import { rendererMethods, rendererPromises } from "./opentui.gen"
+//   import { rendererMethods, rendererPromises } from "./romatui.gen"
 //   import { FenceRenderable } from "./renderables"
 //   import {
 
@@ -100,7 +100,7 @@ pub fn context(_base: Base, _carrier: Carrier) {
     //     }
     //     if (drawn === undefined || drawn === null) return null
     //     if (!(drawn instanceof VNode)) {
-    //       queueMicrotask(() => unsupported("a code block's renderable built outside @opentui/core's classes"))
+    //       queueMicrotask(() => unsupported("a code block's renderable built outside @romatui/core's classes"))
     //       return null
     //     }
     //     const dropped = new Set<string>()

@@ -1,7 +1,7 @@
-//! Published slot paths, their input, and a plugin claim's placement. OpenTUI's slot tree orders, replaces and
+//! Published slot paths, their input, and a plugin claim's placement. RomaTui's slot tree orders, replaces and
 //! suppresses the claims.
 
-pub use opentui::slot::{Kind, Placement, contains};
+pub use romatui::slot::{Kind, Placement, contains};
 
 pub const APP: &str = "app";
 pub const HOME_FOOTER: &str = "home.footer";

@@ -6,8 +6,8 @@ use std::collections::BTreeMap;
 use std::fmt::Write;
 use std::path::{Path, PathBuf};
 
-use opentui::native::Cell;
-use opentui::style::{Attributes, Color};
+use romatui::native::Cell;
+use romatui::style::{Attributes, Color};
 use serde::Deserialize;
 use serde_json::Value;
 

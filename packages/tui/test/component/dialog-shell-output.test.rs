@@ -2,8 +2,8 @@
 //! Same module identity, names and responsibilities; Rust semantics.
 
 // Original imports (mapped to crate modules):
-//   import { ScrollBoxRenderable } from "@opentui/core"
-//   import { testRender } from "@opentui/solid"
+//   import { ScrollBoxRenderable } from "@romatui/core"
+//   import { testRender } from "@romatui/solid"
 //   import type { ShellInfo } from "@romacode/client"
 //   import { expect, test } from "bun:test"
 //   import { createSignal, onMount } from "solid-js"
@@ -27,7 +27,7 @@
 
 
 // ---- remaining module content (verbatim from the TypeScript original) ----
-const _MODULE_REMAINDER: &str = r#"/** @jsxImportSource @opentui/solid */
+const _MODULE_REMAINDER: &str = r#"/** @jsxImportSource @romatui/solid */
 
 
 

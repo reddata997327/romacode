@@ -2,9 +2,9 @@
 //! Same module identity, names and responsibilities; Rust semantics.
 
 // Original imports (mapped to crate modules):
-//   import type { KeyEvent, Renderable } from "@opentui/core"
-//   import type { Binding } from "@opentui/keymap"
-//   import type { BindingCommandMap, BindingConfig, BindingDefaults } from "@opentui/keymap/extras"
+//   import type { KeyEvent, Renderable } from "@romatui/core"
+//   import type { Binding } from "@romatui/keymap"
+//   import type { BindingCommandMap, BindingConfig, BindingDefaults } from "@romatui/keymap/extras"
 //   import { Schema } from "effect"
 
 #![allow(dead_code, unused_variables, unused_imports, non_upper_case_globals, non_snake_case)]

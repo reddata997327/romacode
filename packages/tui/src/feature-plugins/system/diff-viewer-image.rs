@@ -2,8 +2,8 @@
 //! Same module identity, names and responsibilities; Rust semantics.
 
 // Original imports (mapped to crate modules):
-//   import { useTerminalDimensions } from "@opentui/solid"
-//   import type { MouseEvent } from "@opentui/core"
+//   import { useTerminalDimensions } from "@romatui/solid"
+//   import type { MouseEvent } from "@romatui/core"
 //   import { createResource, createSignal, Match, onCleanup, Show, Switch } from "solid-js"
 //   import { DialogImagePreview } from "../../component/dialog-image-preview"
 //   import { useTheme } from "../../context/theme"

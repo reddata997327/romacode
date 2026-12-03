@@ -9,7 +9,7 @@
 
 
 // ---- remaining module content (verbatim from the TypeScript original) ----
-const _MODULE_REMAINDER: &str = r#"/** @jsxImportSource @opentui/solid */
+const _MODULE_REMAINDER: &str = r#"/** @jsxImportSource @romatui/solid */
 // P-COMP fixtures for DialogConfirm (packages/tui/src/ui/dialog-confirm.tsx): crates/ui/tests/all/dialogs.rs. The
 // second one presses Left, which moves the legacy footer from Confirm to Cancel.
 

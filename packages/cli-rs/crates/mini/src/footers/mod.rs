@@ -16,8 +16,8 @@ use romacode_api::generated::{
 };
 use romacode_local::cli_config::Visibility;
 use romacode_ui::keymap::{KeymapLayer, TuiCommand};
-use opentui::input::KeyEvent;
-use opentui::keymap::{Condition, Disposer};
+use romatui::input::KeyEvent;
+use romatui::keymap::{Condition, Disposer};
 
 use self::menu::{Item, Tone};
 use self::panel::{Entry, Outcome, Panel, Spec};
@@ -268,7 +268,7 @@ impl Footers {
             tracker: RefCell::default(),
             hooks: RefCell::default(),
             state: RefCell::new(State {
-                terminal: opentui::term::size().unwrap_or((app.size().0, 24)),
+                terminal: romatui::term::size().unwrap_or((app.size().0, 24)),
                 ..State::default()
             }),
             widgets: RefCell::default(),
@@ -2321,7 +2321,7 @@ mod tests {
     use std::sync::Arc;
 
     use romacode_api::memory::{Memory, Route};
-    use opentui::testing::TestApp;
+    use romatui::testing::TestApp;
     use serde::Deserialize;
     use serde_json::json;
 

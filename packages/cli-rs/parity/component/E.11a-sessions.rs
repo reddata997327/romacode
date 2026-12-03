@@ -31,7 +31,7 @@
 
 
 // ---- remaining module content (verbatim from the TypeScript original) ----
-const _MODULE_REMAINDER: &str = r#"/** @jsxImportSource @opentui/solid */
+const _MODULE_REMAINDER: &str = r#"/** @jsxImportSource @romatui/solid */
 // P-COMP fixtures for the session list (packages/tui/src/component/dialog-session-list.tsx) and the open
 // dialog (component/dialog-open.tsx). crates/tui/tests/all/sessions.rs mounts the Rust TUI over the same
 // responses (`E11A` below; keep both in step), hides the screen behind the dialog, sends the same keys, and

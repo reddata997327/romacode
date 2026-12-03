@@ -8,7 +8,7 @@ use crate::dialog::{
 use crate::fuzzy;
 use crate::keymap::{Bind, KeymapLayer, TuiCommand};
 use crate::theme::Surface;
-use opentui::prelude::*;
+use romatui::prelude::*;
 use std::cell::{Cell, RefCell};
 use std::collections::HashMap;
 use std::rc::Rc;
@@ -484,7 +484,7 @@ pub fn select<T: Clone + PartialEq + 'static>(cx: &Rc<DialogCx>, props: SelectPr
     });
     // The dialog owns the select; handlers hold weak references.
     let owner = inner.clone();
-    cx.on_close(opentui::keymap::Disposer::new(move || drop(owner)));
+    cx.on_close(romatui::keymap::Disposer::new(move || drop(owner)));
     let handle = Select(inner);
     handle.recompute((handle.0.props.options)(""));
     handle.focus_initial();
@@ -515,7 +515,7 @@ pub fn select<T: Clone + PartialEq + 'static>(cx: &Rc<DialogCx>, props: SelectPr
         }
     }));
     let resizes = app.clone();
-    cx.on_close(opentui::keymap::Disposer::new(move || {
+    cx.on_close(romatui::keymap::Disposer::new(move || {
         resizes.remove_handler(resized);
     }));
 
@@ -1042,7 +1042,7 @@ impl<T: Clone + PartialEq + 'static> Select<T> {
             }
             if action.hidden_when.is_some() {
                 let action = action.clone();
-                item = item.enabled(opentui::keymap::Condition::when(bind!(weak, |inner| {
+                item = item.enabled(romatui::keymap::Condition::when(bind!(weak, |inner| {
                     !Select(inner).action_hidden(&action)
                 })));
             }
@@ -1127,7 +1127,7 @@ impl<T: Clone + PartialEq + 'static> Select<T> {
     }
 
     // `scrollToSelection`. The scroll box sums `scroll_by` moves made before a frame and clamps them once, as
-    // OpenTUI's does.
+    // RomaTui's does.
     fn scroll_to_selection(&self, center: bool) {
         let Some(y) = self.selected_y() else { return };
         let height = f64::from(self.list_height());
@@ -1572,7 +1572,7 @@ fn option_row<T>(
     if let Some(description) = description {
         spans.push(format!(" {description}").fg(secondary));
     }
-    // TS gives the title `paddingLeft={3}`, which Core 0.8.4 lays out but does not paint (reddata997327/opentui#2054). The
+    // TS gives the title `paddingLeft={3}`, which Core 0.8.4 lays out but does not paint (reddata997327/romatui#2054). The
     // row grows into the same width without it, so leaving it out draws the title where TS does.
     row.add(
         &Text::new(app, spans).grow(1.0).basis(Length::Auto).fg(text).overflow(Overflow::Hidden).wrap(WrapMode::None),

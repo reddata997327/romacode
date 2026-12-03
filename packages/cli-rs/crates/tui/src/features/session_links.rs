@@ -4,7 +4,7 @@
 use std::collections::HashSet;
 
 use romacode_ui::markdown::CodeBlockRenderers;
-use opentui::widget::{InlineContext, InlineSpan, Markdown};
+use romatui::widget::{InlineContext, InlineSpan, Markdown};
 
 use crate::prelude::*;
 

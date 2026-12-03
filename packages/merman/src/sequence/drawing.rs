@@ -2,7 +2,7 @@
 //! Same module identity, names and responsibilities; Rust semantics.
 
 // Original imports (mapped to crate modules):
-//   import { BorderChars, type BorderStyle } from "@opentui/core"
+//   import { BorderChars, type BorderStyle } from "@romatui/core"
 //   import { DiagramCanvas } from "../core/canvas.js"
 //   import { diagramTextWidth } from "../core/text.js"
 //   import { DEFAULT_FRAGMENT_BORDER_STYLE } from "./options.js"

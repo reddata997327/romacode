@@ -1,7 +1,7 @@
 //! Maps V1 colors onto the `romacode` theme's hue steps for the TUI.
 
-use opentui::style::Color;
-use opentui::theme::ThemeMode;
+use romatui::style::Color;
+use romatui::theme::ThemeMode;
 use serde_json::{Map, Value, json};
 
 use super::color::{Oklch, contrast, from_hex, hex, oklch_to_hex, to_oklch};

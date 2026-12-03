@@ -26,7 +26,7 @@ pub fn countWrites(_names: Vec<String /* ("writeFile" | "appendFile") */>) {
 pub fn mount(_root: String, _module: String, _provider: String, _hook: String, _paths: String /* { cwd: string; home: string; state: string; worktree: string } */) {
     // const load = (spec: string) => import(Bun.resolveSync(spec, `${root}/packages/tui/src`))
     //   const tui = `${root}/packages/tui`
-    //   const { testRender } = await import(Bun.resolveSync("@opentui/solid", tui))
+    //   const { testRender } = await import(Bun.resolveSync("@romatui/solid", tui))
     //   const { createComponent } = await import(Bun.resolveSync("solid-js", tui))
     //   const { TuiPathsProvider } = await load("./context/runtime")
     //   const loaded = await load(module)
@@ -59,7 +59,7 @@ pub fn until(_what: String, _done: String /* () => Promise<boolean> | boolean */
 // ---- remaining module content (verbatim from the TypeScript original) ----
 const _MODULE_REMAINDER: &str = r#"// What the P-FILE helpers for the prompt's state files share (oracle/E.2-history.ts, E.3-frecency.ts,
 // E.4-stash.ts): they mount one real provider on a state directory and watch its unawaited writes. Run from
-// <ts-root>/packages/tui with OpenTUI's Solid preload; Solid and OpenTUI resolve as packages/tui resolves them, so
+// <ts-root>/packages/tui with RomaTui's Solid preload; Solid and RomaTui resolve as packages/tui resolves them, so
 // the helper and the TUI sources share one Solid instance (no JSX here for that reason).
 
 

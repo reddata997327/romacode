@@ -2,14 +2,14 @@
 //! Same module identity, names and responsibilities; Rust semantics.
 
 // Original imports (mapped to crate modules):
-//   import { TextareaRenderable } from "@opentui/core"
+//   import { TextareaRenderable } from "@romatui/core"
 //   import { Keymap } from "../context/keymap"
 //   import { useTheme } from "../context/theme"
 //   import { DialogButtons, DialogFooter, DialogHeader, DialogLayout, useDialog, type DialogSize } from "./dialog"
 //   import { Show, createEffect, createSignal, onMount, type JSX } from "solid-js"
 //   import { Spinner } from "../component/spinner"
 //   import { useCursorStyle, useNewDesigns } from "../config"
-//   import { useRenderer } from "@opentui/solid"
+//   import { useRenderer } from "@romatui/solid"
 
 #![allow(dead_code, unused_variables, unused_imports, non_upper_case_globals, non_snake_case)]
 

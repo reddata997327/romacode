@@ -3,15 +3,15 @@
 
 // Original imports (mapped to crate modules):
 //   import { describe, expect, test } from "bun:test"
-//   import { ManualClock } from "@opentui/core/testing"
-//   import { testRender } from "@opentui/solid"
+//   import { ManualClock } from "@romatui/core/testing"
+//   import { testRender } from "@romatui/solid"
 //   import { createMarquee, createTabMarquee } from "../../src/component/session-tabs"
 
 #![allow(dead_code, unused_variables, unused_imports, non_upper_case_globals, non_snake_case)]
 
 
 // ---- remaining module content (verbatim from the TypeScript original) ----
-const _MODULE_REMAINDER: &str = r#"/** @jsxImportSource @opentui/solid */
+const _MODULE_REMAINDER: &str = r#"/** @jsxImportSource @romatui/solid */
 
 
 

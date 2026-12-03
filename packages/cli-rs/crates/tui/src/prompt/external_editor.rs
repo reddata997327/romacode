@@ -107,7 +107,7 @@ fn mention(part: &Value) -> Option<Mention> {
 
 #[cfg(test)]
 mod tests {
-    use opentui::testing::TestApp;
+    use romatui::testing::TestApp;
 
     use super::*;
 

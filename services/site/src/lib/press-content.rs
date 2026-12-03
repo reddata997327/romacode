@@ -25,7 +25,7 @@ pub fn pressContent(_t: Translate, _route: String /* (path: string) => string */
     //     company: {
     //       title: "About Anomaly",
     //       lead: "Anomaly is the company behind Romacode. It builds open source tools for developers.",
-    //       more: "Other projects include SST and OpenTUI, all open source on [GitHub](github).",
+    //       more: "Other projects include SST and RomaTui, all open source on [GitHub](github).",
     //       // Facts checked on 2026-11-02 against each project's site, README and the GitHub API
     //       // (gh api repos/reddata997327/<repo>): stars, MIT licence and repo creation date. Star counts
     //       // are rounded down. Models.dev counts come from https://models.dev/api.json (8,938 models,
@@ -43,9 +43,9 @@ pub fn pressContent(_t: Translate, _route: String /* (path: string) => string */
     //           href: "https://github.com/reddata997327/romacode",
     //         },
     //         {
-    //           name: "OpenTUI",
+    //           name: "RomaTui",
     //           body: "A library for terminal UIs in TypeScript, React or Solid, with a core in Zig. Romacode uses it in production. Over 13,000 GitHub stars.",
-    //           href: "https://opentui.com",
+    //           href: "https://romatui.com",
     //         },
     //         {
     //           name: "Models.dev",

@@ -15,7 +15,7 @@ use crate::prelude::*;
 use crate::routes::session::messages::images::{Images, tool_images};
 use crate::routes::session::messages::list::{Context, RowEvent, Switch};
 use crate::routes::session::permission;
-use opentui::input::strip_ansi_sequences;
+use romatui::input::strip_ansi_sequences;
 
 /// `INLINE_TOOL_ICON_WIDTH`.
 pub const ICON_WIDTH: u16 = 2;

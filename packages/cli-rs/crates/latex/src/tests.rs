@@ -3,8 +3,8 @@ use std::rc::Rc;
 use romacode_plugin::node::Fences;
 use romacode_ui::markdown::CodeBlockRenderers;
 use romacode_ui::theme::{Catalog, Theme, ThemeMode};
-use opentui::prelude::*;
-use opentui::testing::TestApp;
+use romatui::prelude::*;
+use romatui::testing::TestApp;
 use serde_json::Value;
 
 use crate::layout::Options;
@@ -94,10 +94,10 @@ fn styled(layout: &crate::Layout) -> Vec<String> {
 fn app(width: u16, height: u16) -> (TestApp, Theme) {
     let theme = Catalog::default().load("romacode", ThemeMode::Dark).unwrap().theme;
     let options = AppOptions {
-        theme: opentui::theme::Theme {
+        theme: romatui::theme::Theme {
             background: theme.background.base,
             foreground: Color::WHITE,
-            ..opentui::theme::Theme::default()
+            ..romatui::theme::Theme::default()
         },
         light_theme: None,
         ..AppOptions::default()
@@ -335,7 +335,7 @@ fn styles_reach_the_drawn_cells() {
         app.root().add(&markdown(&app, &theme, false).set_markdown(source));
         app.render().cells.into_iter().filter(|cell| !cell.symbol.trim().is_empty()).collect::<Vec<_>>()
     };
-    let find = |cells: &[opentui::native::Cell], symbol: &str| {
+    let find = |cells: &[romatui::native::Cell], symbol: &str| {
         cells.iter().find(|cell| cell.symbol == symbol).cloned().unwrap()
     };
     let fence = cells("```latex\n\\mathbf{x+\\mathit{y}}+\\textcolor{red}{z} \\le w\n```");

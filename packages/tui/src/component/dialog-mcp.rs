@@ -9,7 +9,7 @@
 //   import { DialogSelect } from "../ui/dialog-select"
 //   import { useDialog } from "../ui/dialog"
 //   import { useTheme } from "../context/theme"
-//   import { TextAttributes } from "@opentui/core"
+//   import { TextAttributes } from "@romatui/core"
 //   import type { McpServer } from "@romacode/client"
 //   import { useToast } from "../ui/toast"
 //   import { DialogErrorDetails } from "./dialog-error-details"

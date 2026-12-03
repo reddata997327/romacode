@@ -4,8 +4,8 @@
 // Original imports (mapped to crate modules):
 //   import { afterAll, expect, test } from "bun:test"
 //   import {
-//   import { createTestRenderer } from "@opentui/core/testing"
-//   import { testRender } from "@opentui/solid"
+//   import { createTestRenderer } from "@romatui/core/testing"
+//   import { testRender } from "@romatui/solid"
 //   import { createSignal } from "solid-js"
 //   import type { FormInfo } from "@romacode/client/promise"
 //   import { Keymap } from "../../src/context/keymap"
@@ -29,7 +29,7 @@
 
 
 // ---- remaining module content (verbatim from the TypeScript original) ----
-const _MODULE_REMAINDER: &str = r#"/** @jsxImportSource @opentui/solid */
+const _MODULE_REMAINDER: &str = r#"/** @jsxImportSource @romatui/solid */
 
 
 

@@ -2,7 +2,7 @@
 //! Same module identity, names and responsibilities; Rust semantics.
 
 // Original imports (mapped to crate modules):
-//   import { MouseButton, type MouseEvent } from "@opentui/core"
+//   import { MouseButton, type MouseEvent } from "@romatui/core"
 //   import { createEffect, createSignal } from "solid-js"
 
 #![allow(dead_code, unused_variables, unused_imports, non_upper_case_globals, non_snake_case)]

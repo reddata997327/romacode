@@ -830,7 +830,7 @@ pub struct Body {
     /// What runs as the dialog closes for the requests that changed it in place (`abi::Dialog::Dismissable`).
     dismissed: RefCell<Vec<(Owner, abi::Action)>>,
     /// A node that took the focus before a solve laid it out, which the scroll brings into view once one does.
-    revealing: RefCell<Option<opentui::widget::WeakWidget>>,
+    revealing: RefCell<Option<romatui::widget::WeakWidget>>,
 }
 
 /// Shows `shown`: a new mount of the plugin's dialog surface, or, under the key that is open, the same mount in a frame
@@ -1176,7 +1176,7 @@ fn build(tui: &Tui, cx: &Rc<DialogCx>, key: String, owner: Owner, panel: abi::Pa
     let fit_screen = panel.fit_screen;
     let step = |delta: f64, page: bool| {
         let (scroll, app) = (scroll.clone(), app.clone());
-        move |_: Option<&str>, _: Option<&opentui::input::KeyEvent>| {
+        move |_: Option<&str>, _: Option<&romatui::input::KeyEvent>| {
             let rows = if page { f64::from(max_rows(&app, fit_screen)) } else { 1.0 };
             scroll.scroll_by(0.0, delta * rows);
         }
@@ -1324,7 +1324,7 @@ impl Live {
         use romacode_plugin::Host;
         self.content.clear();
         if !node::fits(body) {
-            log::error!("plugin {}: its panel's body nests too deep or has a size OpenTUI refuses", self.owner.0);
+            log::error!("plugin {}: its panel's body nests too deep or has a size RomaTui refuses", self.owner.0);
             return;
         }
         if let Err(over) = node::admits(body) {

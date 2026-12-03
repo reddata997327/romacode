@@ -4,8 +4,8 @@ use crate::bind;
 use crate::keymap::{KeymapLayer, TuiKeymap};
 use crate::scroll;
 use crate::theme::{Surface, Theme};
-use opentui::keymap::{Condition, Disposer};
-use opentui::prelude::*;
+use romatui::keymap::{Condition, Disposer};
+use romatui::prelude::*;
 use std::any::Any;
 use std::cell::{Cell, RefCell};
 use std::rc::{Rc, Weak};
@@ -499,7 +499,7 @@ impl DialogCx {
         }
         match self.keymap.layer(layer) {
             Ok(disposer) => self.layers.borrow_mut().push(disposer),
-            Err(error) => self.app.fail(opentui::Error::other(error)),
+            Err(error) => self.app.fail(romatui::Error::other(error)),
         }
     }
 

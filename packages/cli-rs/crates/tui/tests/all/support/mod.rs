@@ -20,9 +20,9 @@ use romacode_local::cli_config::{self, Info, Resolved};
 use romacode_local::paths::Paths;
 use romacode_tui::app::Roots;
 use romacode_tui::{Args, Deps, Route, Tui};
-use opentui::AppOptions;
-use opentui::prelude::*;
-use opentui::testing::TestApp;
+use romatui::AppOptions;
+use romatui::prelude::*;
+use romatui::testing::TestApp;
 use serde_json::{Value, json};
 
 /// The ceiling for [`TestApp::wait_until`]. A wait returns as soon as its condition holds, so this only bounds
@@ -311,8 +311,8 @@ pub fn store(app: &App, client: Client, options: romacode_store::Options) -> rom
     let proxy = app.proxy();
     let data = romacode_store::Data::new(client, options, app.runtime(), move || match proxy.send(Mail) {
         Ok(()) => Ok(()),
-        Err(opentui::app::ProxyError::Full) => Err(romacode_store::Unwoken::Busy),
-        Err(opentui::app::ProxyError::Closed) => Err(romacode_store::Unwoken::Gone),
+        Err(romatui::app::ProxyError::Full) => Err(romacode_store::Unwoken::Busy),
+        Err(romatui::app::ProxyError::Closed) => Err(romacode_store::Unwoken::Gone),
     });
     let owner = data.clone();
     app.on_message(move |_, _: &Mail| owner.drain());
@@ -326,7 +326,7 @@ pub fn dark_app(width: u16, height: u16) -> TestApp {
         width,
         height,
         AppOptions {
-            theme: opentui::theme::Theme { background: theme.background.base, ..opentui::theme::Theme::default() },
+            theme: romatui::theme::Theme { background: theme.background.base, ..romatui::theme::Theme::default() },
             light_theme: None,
             ..AppOptions::default()
         },
@@ -363,7 +363,7 @@ pub fn solid_oracle(name: &str, root: &Path, args: &[&Path], input: &Value) -> V
         std::process::Command::new("bun")
             .arg("--cwd")
             .arg(root.join("packages/tui"))
-            .args(["--preload", "@opentui/solid/preload"])
+            .args(["--preload", "@romatui/solid/preload"])
             .arg(script)
             .arg(root)
             .args(args),
@@ -415,7 +415,7 @@ pub fn panel_diff(
     app: &TestApp,
     name: &str,
     expected: &romacode_parity::Fixture,
-    inside: impl Fn(&opentui::native::Cell) -> bool,
+    inside: impl Fn(&romatui::native::Cell) -> bool,
 ) -> Result<(), String> {
     let mut actual = romacode_parity::Fixture::from_capture(&app.render());
     let inside: Vec<(u32, u32)> = (0..expected.height)

@@ -12,7 +12,7 @@ use romacode_plugin::slot;
 use romacode_store::SessionStatus;
 use romacode_store::location::Location;
 use romacode_ui::motion::{ScannerOptions, ScannerStyle, Spinner, SpinnerColor, scanner_colors, scanner_frames};
-use opentui::input::Keymap;
+use romatui::input::Keymap;
 use std::cell::OnceCell;
 use std::path::PathBuf;
 

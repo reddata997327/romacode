@@ -2,7 +2,7 @@
 
 use super::spinner::SpinnerColor;
 use super::{channels, int_pow, rgba};
-use opentui::style::Color;
+use romatui::style::Color;
 use std::rc::Rc;
 
 #[derive(Clone, Copy, Debug, PartialEq, Eq)]

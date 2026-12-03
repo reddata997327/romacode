@@ -1,6 +1,6 @@
 //! Display the edit diff when a patch is available.
 
-use opentui::widget::DiffView;
+use romatui::widget::DiffView;
 
 use super::diagnostics;
 use super::dispatch::{Block, BlockTool, Header, Props, Status, content_width, fingerprint, format_path};
@@ -83,7 +83,7 @@ impl Edit {
             cx.syntax,
             &file.patch,
             shown.view,
-            opentui::syntax::filetype_for_path(&shown.path),
+            romatui::syntax::filetype_for_path(&shown.path),
             shown.wrap,
             0,
             &self.paints,

@@ -1,7 +1,7 @@
 //! Derive the terminal ANSI palette and default colors from the session theme.
 
 use romacode_ui::theme::{Theme, ThemeMode};
-use opentui::style::Color;
+use romatui::style::Color;
 
 pub fn osc(theme: &Theme, mode: ThemeMode, background: Color) -> Vec<u8> {
     let dark = mode == ThemeMode::Dark;

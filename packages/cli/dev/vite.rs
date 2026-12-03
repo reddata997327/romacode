@@ -3,7 +3,7 @@
 
 // Original imports (mapped to crate modules):
 //   import { plugin } from "bun"
-//   import { ensureSolidTransformPlugin } from "@opentui/solid/bun-plugin"
+//   import { ensureSolidTransformPlugin } from "@romatui/solid/bun-plugin"
 
 #![allow(dead_code, unused_variables, unused_imports, non_upper_case_globals, non_snake_case)]
 

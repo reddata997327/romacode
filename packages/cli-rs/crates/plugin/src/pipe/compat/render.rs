@@ -142,7 +142,7 @@ impl VNode {
         //     const rect = rootOf(this).owner?.scrolls?.rect?.(this)
         //     if (!rect || (rect.width === 0 && rect.height === 0)) return this.ahead()
         //     // A fixed width (or height) is what the host lays the node out at, as such a node does not shrink: it answers at
-        //     // once, where the host's rect is of the tree before the plugin set it, a frame late. OpenTUI's layout follows a
+        //     // once, where the host's rect is of the tree before the plugin set it, a frame late. RomaTui's layout follows a
         //     // set size at once, so a plugin that sizes a node from its own size never sees the old one.
         //     const fixed = (value: unknown, laid: number) => (typeof value === "number" ? value : laid)
         //     return { ...rect, width: fixed(this.props.width, rect.width), height: fixed(this.props.height, rect.height) }
@@ -334,12 +334,12 @@ impl VNode {
         // setProperty(node, name, value) {
         //     const was = node.props.focused
         //     // A node other than a span takes each prop of a `style` as its own. A span is read by its `style` and `href` alone
-        //     // (`inner`), as OpenTUI's spans are.
+        //     // (`inner`), as RomaTui's spans are.
         //     if (!SPANS.has(node.tag) && name === "style") Object.assign(node.props, value ?? {})
         //     else node.props[name === "text" ? "content" : name] = value
         //     touch(node)
         //     // A field's or a scroll box's `focused` focuses it as it turns true, also as it is created, and blurs it as it turns
-        //     // false, as OpenTUI's does; once it is in its mount, a microtask later (contract 2.x, `focus-input`). A focused
+        //     // false, as RomaTui's does; once it is in its mount, a microtask later (contract 2.x, `focus-input`). A focused
         //     // scroll box scrolls on the arrows and the page keys (sidebar-prompt's dialog).
         //     if (name === "focused" && FOCUSED.has(node.tag) && !!value !== !!was)
         //       queueMicrotask(() => (value ? node.focus() : node.blur()))
@@ -724,7 +724,7 @@ pub fn claimTree(_root: VNode, _reading: Reading) {
 }
 pub fn idOf(_at: VNode) {
     // if (typeof at.props.id === "string" && at.props.id) return at.props.id
-    //   if (!ids.has(at)) ids.set(at, `opentui-${at.tag}-${++lastId}`)
+    //   if (!ids.has(at)) ids.set(at, `romatui-${at.tag}-${++lastId}`)
     //   return ids.get(at)!
 }
 // Original TypeScript signature (returns string | undefined).
@@ -754,7 +754,7 @@ const _MODULE_REMAINDER: &str = r#"// Solid's universal renderer builds a local 
 const SPANS = new Set(["span", "b", "strong", "i", "em", "u", "a", "br"])
 const ELEMENTS = new Set(["box", "text", "scrollbox", "markdown", "code", "input", "textarea", "spinner", "select", ...SPANS])
 const UNSUPPORTED = new Set(["tab_select", "ascii_font", "diff", "line_number", "image", "video"])
-// The props whose setter turns a box's border on (OpenTUI's `initializeBorder`).
+// The props whose setter turns a box's border on (RomaTui's `initializeBorder`).
 const BORDER_ON = new Set(["borderStyle", "borderColor", "focusedBorderColor", "customBorderChars"])
 const FOCUSED = new Set(["input", "textarea", "scrollbox"])
 const FIELD_EVENTS = new Set(["onInput", "onChange", "onSubmit", "onKeyDown"])

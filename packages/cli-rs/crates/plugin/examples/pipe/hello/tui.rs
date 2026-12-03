@@ -8,7 +8,7 @@
 
 
 // ---- remaining module content (verbatim from the TypeScript original) ----
-const _MODULE_REMAINDER: &str = r#"/** @jsxImportSource @opentui/solid */
+const _MODULE_REMAINDER: &str = r#"/** @jsxImportSource @romatui/solid */
 // The quick start as a TypeScript TUI plugin, which the JS host runs.
 
 export default Plugin.define({

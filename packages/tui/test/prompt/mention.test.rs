@@ -3,7 +3,7 @@
 
 // Original imports (mapped to crate modules):
 //   import { expect, test } from "bun:test"
-//   import { measureEditText } from "@opentui/core"
+//   import { measureEditText } from "@romatui/core"
 //   import type { PromptInput } from "@romacode/schema"
 //   import {
 

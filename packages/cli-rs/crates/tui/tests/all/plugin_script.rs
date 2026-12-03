@@ -100,7 +100,7 @@ fn a_configured_script_plugin_does_not_load_with_no_plugins() {
             ..support::deps(Arc::new(support::empty()))
         };
         let args = romacode_tui::Args { no_plugins, ..romacode_tui::Args::default() };
-        let h = support::mount_on(opentui::testing::TestApp::new(80, 24), deps, args);
+        let h = support::mount_on(romatui::testing::TestApp::new(80, 24), deps, args);
         let external = romacode_tui::plugins::host::External { config_dir: config, cwd: root.path().to_path_buf() };
         romacode_tui::plugins::host::external_with(&h.tui, external, None);
         let expected = match no_plugins {
@@ -137,7 +137,7 @@ export default define((setup) => {
     let h = home(define(&sources, None).unwrap().0);
     frames(&h);
     let options = romacode_ui::dialog::DialogOptions::new(romacode_ui::dialog::DialogSize::Medium).key("host.approval");
-    h.tui.dialogs.replace(|cx| opentui::prelude::View::new(&cx.app), None, options);
+    h.tui.dialogs.replace(|cx| romatui::prelude::View::new(&cx.app), None, options);
     _ = h.tui.keymap.dispatch("ask", None);
     h.wait_for("answer=undefined");
     assert!(!h.app.text().contains("Kept out?"));

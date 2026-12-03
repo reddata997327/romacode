@@ -10,7 +10,7 @@
 
 
 // ---- remaining module content (verbatim from the TypeScript original) ----
-const _MODULE_REMAINDER: &str = r#"/** @jsxImportSource @opentui/solid */
+const _MODULE_REMAINDER: &str = r#"/** @jsxImportSource @romatui/solid */
 // P-COMP fixtures for the toast (packages/tui/src/ui/toast.tsx): crates/ui/tests/all/dialogs.rs. "U.3/toast-theme" is
 // the theme error toast (component/theme-error-toast.tsx); "U.3/toast" has no title and a message that wraps.
 

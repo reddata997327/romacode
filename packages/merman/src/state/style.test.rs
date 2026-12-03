@@ -3,7 +3,7 @@
 
 // Original imports (mapped to crate modules):
 //   import { describe, expect, test } from "bun:test"
-//   import { RGBA } from "@opentui/core"
+//   import { RGBA } from "@romatui/core"
 //   import { drawStateDiagramGrid } from "./drawing.js"
 //   import { parseMermaidStateDiagram } from "./parser.js"
 //   import { renderStateGridStyledText } from "./render-grid.js"

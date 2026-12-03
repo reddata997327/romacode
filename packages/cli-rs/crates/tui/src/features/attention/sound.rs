@@ -5,8 +5,8 @@ use std::cell::{Cell, OnceCell, RefCell};
 use std::collections::HashMap;
 
 use romacode_local::cli_config::{AttentionSoundName, AttentionSounds};
-use opentui::audio::{Audio, Sound};
-use opentui::native::Context;
+use romatui::audio::{Audio, Sound};
+use romatui::native::Context;
 
 const BUNDLED: [(&str, &[u8]); 5] = [
     ("bip-bop-01.mp3", include_bytes!("../../../../../../ui/src/assets/audio/bip-bop-01.mp3")),
@@ -124,7 +124,7 @@ impl Player {
 #[cfg(test)]
 mod tests {
     use super::*;
-    use opentui::native::ContextOptions;
+    use romatui::native::ContextOptions;
 
     fn peak(audio: &Audio, frames: usize) -> f32 {
         let mut samples = vec![0.0; frames * 2];

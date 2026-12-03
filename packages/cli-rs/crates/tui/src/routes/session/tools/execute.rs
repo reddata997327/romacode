@@ -9,7 +9,7 @@ use crate::dialogs::execute::{self, Live};
 use crate::prelude::*;
 use crate::routes::session::messages::list::{Context, Switch};
 use crate::routes::session::messages::shell::collapse_tool_output;
-use opentui::input::strip_ansi_sequences;
+use romatui::input::strip_ansi_sequences;
 
 pub struct Execute(Rc<Inner>);
 
@@ -187,7 +187,7 @@ impl Execute {
 #[derive(PartialEq)]
 struct ShownFiles {
     files: Vec<File>,
-    view: opentui::widget::DiffView,
+    view: romatui::widget::DiffView,
     wrap: WrapMode,
     width: i64,
 }

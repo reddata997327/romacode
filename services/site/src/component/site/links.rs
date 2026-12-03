@@ -20,11 +20,11 @@ pub const anomalyApps_SOURCE: &str = r#""#;
 pub const anomalyProducts_SOURCE: &str = r#"[
   ...anomalyApps,
   {
-    id: "opentui",
-    name: "OpenTUI",
+    id: "romatui",
+    name: "RomaTui",
     category: "Library",
     body: "A library for terminal user interfaces.",
-    href: "https://opentui.com",
+    href: "https://romatui.com",
   },
 ]"#;
 // The original initializer is preserved verbatim above; complex runtime
@@ -164,5 +164,5 @@ const _MODULE_REMAINDER: &str = r#"/** The sidebar and footer links, shared by t
 ] as const
 
 /**
- * "More from Anomaly" on the product pages: the apps above, then OpenTUI from the press kit
+ * "More from Anomaly" on the product pages: the apps above, then RomaTui from the press kit
  * (lib/pre"#;

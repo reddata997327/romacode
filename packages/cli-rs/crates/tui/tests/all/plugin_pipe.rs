@@ -14,7 +14,7 @@ use romacode_plugin::abi;
 use romacode_plugin::pipe::{self, Config, Scripts};
 use romacode_tui::plugins::host::{External, external_with};
 use romacode_tui::{Deps, Route, Tui};
-use opentui::testing::TestApp;
+use romatui::testing::TestApp;
 
 use crate::support::{self, Harness};
 
@@ -282,7 +282,7 @@ fn turn_app(app: &TestApp) {
 }
 
 /// Cells, new toasts, and plugin status at one checkpoint.
-type Seen = (Vec<opentui::testing::Cell>, Vec<String>, String);
+type Seen = (Vec<romatui::testing::Cell>, Vec<String>, String);
 
 fn observe(harness: &Harness, id: &str) -> Seen {
     let tui = &harness.tui;
@@ -301,7 +301,7 @@ fn observe(harness: &Harness, id: &str) -> Seen {
 }
 
 /// The text of `cells` at 80 columns, for a failure's report.
-fn screen(cells: &[opentui::testing::Cell]) -> String {
+fn screen(cells: &[romatui::testing::Cell]) -> String {
     cells.chunks(80).map(|row| row.iter().map(|cell| cell.symbol.as_str()).collect::<String>() + "\n").collect()
 }
 
@@ -449,7 +449,7 @@ fn the_kept_twin_is_equal_linked_and_on_the_pipe() {
 
 use romacode_plugin::Status;
 use romacode_plugin::pipe::Fault;
-use opentui::input::{Event, KeyCode, KeyEvent, Modifiers, MouseButton, MouseEventKind};
+use romatui::input::{Event, KeyCode, KeyEvent, Modifiers, MouseButton, MouseEventKind};
 
 use crate::support::model::{self, Failure, Model, Rng};
 
@@ -486,7 +486,7 @@ thread_local! {
     static NOTED: std::cell::RefCell<Vec<String>> = const { std::cell::RefCell::new(Vec::new()) };
     /// The host's frame number as each note applied, while a row lends the recorder its app ([`FRAMES_OF`]).
     static NOTED_FRAMES: std::cell::RefCell<Vec<u64>> = const { std::cell::RefCell::new(Vec::new()) };
-    static FRAMES_OF: std::cell::RefCell<Option<opentui::prelude::App>> = const { std::cell::RefCell::new(None) };
+    static FRAMES_OF: std::cell::RefCell<Option<romatui::prelude::App>> = const { std::cell::RefCell::new(None) };
 }
 
 fn recorder() -> romacode_plugin::Builtin {
@@ -494,7 +494,7 @@ fn recorder() -> romacode_plugin::Builtin {
         let command = abi::Command::new("recorder.note").title("note");
         setup.command(command, |_, input| {
             NOTED.with(|noted| noted.borrow_mut().push(input.unwrap_or("").to_owned()));
-            if let Some(frame) = FRAMES_OF.with_borrow(|app| app.as_ref().map(opentui::prelude::App::frame_number)) {
+            if let Some(frame) = FRAMES_OF.with_borrow(|app| app.as_ref().map(romatui::prelude::App::frame_number)) {
                 NOTED_FRAMES.with(|frames| frames.borrow_mut().push(frame));
             }
         });
@@ -1316,7 +1316,7 @@ impl Model for PendingModel {
                     Ask::Run => {
                         ran = matches!(
                             project.pipe.harness.tui.keymap.dispatch("probe.step", Some("0")),
-                            opentui::keymap::RunResult::Ok
+                            romatui::keymap::RunResult::Ok
                         );
                         project.settle();
                     }
@@ -3023,7 +3023,7 @@ fn a_fetch_across_a_reload_of_the_registrations_settles() {
     let h = &pipe.harness;
     h.tui.keymap.dispatch("gated.fetch", None);
     until(h, "the reload took the late command", || {
-        matches!(h.tui.keymap.dispatch("gated.late", None), opentui::keymap::RunResult::Ok)
+        matches!(h.tui.keymap.dispatch("gated.late", None), romatui::keymap::RunResult::Ok)
     });
     open.store(true, std::sync::atomic::Ordering::SeqCst);
     until(h, "the fetch ended", || std::fs::read_to_string(&log).is_ok_and(|text| text.ends_with('\n')));
@@ -3050,7 +3050,7 @@ fn fetch_across_a_reload_with_a_changed_view(slow: bool) {
     let module = format!(
         "import {{ Plugin }} from \"@romacode/plugin/tui\"\n\
          import {{ createSignal }} from \"solid-js\"\n\
-         import {{ jsx }} from \"@opentui/solid/jsx-runtime\"\n\
+         import {{ jsx }} from \"@romatui/solid/jsx-runtime\"\n\
          import {{ appendFileSync }} from \"node:fs\"\n\
          export default Plugin.define({{ id: \"example.viewed\", setup(context) {{\n\
          const carrier = context[Symbol.for(\"romacode.carrier\")]\n\
@@ -3089,7 +3089,7 @@ fn fetch_across_a_reload_with_a_changed_view(slow: bool) {
     h.wait_for("viewed before");
     h.tui.keymap.dispatch("viewed.fetch", None);
     until(h, "the reload took the late command and the view", || {
-        matches!(h.tui.keymap.dispatch("viewed.late", None), opentui::keymap::RunResult::Ok)
+        matches!(h.tui.keymap.dispatch("viewed.late", None), romatui::keymap::RunResult::Ok)
             && h.app.text().contains("viewed after")
     });
     pipe.settle();
@@ -3140,7 +3140,7 @@ fn new_build_registers_and_fetches(early: bool, notices: usize, manifest_first: 
     let pipe = mount_server(root, config, server);
     pipe.active("example.build");
     let (h, scripts) = (&pipe.harness, pipe.scripts());
-    let runs = |name: &str| matches!(h.tui.keymap.dispatch(name, None), opentui::keymap::RunResult::Ok);
+    let runs = |name: &str| matches!(h.tui.keymap.dispatch(name, None), romatui::keymap::RunResult::Ok);
     let held = |types: &[&str]| {
         until(h, &format!("{types:?} held"), || {
             let held = scripts.held_types();
@@ -3276,7 +3276,7 @@ fn snapshot_across_a_new_build(held: bool) {
             std::thread::sleep(Duration::from_millis(2));
         }
     };
-    let runs = |name: &str| matches!(h.tui.keymap.dispatch(name, None), opentui::keymap::RunResult::Ok);
+    let runs = |name: &str| matches!(h.tui.keymap.dispatch(name, None), romatui::keymap::RunResult::Ok);
     if held {
         scripts.hold_answers(true);
     }

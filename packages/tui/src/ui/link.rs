@@ -3,7 +3,7 @@
 
 // Original imports (mapped to crate modules):
 //   import type { JSX } from "solid-js"
-//   import type { CliRenderer, MouseEvent, RGBA } from "@opentui/core"
+//   import type { CliRenderer, MouseEvent, RGBA } from "@romatui/core"
 //   import { openUrl } from "@romacode/util/open"
 
 #![allow(dead_code, unused_variables, unused_imports, non_upper_case_globals, non_snake_case)]
@@ -57,7 +57,7 @@ const _MODULE_REMAINDER: &str = r#"/**
 
 
 /**
- * Returns the hyperlink under a plain left click. opentui marks the release that ends a selection gesture with
+ * Returns the hyperlink under a plain left click. romatui marks the release that ends a selection gesture with
  * `isDragging`, and a fresh "cell" selection means the pointer never moved; other releases, such as the end of a drag
  * that started outside text, are not clicks. Each rendered cell stores its full URL, so a click on any row of a wrapped
  * link resolves the whole link. Modified clicks are left to the terminal's own hyperlink handling.

@@ -4,7 +4,7 @@
 // Original imports (mapped to crate modules):
 //   import type { KeymapCommand } from "@romacode/plugin/tui/context"
 //   import type { RomacodeClient } from "@romacode/client"
-//   import { measureEditText, type WidthMethod } from "@opentui/core"
+//   import { measureEditText, type WidthMethod } from "@romatui/core"
 //   import path from "path"
 //   import { parseSlashHead } from "./parse"
 

@@ -1,7 +1,7 @@
 //! Assistant text and streaming Markdown.
 
 use romacode_api::generated::{SessionMessageAssistant, SessionMessageAssistantText};
-use opentui::widget::Markdown;
+use romatui::widget::Markdown;
 
 use super::super::find::FindPartId;
 use super::super::find_view::FindMarkdown;

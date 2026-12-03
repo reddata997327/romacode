@@ -2,7 +2,7 @@
 //! Same module identity, names and responsibilities; Rust semantics.
 
 // Original imports (mapped to crate modules):
-//   import { createScrollbackWriter, useRenderer } from "@opentui/solid"
+//   import { createScrollbackWriter, useRenderer } from "@romatui/solid"
 //   import {
 //   import { For, Match, Switch, createMemo, onCleanup } from "solid-js"
 //   import { entryBody, entryFlags } from "./entry.body"

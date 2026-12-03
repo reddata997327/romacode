@@ -6,9 +6,9 @@ use romacode_plugin::node::{Fences, Reader, Scroll, lines_widget};
 use romacode_plugin_abi::Fenced;
 use romacode_ui::theme::{Catalog, Theme, ThemeMode};
 use romacode_ui::{code, markdown};
-use opentui::prelude::*;
-use opentui::testing::TestApp;
-use opentui::widget::CodeBlock;
+use romatui::prelude::*;
+use romatui::testing::TestApp;
+use romatui::widget::CodeBlock;
 
 /// The plugin's `mermaid` render from a fresh setup, through the host's fence adapter in dark `theme`, as the
 /// plugin host registers it.
@@ -28,7 +28,7 @@ fn streaming_fence_keeps_its_last_diagram() {
     let app = TestApp::new(80, 20);
     let theme = Catalog::default().load("romacode", ThemeMode::Dark).unwrap().theme;
     let shown = renderer(&theme);
-    let block = |code: &'static str, previous| opentui::widget::CodeBlock {
+    let block = |code: &'static str, previous| romatui::widget::CodeBlock {
         app: &app,
         language: "mermaid",
         info: "mermaid",
@@ -82,10 +82,10 @@ fn markdown_diagrams_match_typescript() {
         80,
         30,
         AppOptions {
-            theme: opentui::theme::Theme {
+            theme: romatui::theme::Theme {
                 background: theme.background.base,
                 foreground: Color::WHITE,
-                ..opentui::theme::Theme::default()
+                ..romatui::theme::Theme::default()
             },
             light_theme: None,
             ..AppOptions::default()

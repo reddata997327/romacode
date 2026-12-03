@@ -3,7 +3,7 @@
 
 // Original imports (mapped to crate modules):
 //   import { createMemo, createSignal } from "solid-js"
-//   import type { RGBA } from "@opentui/core"
+//   import type { RGBA } from "@romatui/core"
 //   import { Keymap } from "../context/keymap"
 //   import { useTheme } from "../context/theme"
 //   import { tint } from "../theme/color"

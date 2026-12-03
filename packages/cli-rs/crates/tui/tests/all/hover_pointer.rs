@@ -6,8 +6,8 @@ use std::sync::Arc;
 
 use romacode_api::memory::{Memory, Route as MemoryRoute};
 use romacode_tui::Deps;
-use opentui::prelude::*;
-use opentui::testing::TestApp;
+use romatui::prelude::*;
+use romatui::testing::TestApp;
 use serde_json::{Value, json};
 
 const WIDTH: u16 = 100;

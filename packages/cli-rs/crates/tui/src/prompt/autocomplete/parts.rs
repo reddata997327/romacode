@@ -1,7 +1,7 @@
 //! Atomic prompt extmarks for file, agent, and skill mentions.
 
 use romacode_api::generated::{PromptAgentAttachment, PromptInputSkillAttachment};
-use opentui::widget::{ExtmarkId, ExtmarkOptions};
+use romatui::widget::{ExtmarkId, ExtmarkOptions};
 
 use romacode_ui::prompt_input;
 

@@ -74,7 +74,7 @@ pub fn createRuntimeLifecycle(_input: LifecycleInput) {
 // ---- remaining module content (verbatim from the TypeScript original) ----
 const _MODULE_REMAINDER: &str = r#"// Lifecycle management for the split-footer renderer.
 //
-// Creates the OpenTUI CliRenderer in split-footer mode, resolves the theme
+// Creates the RomaTui CliRenderer in split-footer mode, resolves the theme
 // from the terminal palette, writes the entry splash to scrollback, and
 // constructs the RunFooter. Returns a Lifecycle handle whose close() writes
 // the exit splash and tears everything down in the right order:

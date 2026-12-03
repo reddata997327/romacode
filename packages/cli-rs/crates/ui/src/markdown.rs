@@ -4,10 +4,10 @@ use std::ops::Range;
 use std::rc::Rc;
 use std::sync::Arc;
 
-use opentui::prelude::*;
-use opentui::syntax::{SyntaxTheme, filetype_for_info_string};
-use opentui::sys;
-use opentui::widget::{
+use romatui::prelude::*;
+use romatui::syntax::{SyntaxTheme, filetype_for_info_string};
+use romatui::sys;
+use romatui::widget::{
     CodeBlock, InlineContext, InlineSpan, Markdown, MarkdownColors, MarkdownExtension, MarkdownTableOptions,
     MarkdownTableStyle,
 };
@@ -228,7 +228,7 @@ fn table(theme: &Theme) -> MarkdownTableOptions {
     }
 }
 
-/// One searchable text block produced by OpenTUI's native Markdown engine (`ot_markdown_*`),
+/// One searchable text block produced by RomaTui's native Markdown engine (`ot_markdown_*`),
 /// matching what [`Markdown`] renders without building any widgets or running layout.
 #[derive(Clone, Debug, PartialEq, Eq)]
 pub enum ShownBlock {
@@ -267,11 +267,11 @@ impl ShownBlock {
     }
 }
 
-/// Whether `app`'s session reports OSC 8 hyperlink support (same check `opentui::widget::Markdown` uses).
+/// Whether `app`'s session reports OSC 8 hyperlink support (same check `romatui::widget::Markdown` uses).
 pub fn hyperlinks(app: &App) -> bool {
     app.session()
         .capabilities()
-        .is_ok_and(|capabilities| capabilities.flags.contains(opentui::native::CapabilityFlags::HYPERLINKS))
+        .is_ok_and(|capabilities| capabilities.flags.contains(romatui::native::CapabilityFlags::HYPERLINKS))
 }
 
 /// Output of [`MarkdownParser::parse`]: every shown block in exact document preorder.
@@ -280,7 +280,7 @@ pub struct ParsedMarkdown {
     pub blocks: Vec<ShownBlock>,
 }
 
-/// Reusable handle to OpenTUI's native Markdown engine (`ot_markdown_*`) for extracting the exact
+/// Reusable handle to RomaTui's native Markdown engine (`ot_markdown_*`) for extracting the exact
 /// displayed text of Markdown documents without creating scene nodes, widgets, or layout.
 pub struct MarkdownParser {
     doc: native::Doc,
@@ -288,7 +288,7 @@ pub struct MarkdownParser {
 
 impl MarkdownParser {
     /// Creates a parser bound to `app`'s native context.
-    pub fn new(app: &App) -> opentui::Result<Self> {
+    pub fn new(app: &App) -> romatui::Result<Self> {
         let flags = sys::OT_MD_CONCEAL | sys::OT_MD_HOOK;
         Ok(Self { doc: native::Doc::new(app.session().context().clone(), flags)? })
     }
@@ -550,10 +550,10 @@ fn strip_code_indent(prefix: &str) -> &str {
 
 #[allow(unsafe_code)]
 mod native {
-    use opentui::native::Context;
-    use opentui::style::{Attributes, Color, Span, Style};
-    use opentui::sys;
-    use opentui::widget::InlineSpan;
+    use romatui::native::Context;
+    use romatui::style::{Attributes, Color, Span, Style};
+    use romatui::sys;
+    use romatui::widget::InlineSpan;
 
     pub(super) struct Doc {
         context: Context,
@@ -574,7 +574,7 @@ mod native {
     }
 
     impl Doc {
-        pub(super) fn new(context: Context, flags: u32) -> opentui::Result<Self> {
+        pub(super) fn new(context: Context, flags: u32) -> romatui::Result<Self> {
             let options = make_options(flags);
             let mut handle = sys::ot_handle::default();
             // SAFETY: `context.as_raw()` is valid and both pointers reference stack structs.
@@ -591,7 +591,7 @@ mod native {
             })
         }
 
-        pub(super) fn set_flags(&mut self, flags: u32) -> opentui::Result<()> {
+        pub(super) fn set_flags(&mut self, flags: u32) -> romatui::Result<()> {
             if self.flags == flags {
                 return Ok(());
             }
@@ -605,7 +605,7 @@ mod native {
             Ok(())
         }
 
-        pub(super) fn parse(&mut self, source: &str) -> opentui::Result<Vec<sys::ot_markdown_block>> {
+        pub(super) fn parse(&mut self, source: &str) -> romatui::Result<Vec<sys::ot_markdown_block>> {
             let ctx = self.context.as_raw();
             let mut result = sys::ot_markdown_result::default();
             // Clear any prior document so consecutive identical inputs still report every block.
@@ -688,7 +688,7 @@ mod native {
             Some(spans)
         }
 
-        pub(super) fn read_source(&self, index: u32) -> opentui::Result<String> {
+        pub(super) fn read_source(&self, index: u32) -> romatui::Result<String> {
             let ctx = self.context.as_raw();
             let mut len = 0u32;
             // SAFETY: null buffer with capacity 0 queries byte count.
@@ -707,7 +707,7 @@ mod native {
             Ok(String::from_utf8_lossy(&buf).into_owned())
         }
 
-        fn read_leaf(&mut self, index: u32) -> opentui::Result<()> {
+        fn read_leaf(&mut self, index: u32) -> romatui::Result<()> {
             let ctx = self.context.as_raw();
             let (mut bytes, mut chunks, mut urls) = (0u32, 0u32, 0u32);
             // SAFETY: null buffers with 0 capacities query exact sizes for leaf `index`.
@@ -770,11 +770,11 @@ mod native {
         }
     }
 
-    fn check(operation: &'static str, status: sys::ot_status) -> opentui::Result<()> {
+    fn check(operation: &'static str, status: sys::ot_status) -> romatui::Result<()> {
         if status == sys::OT_OK { Ok(()) } else { Err(err(operation, status)) }
     }
 
-    fn err(operation: &'static str, status: sys::ot_status) -> opentui::Error {
-        opentui::Error::Native { operation, status: opentui::Status::from_code(status) }
+    fn err(operation: &'static str, status: sys::ot_status) -> romatui::Error {
+        romatui::Error::Native { operation, status: romatui::Status::from_code(status) }
     }
 }

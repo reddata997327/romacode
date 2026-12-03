@@ -1,7 +1,7 @@
 use crate::dialog::{DIALOG_INSET, DialogButton, DialogButtons, DialogCx, HeaderProps, header, layout_view};
 use crate::keymap::{KeymapLayer, TuiCommand};
 use crate::tool_info::titlecase;
-use opentui::prelude::*;
+use romatui::prelude::*;
 use std::rc::Rc;
 
 #[derive(Clone, Default)]

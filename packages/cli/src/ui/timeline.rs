@@ -2,8 +2,8 @@
 //! Same module identity, names and responsibilities; Rust semantics.
 
 // Original imports (mapped to crate modules):
-//   import { createCliRenderer, RGBA, type CliRenderer, type ColorInput, type ScrollbackWriter } from "@opentui/core"
-//   import { createScrollbackWriter, render, useKeyboard } from "@opentui/solid"
+//   import { createCliRenderer, RGBA, type CliRenderer, type ColorInput, type ScrollbackWriter } from "@romatui/core"
+//   import { createScrollbackWriter, render, useKeyboard } from "@romatui/solid"
 //   import "@romacode/tui/component/spinner-renderable"
 //   import { Show, createSignal } from "solid-js"
 
@@ -79,7 +79,7 @@ pub fn createTimelineHost() {
 }
 
 // ---- remaining module content (verbatim from the TypeScript original) ----
-const _MODULE_REMAINDER: &str = r#"/** @jsxImportSource @opentui/solid */
+const _MODULE_REMAINDER: &str = r#"/** @jsxImportSource @romatui/solid */
 
 
 

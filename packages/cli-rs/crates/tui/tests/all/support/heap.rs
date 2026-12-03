@@ -2,7 +2,7 @@
 //! holds, so a test can tell what a mount keeps. Each allocation carries in a header the measure it counts in, so
 //! frees of other threads' allocations, such as messages decoded on the runtime's threads, do not count, nor frees of
 //! what this thread allocated before the measure, such as the tasks of an earlier mount that its runtime drops in the
-//! background. OpenTUI's native memory is not counted.
+//! background. RomaTui's native memory is not counted.
 //!
 //! A measure also counts, for the performance scenarios, the allocations and bytes of the measured thread and of
 //! every thread, and the peak of each one's live bytes, and can record the stack of every so many allocations of

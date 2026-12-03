@@ -3,8 +3,8 @@
 
 // Original imports (mapped to crate modules):
 //   import {
-//   import type { JSX } from "@opentui/solid"
-//   import { useRenderer } from "@opentui/solid"
+//   import type { JSX } from "@romatui/solid"
+//   import { useRenderer } from "@romatui/solid"
 //   import { batch, createMemo, createSignal, For, onCleanup, Show, splitProps } from "solid-js"
 //   import { splitAddedPatch, splitPatchHunks, type AddedPatchChunk } from "../util/diff"
 
@@ -79,7 +79,7 @@ pub fn PatchDiff(_props: Props) {
 }
 
 // ---- remaining module content (verbatim from the TypeScript original) ----
-const _MODULE_REMAINDER: &str = r#"/** @jsxImportSource @opentui/solid */
+const _MODULE_REMAINDER: &str = r#"/** @jsxImportSource @romatui/solid */
 
 
 

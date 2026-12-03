@@ -161,7 +161,7 @@ fn a_client_with_nothing_to_run_starts_no_bun() {
         ..support::deps(Arc::new(fake))
     };
     let args = romacode_tui::Args { local: true, ..romacode_tui::Args::default() };
-    let harness = support::mount_on(opentui::testing::TestApp::new(120, 30), deps, args);
+    let harness = support::mount_on(romatui::testing::TestApp::new(120, 30), deps, args);
     let root = romacode_util::temp::tempdir().unwrap();
     let config_dir = root.path().join("config");
     let external = External { config_dir: config_dir.clone(), cwd: root.path().to_path_buf() };

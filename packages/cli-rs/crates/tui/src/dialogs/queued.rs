@@ -33,7 +33,7 @@ pub(crate) fn show(tui: &Tui, view: &Rc<queued::Inner>) {
             *this.select.borrow_mut() = Some(handle);
             // The dialog owns the list; handlers hold weak references.
             let list = this.clone();
-            cx.on_close(opentui::keymap::Disposer::new(move || {
+            cx.on_close(romatui::keymap::Disposer::new(move || {
                 list.select.borrow_mut().take();
             }));
             if let Some(tui) = this.tui.upgrade() {

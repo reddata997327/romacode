@@ -32,7 +32,7 @@ pub fn command(_side: Side, _args: Vec<String>) {
     //     return [
     //       "bun",
     //       "--no-install",
-    //       `--preload=${Bun.resolveSync("@opentui/solid/preload", cli)}`,
+    //       `--preload=${Bun.resolveSync("@romatui/solid/preload", cli)}`,
     //       path.join(cli, "src/index.ts"),
     //       ...args,
     //     ]
@@ -41,7 +41,7 @@ pub fn command(_side: Side, _args: Vec<String>) {
 // Original TypeScript signature (async in the original).
 pub fn buildRust(_sides: Vec<Side>) {
     // if (!sides.includes("rs") || process.env.ROMACODE_RS_BIN) return
-    //   // The package script `cargo` runs first: OpenTUI's native library for the pin, when it is missing.
+    //   // The package script `cargo` runs first: RomaTui's native library for the pin, when it is missing.
     //   const proc = Bun.spawn(["bun", "run", "--silent", "cargo", "build", "--quiet", "-p", "romacode-cli", "--bins"], {
     //     cwd: rs,
     //     stdout: "inherit",

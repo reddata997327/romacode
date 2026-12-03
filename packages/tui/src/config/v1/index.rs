@@ -2,7 +2,7 @@
 //! Same module identity, names and responsibilities; Rust semantics.
 
 // Original imports (mapped to crate modules):
-//   import { createBindingLookup } from "@opentui/keymap/extras"
+//   import { createBindingLookup } from "@romatui/keymap/extras"
 //   import { Schema } from "effect"
 //   import { createContext, type JSX, useContext } from "solid-js"
 //   import { TuiKeybind } from "./keybind"

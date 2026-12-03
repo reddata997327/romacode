@@ -3,7 +3,7 @@
 
 // Original imports (mapped to crate modules):
 //   import { describe, expect, test } from "bun:test"
-//   import { measureEditText } from "@opentui/core"
+//   import { measureEditText } from "@romatui/core"
 //   import {
 
 #![allow(dead_code, unused_variables, unused_imports, non_upper_case_globals, non_snake_case)]

@@ -4,9 +4,9 @@
 // Original imports (mapped to crate modules):
 //   import { expect, test } from "bun:test"
 //   import { once } from "node:events"
-//   import { CliRenderEvents, TextAttributes } from "@opentui/core"
+//   import { CliRenderEvents, TextAttributes } from "@romatui/core"
 //   import path from "path"
-//   import { testRender } from "@opentui/solid"
+//   import { testRender } from "@romatui/solid"
 //   import { createSignal, onMount } from "solid-js"
 //   import type { SessionInfo } from "@romacode/client"
 //   import { DialogOpen, DialogOpenKey } from "../../../src/component/dialog-open"
@@ -31,7 +31,7 @@
 
 
 // ---- remaining module content (verbatim from the TypeScript original) ----
-const _MODULE_REMAINDER: &str = r#"/** @jsxImportSource @opentui/solid */
+const _MODULE_REMAINDER: &str = r#"/** @jsxImportSource @romatui/solid */
 
 
 

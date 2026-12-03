@@ -3,7 +3,7 @@
 
 // Original imports (mapped to crate modules):
 //   import path from "path"
-//   import { measureEditText, type WidthMethod } from "@opentui/core"
+//   import { measureEditText, type WidthMethod } from "@romatui/core"
 //   import { onMount } from "solid-js"
 //   import { createStore, produce, unwrap } from "solid-js/store"
 //   import type { PromptInput } from "@romacode/schema"

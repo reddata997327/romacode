@@ -4,7 +4,7 @@ use romacode_api::generated::{
     SessionMessageAssistant, SessionMessageAssistantContentItem, SessionMessageAssistantReasoning,
 };
 use romacode_ui::motion::Spinner;
-use opentui::widget::Markdown;
+use romatui::widget::Markdown;
 
 use super::list::{Context, Switch};
 use romacode_ui::locale::duration;
@@ -215,8 +215,8 @@ fn border(theme: &Theme) -> Color {
     theme.decrease(&theme.background.base, 1)
 }
 
-fn colors(theme: &Theme) -> opentui::widget::MarkdownColors {
-    opentui::widget::MarkdownColors { text: theme.text.muted, ..romacode_ui::markdown::colors(theme) }
+fn colors(theme: &Theme) -> romatui::widget::MarkdownColors {
+    romatui::widget::MarkdownColors { text: theme.text.muted, ..romacode_ui::markdown::colors(theme) }
 }
 
 /// `reasoningContent`: the text without OpenRouter's first `[REDACTED]` placeholder, trimmed.

@@ -19,8 +19,8 @@ use romacode_parity::app::{self, Recording, Sent, Step};
 use romacode_plugin::abi::{self, Node, Placement, Render, Span};
 use romacode_plugin::slot;
 use romacode_tui::{Args, Deps, Route};
-use opentui::prelude::*;
-use opentui::testing::TestApp;
+use romatui::prelude::*;
+use romatui::testing::TestApp;
 
 /// Maximum wait for checkpoint readiness text.
 const UNTIL: Duration = Duration::from_secs(2);

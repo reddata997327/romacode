@@ -9,9 +9,9 @@
 //   import { createContext, createSignal, onCleanup, useContext, type ParentProps, Show } from "solid-js"
 //   import { createStore } from "solid-js/store"
 //   import { useTheme } from "../context/theme"
-//   import { useRenderer, useTerminalDimensions } from "@opentui/solid"
+//   import { useRenderer, useTerminalDimensions } from "@romatui/solid"
 //   import { SplitBorder } from "./border"
-//   import { TextAttributes } from "@opentui/core"
+//   import { TextAttributes } from "@romatui/core"
 //   import { errorMessage } from "../util/error"
 
 #![allow(dead_code, unused_variables, unused_imports, non_snake_case, non_upper_case_globals)]

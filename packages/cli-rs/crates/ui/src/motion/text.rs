@@ -2,9 +2,9 @@
 
 use super::curve::{clamp, coast, intensity_at, smootherstep};
 use super::{Motion, channels, millis, running};
-use opentui::App;
-use opentui::prelude::*;
-use opentui::widget::{Component, Constraint, Custom, Element, Painter, Widget};
+use romatui::App;
+use romatui::prelude::*;
+use romatui::widget::{Component, Constraint, Custom, Element, Painter, Widget};
 use std::rc::Rc;
 use std::time::Duration;
 

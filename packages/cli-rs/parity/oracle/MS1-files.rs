@@ -9,7 +9,7 @@
 
 // ---- remaining module content (verbatim from the TypeScript original) ----
 const _MODULE_REMAINDER: &str = r#"// P-FILE for the shared state files of the MS1 and MS3/MS4 reviews, driven by
-// crates/local/tests/all/shared_files.rs. Run it from <ts-root>/packages/tui with OpenTUI's Solid preload, as
+// crates/local/tests/all/shared_files.rs. Run it from <ts-root>/packages/tui with RomaTui's Solid preload, as
 // E.2-history.ts runs. Each writing command prints `ready` and waits for one line on stdin, so the Rust
 // side can start writing at the same moment, then writes the way the TypeScript TUI does, with its own
 // `util/persistence` functions:

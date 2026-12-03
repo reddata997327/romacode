@@ -1,11 +1,11 @@
 //! Rust counterpart of the TypeScript module `romacode/packages/tui/src/audio.ts`.
 //!
 //! Lazily-created audio engine plus a per-file sound cache. The backend is
-//! host-owned (the original delegates to `Audio` from `@opentui/core`); the
+//! host-owned (the original delegates to `Audio` from `@romatui/core`); the
 //! loader, cache, play handles and dispose lifecycle mirror the original.
 //!
 // Original imports (mapped to crate modules):
-//   import { Audio, type AudioErrorContext, type AudioPlayOptions, type AudioSound } from "@opentui/core"
+//   import { Audio, type AudioErrorContext, type AudioPlayOptions, type AudioSound } from "@romatui/core"
 //   import { readFile } from "node:fs/promises"
 
 #![allow(dead_code, unused_variables, unused_imports, non_upper_case_globals, non_snake_case)]

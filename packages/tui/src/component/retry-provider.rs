@@ -3,7 +3,7 @@
 
 // Original imports (mapped to crate modules):
 //   import {
-//   import { extend } from "@opentui/solid"
+//   import { extend } from "@romatui/solid"
 //   import { createEffect, onCleanup } from "solid-js"
 //   import { smootherstep } from "./tab-pulse"
 //   import { stringWidth } from "../util/string-width"
@@ -189,8 +189,8 @@ extend({ retry_provider: RetryProviderRenderable })
   )
 }
 
-declare module "@opentui/solid" {
-  interface OpenTUIComponents {
+declare module "@romatui/solid" {
+  interface RomaTuiComponents {
     retry_provider: typeof RetryProviderRenderable
   }
 }"#;

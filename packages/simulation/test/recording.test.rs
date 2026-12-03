@@ -8,7 +8,7 @@
 //   import { once } from "node:events"
 //   import { tmpdir } from "node:os"
 //   import { join } from "node:path"
-//   import { TextRenderable } from "@opentui/core"
+//   import { TextRenderable } from "@romatui/core"
 //   import { createHarness, matches } from "../src/frontend/actions"
 //   import { SimulationRenderer } from "../src/frontend/renderer"
 //   import { Effect, Schema } from "effect"

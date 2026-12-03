@@ -6,7 +6,7 @@
 
 use std::time::Instant;
 
-use opentui::app::{AnimationTick, Tick, TimerId};
+use romatui::app::{AnimationTick, Tick, TimerId};
 use unicode_width::UnicodeWidthStr;
 
 use super::strip::take_width;

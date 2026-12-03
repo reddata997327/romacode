@@ -3,7 +3,7 @@
 
 // Original imports (mapped to crate modules):
 //   import { describe, expect, test } from "bun:test"
-//   import { measureEditText } from "@opentui/core"
+//   import { measureEditText } from "@romatui/core"
 //   import path from "path"
 //   import type { KeymapCommand } from "@romacode/plugin/tui/context"
 //   import {

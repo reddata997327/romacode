@@ -5,7 +5,7 @@
 //   import { expect, test } from "bun:test"
 //   import { mkdir, writeFile } from "node:fs/promises"
 //   import path from "node:path"
-//   import type { TerminalColors } from "@opentui/core"
+//   import type { TerminalColors } from "@romatui/core"
 //   import { allThemes, hasTheme, getRomacodeClassicTheme, getRomacodeTheme, parseTheme, resolveTheme } from "../src/theme"
 //   import { discoverThemes } from "../src/theme/discovery"
 //   import { configDirectories } from "../src/util/config-directories"

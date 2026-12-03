@@ -1,7 +1,7 @@
 //! Plugin reads backed by the local host: locale, UTC offset and terminal text measurements.
 
 use romacode_plugin_abi as abi;
-use opentui::prelude::*;
+use romatui::prelude::*;
 use unicode_segmentation::UnicodeSegmentation;
 
 /// The user's locale as a BCP 47 tag, from the first of `LC_ALL`, `LC_MESSAGES` and `LANG` that is set, as POSIX
@@ -37,7 +37,7 @@ pub fn utc_offset(at: i64) -> i32 {
     romacode_util::time::Zone::Local.offset(at)
 }
 
-/// The cells `text` takes in a row as OpenTUI draws it in `app`, and its graphemes; a line break (`\n` or `\r\n`) takes
+/// The cells `text` takes in a row as RomaTui draws it in `app`, and its graphemes; a line break (`\n` or `\r\n`) takes
 /// no cell and is no grapheme.
 pub fn measure(app: &App, text: &str) -> abi::Measure {
     let lines = text.split('\n').map(|line| line.strip_suffix('\r').unwrap_or(line));
@@ -117,7 +117,7 @@ mod tests {
 
     #[test]
     fn the_measure_counts_cells_and_graphemes_as_the_host_draws() {
-        let app = opentui::testing::TestApp::new(40, 4);
+        let app = romatui::testing::TestApp::new(40, 4);
         let text = |points: &[u32]| points.iter().filter_map(|point| char::from_u32(*point)).collect::<String>();
         let measure = |points: &[u32]| {
             let measure = measure(app.app(), &text(points));

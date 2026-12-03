@@ -2,8 +2,8 @@
 //! Same module identity, names and responsibilities; Rust semantics.
 
 // Original imports (mapped to crate modules):
-//   import { TextAttributes, type ScrollBoxRenderable } from "@opentui/core"
-//   import { useTerminalDimensions } from "@opentui/solid"
+//   import { TextAttributes, type ScrollBoxRenderable } from "@romatui/core"
+//   import { useTerminalDimensions } from "@romatui/solid"
 //   import { isShellNotFoundError, type LocationRef, type ShellInfo } from "@romacode/client"
 //   import { createEffect, createMemo, createSignal, onCleanup, Show, untrack } from "solid-js"
 //   import stripAnsi from "strip-ansi"

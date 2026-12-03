@@ -3,8 +3,8 @@
 use std::time::{Duration, Instant};
 
 use romacode_ui::theme::tint;
-use opentui::app::{AnimationTick, Tick};
-use opentui::input::{MouseButton, MouseEvent, MouseEventKind};
+use romatui::app::{AnimationTick, Tick};
+use romatui::input::{MouseButton, MouseEvent, MouseEventKind};
 use unicode_width::{UnicodeWidthChar, UnicodeWidthStr};
 
 use super::marquee::{self, Marquee};
@@ -726,7 +726,7 @@ impl Component for Strip {
 mod tests {
     use std::time::{Duration, Instant};
 
-    use opentui::prelude::Color;
+    use romatui::prelude::Color;
 
     use super::{MarkerFade, Status, Unread, fade, indicator};
 

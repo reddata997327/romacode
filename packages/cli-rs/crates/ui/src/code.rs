@@ -3,14 +3,14 @@
 use std::cell::RefCell;
 use std::sync::Arc;
 
-use opentui::prelude::*;
-use opentui::syntax::SyntaxTheme;
-use opentui::widget::{Code, LineNumbers};
+use romatui::prelude::*;
+use romatui::syntax::SyntaxTheme;
+use romatui::widget::{Code, LineNumbers};
 
 use crate::theme::{Paints, Theme, contrast};
 
 /// Maps theme tokens to capture styles for code, Markdown and the prompt. Shared: every call in an equal theme
-/// returns a clone of one `Arc`, which OpenTUI's views keep instead of a copy each.
+/// returns a clone of one `Arc`, which RomaTui's views keep instead of a copy each.
 pub fn syntax_theme(theme: &Theme) -> Arc<SyntaxTheme> {
     SHARED.with_borrow_mut(|shared| {
         if let Some((_, syntax)) = shared.iter().find(|(kept, _)| kept == theme) {

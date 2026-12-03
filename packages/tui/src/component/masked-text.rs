@@ -2,7 +2,7 @@
 //! Same module identity, names and responsibilities; Rust semantics.
 
 // Original imports (mapped to crate modules):
-//   import { OptimizedBuffer, RGBA, TargetChannel, TextRenderable } from "@opentui/core"
+//   import { OptimizedBuffer, RGBA, TargetChannel, TextRenderable } from "@romatui/core"
 
 #![allow(dead_code, unused_variables, unused_imports, non_upper_case_globals, non_snake_case)]
 

@@ -53,7 +53,7 @@ if (command === "oracle") {
   const { Service } = await load("@romacode/client/effect/service")
   const { Schema, Option } = await load("effect")
   const decode = Schema.decodeUnknownOption(Schema.fromJsonString(Service.Info))
-  const channels = ["latest", "dev", "beta", "next", "local", "oc-opentui-next", "feat/a b", "x", "ünï"]
+  const channels = ["latest", "dev", "beta", "next", "local", "oc-romatui-next", "feat/a b", "x", "ünï"]
   const versions = [
     "1.2.3",
     "0.0.0-oc-x-1",

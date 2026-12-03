@@ -3,10 +3,10 @@
 
 // Original imports (mapped to crate modules):
 //   import { expect, test } from "bun:test"
-//   import { testRender } from "@opentui/solid"
+//   import { testRender } from "@romatui/solid"
 //   import type { JSX } from "solid-js"
 //   import { createStore, reconcile } from "solid-js/store"
-//   import { addDefaultParsers, type TextRenderable } from "@opentui/core"
+//   import { addDefaultParsers, type TextRenderable } from "@romatui/core"
 //   import parsers from "../../../src/parsers-config"
 //   import type { SessionMessageAssistant, SessionMessageInfo } from "@romacode/client"
 //   import { ConfigProvider } from "../../../src/config"

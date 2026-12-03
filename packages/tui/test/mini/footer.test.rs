@@ -3,8 +3,8 @@
 
 // Original imports (mapped to crate modules):
 //   import { expect, test } from "bun:test"
-//   import { createTestRenderer } from "@opentui/core/testing"
-//   import { CliRenderEvents, RGBA, TextRenderable } from "@opentui/core"
+//   import { createTestRenderer } from "@romatui/core/testing"
+//   import { CliRenderEvents, RGBA, TextRenderable } from "@romatui/core"
 //   import path from "node:path"
 //   import { Writable } from "node:stream"
 //   import { coalesceProgressCommit, resolveRunAgent, RunFooter } from "../../src/mini/footer"

@@ -14,7 +14,7 @@ use romacode_api::generated::{
     SessionMessageShellExit, SessionMessageShellOutput, SessionMessageToolStateCompleted, SessionMessageToolStateError,
     SessionMessageToolStateRunning, SessionMessageToolStateStreaming, SessionStructuredError, tag,
 };
-use opentui::app::ProxyError;
+use romatui::app::ProxyError;
 use serde::Deserialize;
 use tokio::sync::watch;
 
@@ -1867,7 +1867,7 @@ mod tests {
     async fn a_dropped_stream_finds_the_service_again() {
         let down = Arc::new(Down::default());
         let client = Client::with_transport("http://test", down.clone()).unwrap();
-        let app = opentui::testing::TestApp::new(10, 2);
+        let app = romatui::testing::TestApp::new(10, 2);
         let proxy = app.app().proxy();
         let connected = watch::channel(false).0;
         let _ = tokio::time::timeout(

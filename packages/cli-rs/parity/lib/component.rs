@@ -2,7 +2,7 @@
 //! Same module identity, names and responsibilities; Rust semantics.
 
 // Original imports (mapped to crate modules):
-//   import { testRender } from "@opentui/solid"
+//   import { testRender } from "@romatui/solid"
 //   import { onMount, type JSX } from "solid-js"
 //   import { ConfigProvider } from "../../../tui/src/config"
 //   import { ClientProvider } from "../../../tui/src/context/client"
@@ -62,7 +62,7 @@ pub fn renderComponent(_options: ComponentOptions) {
 }
 
 // ---- remaining module content (verbatim from the TypeScript original) ----
-const _MODULE_REMAINDER: &str = r#"/** @jsxImportSource @opentui/solid */
+const _MODULE_REMAINDER: &str = r#"/** @jsxImportSource @romatui/solid */
 // P-COMP, TypeScript side: renders one TUI component in createTestRenderer at a fixed size and theme and
 // writes its cells to parity/fixtures/<fixture>.json (format in cells.ts). Run each component script
 // from parity/ so bun picks up parity/bunfig.toml, for example `bun run component/H.1-alert.tsx`.
@@ -93,7 +93,7 @@ type Setup = Awaited<ReturnType<typeof testRender>>
   dialog?: () => JSX.Element
   // Rendered inside the TUI providers (theme, keymap, dialog, toast, data, route).
   element?: () => JSX.Element
-  // Rendered with no providers at all, for plain OpenTUI elements.
+  // Rendered with no providers at all, for plain RomaTui elements.
   bare?: () => JSX.Element
   // The frame text the capture waits for; default any non-blank frame.
   ready?: (frame: string) => boolean

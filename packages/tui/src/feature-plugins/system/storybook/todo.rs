@@ -4,7 +4,7 @@
 // Original imports (mapped to crate modules):
 //   import type { Plugin } from "@romacode/plugin/tui"
 //   import type { SessionMessageInfo } from "@romacode/client"
-//   import { useTerminalDimensions } from "@opentui/solid"
+//   import { useTerminalDimensions } from "@romatui/solid"
 //   import { createMemo, createSignal, For } from "solid-js"
 //   import { SidebarTodo } from "../../sidebar/todo"
 //   import type { TodoStatus } from "../../../util/todo"

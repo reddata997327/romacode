@@ -352,7 +352,7 @@ fn a_deletion_in_a_burst_of_signals_still_closes_its_tab() {
         std::iter::once(deleted).chain(burst).map(|event| serde_json::from_value::<V2Event>(event).unwrap()).collect();
     // The UI thread is busy: nothing drains its queue until it is full.
     let proxy = h.app.proxy();
-    while proxy.post(|_| {}) != Err(opentui::app::ProxyError::Full) {}
+    while proxy.post(|_| {}) != Err(romatui::app::ProxyError::Full) {}
     h.tui.data.apply(events);
     h.wait_tabs(&["ses_a"], Some("ses_a"));
 }
@@ -695,9 +695,9 @@ fn compact_rail_tooltip_hides_while_dragging_and_on_leave() {
     assert!(h.app.render().text().contains("Fix the parser"), "tooltip missing on hover:\n{}", h.app.text());
 
     // Pressing to drag hides the tooltip until release.
-    h.app.mouse(opentui::input::MouseEventKind::Down(opentui::input::MouseButton::Left), 2, 3);
+    h.app.mouse(romatui::input::MouseEventKind::Down(romatui::input::MouseButton::Left), 2, 3);
     assert!(!h.app.render().text().contains("Fix the parser"), "tooltip stayed during press:\n{}", h.app.text());
-    h.app.mouse(opentui::input::MouseEventKind::Up(opentui::input::MouseButton::Left), 2, 3);
+    h.app.mouse(romatui::input::MouseEventKind::Up(romatui::input::MouseButton::Left), 2, 3);
     assert!(h.app.render().text().contains("Fix the parser"), "tooltip did not return on release:\n{}", h.app.text());
 
     // Leaving the rail (including moving onto the tooltip's own cells) hides the tooltip.
@@ -723,13 +723,13 @@ fn compact_rail_tooltip_follows_scroll() {
     );
 
     // One step puts the gap under the pointer; a second puts the next tab under it.
-    h.app.mouse(opentui::input::MouseEventKind::ScrollDown, 2, 3);
+    h.app.mouse(romatui::input::MouseEventKind::ScrollDown, 2, 3);
     assert!(
         h.app.render().text().lines().nth(3).is_some_and(|line| !line.contains("Fix the parser")),
         "tooltip stayed over the gap:\n{}",
         h.app.text()
     );
-    h.app.mouse(opentui::input::MouseEventKind::ScrollDown, 2, 3);
+    h.app.mouse(romatui::input::MouseEventKind::ScrollDown, 2, 3);
     assert!(
         h.app.render().text().lines().nth(3).is_some_and(|line| line.contains("Write the docs")),
         "tooltip did not move to the next tab:\n{}",
@@ -737,7 +737,7 @@ fn compact_rail_tooltip_follows_scroll() {
     );
 
     // Scrolling past the active tab's clamp keeps the tooltip on the tab still under the pointer.
-    h.app.mouse(opentui::input::MouseEventKind::ScrollDown, 2, 3);
+    h.app.mouse(romatui::input::MouseEventKind::ScrollDown, 2, 3);
     assert!(
         h.app.render().text().lines().nth(3).is_some_and(|line| line.contains("Write the docs")),
         "tooltip left the tab when scroll clamped:\n{}",

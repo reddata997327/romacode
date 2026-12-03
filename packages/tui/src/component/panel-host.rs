@@ -2,7 +2,7 @@
 //! Same module identity, names and responsibilities; Rust semantics.
 
 // Original imports (mapped to crate modules):
-//   import type { BoxRenderable } from "@opentui/core"
+//   import type { BoxRenderable } from "@romatui/core"
 //   import { onCleanup, onMount } from "solid-js"
 //   import { usePanel, type PanelTarget } from "../context/panel"
 //   import { InteractivityProvider } from "../context/interactivity"

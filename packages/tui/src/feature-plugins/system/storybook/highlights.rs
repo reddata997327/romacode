@@ -3,7 +3,7 @@
 
 // Original imports (mapped to crate modules):
 //   import type { Plugin } from "@romacode/plugin/tui"
-//   import { useTerminalDimensions } from "@opentui/solid"
+//   import { useTerminalDimensions } from "@romatui/solid"
 //   import { onMount } from "solid-js"
 //   import { DialogHighlights } from "../../../component/dialog-highlights"
 //   import type { Story } from "./index"

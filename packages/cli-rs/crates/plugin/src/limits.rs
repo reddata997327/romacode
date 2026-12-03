@@ -59,25 +59,25 @@ impl Default for Limits {
 }
 
 /// The rows the trees of app `app` built in its frame now ([`Limits::frame_rows`]).
-pub(crate) fn frame_spent(app: &opentui::prelude::App) -> u64 {
+pub(crate) fn frame_spent(app: &romatui::prelude::App) -> u64 {
     let now = frame_of(app);
     FRAME.with(|frame| frame.get()).filter(|(key, _)| *key == now).map_or(0, |(_, spent)| spent)
 }
 
 /// Whether the trees of `app` may build `rows` more in its frame now: they may while none built anything in it.
-pub(crate) fn frame_room(app: &opentui::prelude::App, rows: u64) -> bool {
+pub(crate) fn frame_room(app: &romatui::prelude::App, rows: u64) -> bool {
     let spent = frame_spent(app);
     spent == 0 || spent.saturating_add(rows) <= get().frame_rows
 }
 
 /// A tree of `app` built `rows` in its frame now.
-pub(crate) fn spend_frame(app: &opentui::prelude::App, rows: u64) {
+pub(crate) fn spend_frame(app: &romatui::prelude::App, rows: u64) {
     let spent = frame_spent(app).saturating_add(rows);
     FRAME.with(|frame| frame.set(Some((frame_of(app), spent))));
 }
 
 /// The frame of `app` the rows built now count in: the paint's, its layout included ([`crate::contain::in_frame`]).
-pub(crate) fn frame_of(app: &opentui::prelude::App) -> (usize, u64) {
+pub(crate) fn frame_of(app: &romatui::prelude::App) -> (usize, u64) {
     let painting = u64::from(crate::contain::painting());
     (crate::schedule::key(app), app.frame_number().saturating_sub(painting))
 }

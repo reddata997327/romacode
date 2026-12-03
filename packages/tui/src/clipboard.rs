@@ -2,10 +2,10 @@
 //!
 //! Clipboard service adapter: reads image/png or text/plain via the host
 //! boundary, base64-encodes images, decodes pasted text, and writes with NUL
-//! stripped (OpenTUI rejects NUL before any destination).
+//! stripped (RomaTui rejects NUL before any destination).
 //!
 // Original imports (mapped to crate modules):
-//   import { createClipboard, createHostClipboard, createRendererClipboardAdapter, decodePasteBytes, type ClipboardService as CoreClipboardService, type RendererClipboardBoundary } from "@opentui/core"
+//   import { createClipboard, createHostClipboard, createRendererClipboardAdapter, decodePasteBytes, type ClipboardService as CoreClipboardService, type RendererClipboardBoundary } from "@romatui/core"
 //   import type { ClipboardContent, ClipboardService } from "./context/clipboard"
 
 #![allow(dead_code, unused_variables, unused_imports, non_upper_case_globals, non_snake_case)]
@@ -162,7 +162,7 @@ impl CoreClipboardService for CombinedClipboard {
 }
 
 /// `decodePasteBytes(bytes)` - UTF-8 (lossy) paste decoding; the byte
-/// normalization OpenTUI applies before handing text to the composer.
+/// normalization RomaTui applies before handing text to the composer.
 pub fn decodePasteBytes(bytes: &[u8]) -> String {
     String::from_utf8_lossy(bytes).replace("\r\n", "\n").replace('\r', "\n")
 }

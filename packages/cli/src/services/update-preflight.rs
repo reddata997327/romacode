@@ -2,8 +2,8 @@
 //! Same module identity, names and responsibilities; Rust semantics.
 
 // Original imports (mapped to crate modules):
-//   import { createCliRenderer, RGBA, TextAttributes, type CliRenderer } from "@opentui/core"
-//   import { render, useTerminalDimensions } from "@opentui/solid"
+//   import { createCliRenderer, RGBA, TextAttributes, type CliRenderer } from "@romatui/core"
+//   import { render, useTerminalDimensions } from "@romatui/solid"
 //   import { ROMACODE_VERSION } from "../version"
 //   import "@romacode/tui/component/spinner-renderable"
 //   import { SPINNER_FRAMES } from "@romacode/tui/component/spinner"
@@ -53,7 +53,7 @@ pub const make_SOURCE: &str = r#"(): Handle => {
 // initialization is performed by the corresponding runtime module.
 
 // ---- remaining module content (verbatim from the TypeScript original) ----
-const _MODULE_REMAINDER: &str = r#"/** @jsxImportSource @opentui/solid */
+const _MODULE_REMAINDER: &str = r#"/** @jsxImportSource @romatui/solid */
 // Split-footer status shown while a freshly launched CLI replaces a
 // version-mismatched background service before the TUI attaches.
 

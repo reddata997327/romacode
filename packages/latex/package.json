@@ -15,7 +15,7 @@
   },
   "dependencies": {
     "@romacode/plugin": "workspace:*",
-    "@opentui/core": "catalog:",
+    "@romatui/core": "catalog:",
     "string-width": "catalog:"
   },
   "devDependencies": {

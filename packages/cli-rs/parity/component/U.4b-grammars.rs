@@ -2,7 +2,7 @@
 //! Same module identity, names and responsibilities; Rust semantics.
 
 // Original imports (mapped to crate modules):
-//   import { addDefaultParsers } from "@opentui/core"
+//   import { addDefaultParsers } from "@romatui/core"
 //   import parsers from "../../../tui/src/parsers-config"
 //   import { useTheme, useThemes } from "../../../tui/src/context/theme"
 //   import { renderComponent } from "../lib/component"
@@ -11,7 +11,7 @@
 
 
 // ---- remaining module content (verbatim from the TypeScript original) ----
-const _MODULE_REMAINDER: &str = r#"/** @jsxImportSource @opentui/solid */
+const _MODULE_REMAINDER: &str = r#"/** @jsxImportSource @romatui/solid */
 // P-COMP fixtures of highlighted code, one per grammar of the default build but TypeScript (U.4a has it): each snippet
 // of the corpus below (written to parity/fixtures/U.4b/corpus.json for Rust) in <code conceal={false} fg={text.base}>,
 // with the TUI's parsers registered as routes/session/index.tsx registers them. crates/ui/tests/all/grammars.rs compares romacode_ui::code::view with them.

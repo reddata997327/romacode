@@ -7,7 +7,7 @@ use std::sync::Arc;
 
 use romacode_plugin::abi;
 use romacode_tui::{Deps, Route};
-use opentui::prelude::Widget;
+use romatui::prelude::Widget;
 
 pub(crate) mod probe;
 

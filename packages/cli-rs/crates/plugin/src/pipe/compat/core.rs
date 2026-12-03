@@ -2,7 +2,7 @@
 //! Same module identity, names and responsibilities; Rust semantics.
 
 // Original imports (mapped to crate modules):
-//   import { filetypes } from "./opentui.gen"
+//   import { filetypes } from "./romatui.gen"
 
 #![allow(dead_code, unused_variables, unused_imports, non_upper_case_globals, non_snake_case)]
 
@@ -195,14 +195,14 @@ pub fn infoStringToFiletype(_info: String) {
 }
 
 // ---- remaining module content (verbatim from the TypeScript original) ----
-const _MODULE_REMAINDER: &str = r#"// What a V2 plugin imports from `@opentui/core` that the JS host can give without a renderer: colors and text
+const _MODULE_REMAINDER: &str = r#"// What a V2 plugin imports from `@romatui/core` that the JS host can give without a renderer: colors and text
 // attributes. The package's other exports are inert (`inert.ts`): a plugin that imports a renderable class loads, and
 // the class does nothing.
 
 
-// OpenTUI's color: channels from 0 to 1. `token` is the theme path the host restyles by, when the color is the
+// RomaTui's color: channels from 0 to 1. `token` is the theme path the host restyles by, when the color is the
 // theme's.
-// OpenTUI's mouse buttons; a click the host reports is the left one.
+// RomaTui's mouse buttons; a click the host reports is the left one.
 
 
 
@@ -214,7 +214,7 @@ const _MODULE_REMAINDER: &str = r#"// What a V2 plugin imports from `@opentui/co
 
 
 // Retain the styled-text brand so text nodes read the chunks rather than stringify the object.
-const BrandedStyledText = Symbol.for("@opentui/core/StyledText")
+const BrandedStyledText = Symbol.for("@romatui/core/StyledText")
 
 
 
@@ -244,7 +244,7 @@ function applyStyle(input: Stylable, style: Record<string, unknown>): TextChunk 
 const styled = (style: Record<string, unknown>) => (input: Stylable) => applyStyle(input, style)
 
 
-// Use the OpenTUI filetype maps so fence registration and lookup agree.
+// Use the RomaTui filetype maps so fence registration and lookup agree.
 function normalizeFiletypeToken(value: string) {
   return value.trim().replace(/^\./, "").toLowerCase() || undefined
 }

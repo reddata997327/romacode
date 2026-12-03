@@ -5,7 +5,7 @@ pub mod location_missing;
 pub mod plugin;
 pub mod session;
 
-use opentui::prelude::{AnyWidget, View};
+use romatui::prelude::{AnyWidget, View};
 
 use crate::prelude::*;
 

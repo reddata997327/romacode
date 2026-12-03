@@ -1,7 +1,7 @@
 //! System commands and settings toggles. Restart is unavailable because the client shares its background service.
 
 use romacode_local::cli_config::{CursorStyle, DiffWrap, Info, PromptPaste, Resolved};
-use opentui::native::{Control, MouseTracking};
+use romatui::native::{Control, MouseTracking};
 
 use crate::dialogs::settings::{set_path, update};
 use crate::prelude::*;
@@ -77,12 +77,12 @@ pub fn mouse_tracking(config: &Resolved) -> MouseTracking {
     if config.mouse { MouseTracking::Motion } else { MouseTracking::Off }
 }
 
-pub fn cursor(config: &Resolved) -> (opentui::native::CursorStyle, bool) {
+pub fn cursor(config: &Resolved) -> (romatui::native::CursorStyle, bool) {
     let style = match config.cursor_style {
-        CursorStyle::Block => opentui::native::CursorStyle::Block,
-        CursorStyle::Underline => opentui::native::CursorStyle::Underline,
-        CursorStyle::Line => opentui::native::CursorStyle::Line,
-        CursorStyle::Default => opentui::native::CursorStyle::Default,
+        CursorStyle::Block => romatui::native::CursorStyle::Block,
+        CursorStyle::Underline => romatui::native::CursorStyle::Underline,
+        CursorStyle::Line => romatui::native::CursorStyle::Line,
+        CursorStyle::Default => romatui::native::CursorStyle::Default,
     };
     (style, config.cursor_blinking)
 }

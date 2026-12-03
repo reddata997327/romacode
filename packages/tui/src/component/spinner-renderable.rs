@@ -6,8 +6,8 @@
 //! `renderer.idle()` (which mini and the CLI await) still resolves.
 //!
 // Original imports (mapped to crate modules):
-//   import { parseColor, Renderable, RGBA, type ColorInput, type OptimizedBuffer, type RenderableOptions, type RenderContext } from "@opentui/core"
-//   import { extend } from "@opentui/solid"
+//   import { parseColor, Renderable, RGBA, type ColorInput, type OptimizedBuffer, type RenderableOptions, type RenderContext } from "@romatui/core"
+//   import { extend } from "@romatui/solid"
 //   import { stringWidth } from "../util/string-width"
 //   import { SPINNER_FRAMES } from "./spinner-frames"
 

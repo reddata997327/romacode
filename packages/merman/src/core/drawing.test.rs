@@ -3,7 +3,7 @@
 
 // Original imports (mapped to crate modules):
 //   import { describe, expect, test } from "bun:test"
-//   import { BorderChars } from "@opentui/core"
+//   import { BorderChars } from "@romatui/core"
 //   import { DiagramCanvas } from "./canvas.js"
 //   import {
 

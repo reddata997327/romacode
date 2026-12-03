@@ -2,8 +2,8 @@
 //! Same module identity, names and responsibilities; Rust semantics.
 
 // Original imports (mapped to crate modules):
-//   import { useTerminalDimensions } from "@opentui/solid"
-//   import { TextAttributes } from "@opentui/core"
+//   import { useTerminalDimensions } from "@romatui/solid"
+//   import { TextAttributes } from "@romatui/core"
 //   import { createEffect, createMemo, createResource, createSignal, onCleanup, onMount, Show } from "solid-js"
 //   import path from "path"
 //   import { DialogSelect, dialogSelectContentWidth, type DialogSelectOption } from "../ui/dialog-select"

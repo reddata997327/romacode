@@ -39,7 +39,7 @@ impl Scroller {
 
 #[cfg(test)]
 mod tests {
-    use opentui::testing::TestApp;
+    use romatui::testing::TestApp;
 
     use super::*;
 

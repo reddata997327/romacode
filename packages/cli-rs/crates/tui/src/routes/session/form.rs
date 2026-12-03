@@ -8,7 +8,7 @@ use romacode_api::js::number_to_string;
 use romacode_store::State;
 use romacode_store::forms::{Form, GLOBAL};
 use romacode_store::location::Location;
-use opentui::input::strip_ansi_sequences;
+use romatui::input::strip_ansi_sequences;
 
 use crate::prelude::*;
 

@@ -5,8 +5,8 @@ use std::collections::VecDeque;
 use base64::Engine;
 use romacode_api::generated::{ExperimentalPersistentPtySnapshotInput, PtyID};
 use romacode_api::pty::{self, ConnectInput, Incoming, Message, Role, Size};
-use opentui::input::{KeyEvent, MouseEventKind};
-use opentui::widget::{TerminalData, TerminalView};
+use romatui::input::{KeyEvent, MouseEventKind};
+use romatui::widget::{TerminalData, TerminalView};
 use tokio::sync::mpsc;
 
 use crate::prelude::*;

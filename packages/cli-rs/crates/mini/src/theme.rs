@@ -6,10 +6,10 @@ use std::sync::Arc;
 use romacode_ui::theme::{
     Catalog, TerminalColors, Theme as UiTheme, ThemeMode, discover, generate_system, terminal_mode,
 };
-use opentui::style::Intent;
-use opentui::syntax::SyntaxTheme;
-use opentui::term::TerminalPalette;
-use opentui::widget::MarkdownColors;
+use romatui::style::Intent;
+use romatui::syntax::SyntaxTheme;
+use romatui::term::TerminalPalette;
+use romatui::widget::MarkdownColors;
 
 use crate::prelude::*;
 
@@ -440,7 +440,7 @@ pub fn mono_truncate(value: &str, width: usize, mono: bool) -> String {
 }
 
 /// `monoSnapshot`: every non-ASCII cell of a scrollback snapshot as one ASCII character, colors kept.
-pub fn mono_snapshot(buffer: &opentui::native::Buffer) -> opentui::Result<()> {
+pub fn mono_snapshot(buffer: &romatui::native::Buffer) -> romatui::Result<()> {
     let capture = buffer.capture()?;
     for y in 0..capture.height {
         for x in 0..capture.width {

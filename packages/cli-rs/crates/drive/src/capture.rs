@@ -1,6 +1,6 @@
 //! Reads capture and match results from rendered cells.
 
-use opentui::native::Capture;
+use romatui::native::Capture;
 use serde_json::{Value, json};
 
 /// A `Frontend.CapturedFrame`: each row's cells grouped into spans of equal colors and attributes, as Core's
@@ -57,6 +57,6 @@ impl Span {
     }
 }
 
-fn rgba(color: opentui::style::Color) -> [u8; 4] {
+fn rgba(color: romatui::style::Color) -> [u8; 4] {
     [color.r, color.g, color.b, color.a]
 }

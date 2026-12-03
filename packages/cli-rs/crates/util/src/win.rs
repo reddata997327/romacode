@@ -65,7 +65,7 @@ pub fn terminate(pid: u32) -> io::Result<()> {
 }
 
 /// Makes the console (`CONIN$`) this process's standard input, for a process whose stdin was a pipe. The handle stays
-/// open for the life of the process; std and OpenTUI look the standard handle up on each read.
+/// open for the life of the process; std and RomaTui look the standard handle up on each read.
 pub fn set_stdin_console() -> io::Result<()> {
     let console = std::fs::OpenOptions::new().read(true).write(true).open("CONIN$")?.into_raw_handle();
     // SAFETY: `console` is an open handle that is never closed.
@@ -302,7 +302,7 @@ pub fn console_mode(handle: impl AsHandle) -> Option<u32> {
     (unsafe { GetConsoleMode(handle.as_handle().as_raw_handle(), &mut mode) } != 0).then_some(mode)
 }
 
-/// The visible columns and rows of the console `handle` draws on, or `None` when it is not a console. OpenTUI's
+/// The visible columns and rows of the console `handle` draws on, or `None` when it is not a console. RomaTui's
 /// `term::size` asks stdout only.
 pub fn console_size(handle: impl AsHandle) -> Option<(u16, u16)> {
     // SAFETY: an all-zero `CONSOLE_SCREEN_BUFFER_INFO` is valid plain data.

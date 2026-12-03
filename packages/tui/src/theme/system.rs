@@ -2,7 +2,7 @@
 //! Same module identity, names and responsibilities; Rust semantics.
 
 // Original imports (mapped to crate modules):
-//   import { RGBA, type TerminalColors } from "@opentui/core"
+//   import { RGBA, type TerminalColors } from "@romatui/core"
 //   import { ansiToRgba, tint } from "./color"
 
 #![allow(dead_code, unused_variables, unused_imports, non_upper_case_globals, non_snake_case)]

@@ -9,7 +9,7 @@ use crate::prelude::*;
 pub fn layers(inner: &Rc<Inner>, target: FocusId) -> Vec<KeymapLayer<FocusId>> {
     let when = |check: fn(&Inner) -> bool| Condition::when(bind!(inner, |prompt| check(&prompt)));
     let set = |mode: Mode| {
-        bind!(inner, |prompt, _: Option<&str>, _: Option<&opentui::prelude::KeyEvent>| {
+        bind!(inner, |prompt, _: Option<&str>, _: Option<&romatui::prelude::KeyEvent>| {
             if mode == Mode::Shell {
                 prompt.placeholder.set(rand::random::<u32>() as usize);
             }

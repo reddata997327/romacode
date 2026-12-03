@@ -9,7 +9,7 @@
 
 // ---- remaining module content (verbatim from the TypeScript original) ----
 const _MODULE_REMAINDER: &str = r#"// A reply with a bracketed label that is not a link and a backslash escape: the brackets show and the backslash
-// goes, as CommonMark says (OpenTUI #2049, on both sides since 0.9.4).
+// goes, as CommonMark says (RomaTui #2049, on both sides since 0.9.4).
 
 const duration = { line: "· \\d.*", reason: "the turn duration depends on timing, also in length; the row ends there" }
 

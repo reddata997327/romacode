@@ -12,9 +12,9 @@ use romacode_plugin::abi::canvas::{self as list, List};
 use romacode_plugin::abi::{self, v2};
 use romacode_plugin::canvas::{self as host, Ledger};
 use romacode_tui::{Deps, Route};
-use opentui::native::BoxSpec;
-use opentui::prelude::{Component, Container, Custom, Length, Painter, View, Widget};
-use opentui::testing::{Capture, TestApp};
+use romatui::native::BoxSpec;
+use romatui::prelude::{Component, Container, Custom, Length, Painter, View, Widget};
+use romatui::testing::{Capture, TestApp};
 
 const ID: &str = "test.pad";
 /// The row the canvas sits in, a color no theme has.
@@ -276,7 +276,7 @@ fn shapes(rng: &mut Rng, width: u16, height: u16, depth: u8, opaque: bool) -> Ve
 }
 
 /// The list of `shapes`, written with the SDK's builder.
-/// What the host holds for the list of `shapes`: its bytes, and a cell as OpenTUI records it for each cell.
+/// What the host holds for the list of `shapes`: its bytes, and a cell as RomaTui records it for each cell.
 fn held_for(shapes: &[Shape]) -> i64 {
     fn cells(shapes: &[Shape]) -> usize {
         shapes
@@ -350,17 +350,17 @@ impl Component for Twin {
     fn paint(&self, painter: &mut Painter<'_>) {
         match &self.0 {
             Some(Held::Art(shapes)) => paint(shapes, painter),
-            Some(Held::Over) => painter.text(0, 0, PLACEHOLDER, opentui::style::Style::new().dim()),
+            Some(Held::Over) => painter.text(0, 0, PLACEHOLDER, romatui::style::Style::new().dim()),
             None => {}
         }
     }
 }
 
 fn paint(shapes: &[Shape], painter: &mut Painter<'_>) {
-    let rgba = |color: abi::Rgba| opentui::style::Color::rgba(color.r, color.g, color.b, color.a);
+    let rgba = |color: abi::Rgba| romatui::style::Color::rgba(color.r, color.g, color.b, color.a);
     let style = |pen: &Pen| {
-        use opentui::style::Attributes;
-        let mut style = opentui::style::Style::new();
+        use romatui::style::Attributes;
+        let mut style = romatui::style::Style::new();
         if let Some(fg) = pen.0 {
             style = style.fg(rgba(fg));
         }
@@ -397,15 +397,15 @@ fn paint(shapes: &[Shape], painter: &mut Painter<'_>) {
             }
             Shape::Rect(x, y, width, height, border, color, background) => {
                 let style = match border {
-                    abi::BorderStyle::Single => opentui::style::BorderStyle::Single,
-                    abi::BorderStyle::Double => opentui::style::BorderStyle::Double,
-                    abi::BorderStyle::Rounded => opentui::style::BorderStyle::Rounded,
-                    abi::BorderStyle::Heavy => opentui::style::BorderStyle::Heavy,
+                    abi::BorderStyle::Single => romatui::style::BorderStyle::Single,
+                    abi::BorderStyle::Double => romatui::style::BorderStyle::Double,
+                    abi::BorderStyle::Rounded => romatui::style::BorderStyle::Rounded,
+                    abi::BorderStyle::Heavy => romatui::style::BorderStyle::Heavy,
                 };
                 let spec = BoxSpec {
                     style,
                     border_color: rgba(*color),
-                    background: background.map_or(opentui::style::Color::TRANSPARENT, rgba),
+                    background: background.map_or(romatui::style::Color::TRANSPARENT, rgba),
                     fill: background.is_some(),
                     ..BoxSpec::default()
                 };
@@ -426,7 +426,7 @@ fn twin(held: Option<&Held>, width: u16, height: u16) -> Capture {
     let back = View::new(&app)
         .width(Length::percent(100.0))
         .height(Length::percent(100.0))
-        .bg(opentui::style::Color::rgba(BG.r, BG.g, BG.b, BG.a));
+        .bg(romatui::style::Color::rgba(BG.r, BG.g, BG.b, BG.a));
     back.add(&canvas);
     app.root().add(&back);
     app.render()
@@ -443,7 +443,7 @@ fn differs(frame: &Capture, held: Option<&Held>, (width, height): (u16, u16)) ->
     let Some((left, top)) = origin(frame) else { return Some("the mark is not on screen".into()) };
     let expected = twin(held, width, height);
     // Nothing a list draws reaches the row right of the canvas, which is blank on the row's background.
-    let blank = opentui::style::Color::rgba(BG.r, BG.g, BG.b, BG.a);
+    let blank = romatui::style::Color::rgba(BG.r, BG.g, BG.b, BG.a);
     for y in 0..u32::from(height) {
         let beside = frame.cell(left + u32::from(width), top + y);
         if beside.is_some_and(|cell| cell.symbol != " " || cell.bg != blank) {
@@ -814,7 +814,7 @@ struct Raster {
     glyph: bool,
 }
 
-/// Resolve one cell in drawing order, independently of OpenTUI. Nested clips can only exclude this point.
+/// Resolve one cell in drawing order, independently of RomaTui. Nested clips can only exclude this point.
 fn raster(shapes: &[Shape], x: i16, y: i16, mut cell: Raster) -> Raster {
     let inside = |left: i16, top: i16, width: u16, height: u16| {
         (0..i32::from(width)).contains(&(i32::from(x) - i32::from(left)))
@@ -875,7 +875,7 @@ fn raster(shapes: &[Shape], x: i16, y: i16, mut cell: Raster) -> Raster {
 
 /// The first cell of the canvas in `frame` that differs from what [`raster`] computes for `shapes`, if any.
 fn unlike_raster(frame: &Capture, shapes: &[Shape], (width, height): (u16, u16)) -> Option<String> {
-    use opentui::style::{Attributes, Color};
+    use romatui::style::{Attributes, Color};
     let (left, top) = origin(frame)?;
     let color = |color: abi::Rgba| Color::rgba(color.r, color.g, color.b, color.a);
     let bits = [
@@ -1428,7 +1428,7 @@ fn cells_tui(list: List) -> Harness {
 
 #[test]
 fn a_text_the_renderer_cannot_record_is_over_the_limit() {
-    assert_eq!(list::MAX_TEXT_BYTES, opentui::sys::OT_BUFFER_TEXT_BYTES_MAX as usize);
+    assert_eq!(list::MAX_TEXT_BYTES, romatui::sys::OT_BUFFER_TEXT_BYTES_MAX as usize);
     for (bytes, shown) in [(list::MAX_TEXT_BYTES, "xxxxxxxxxxxx"), (list::MAX_TEXT_BYTES + 1, "canvas over")] {
         let mut text = List::new();
         text.text(0, 0, &"x".repeat(bytes), list::Style::new().fg(abi::Rgba::new(255, 255, 255, 255)));
@@ -1464,7 +1464,7 @@ fn frame_after_one(harness: &Harness) -> Capture {
 
 #[test]
 fn a_list_draws_the_cells_its_table_says() {
-    use opentui::style::{Attributes, Color};
+    use romatui::style::{Attributes, Color};
     let white = abi::Rgba::new(255, 255, 255, 255);
     let pen = list::Style::new().fg(white);
     let mut list = List::new();

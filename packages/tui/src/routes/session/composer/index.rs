@@ -3,7 +3,7 @@
 
 // Original imports (mapped to crate modules):
 //   import { createEffect, createMemo, For, onCleanup, Show } from "solid-js"
-//   import { TextAttributes } from "@opentui/core"
+//   import { TextAttributes } from "@romatui/core"
 //   import { useTheme } from "../../../context/theme"
 //   import { SplitBorder } from "../../../ui/border"
 //   import { Keymap } from "../../../context/keymap"

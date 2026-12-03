@@ -6,7 +6,7 @@ use std::collections::{HashMap, HashSet};
 use std::ops::Range;
 
 use romacode_plugin_abi::v2::{AnchorAt, ListItem, Node, Source};
-use opentui::prelude::*;
+use romatui::prelude::*;
 
 use crate::behave::visited;
 use crate::reconcile::{Env, Held, Tree, count_item, count_kept, weight_of};
@@ -69,7 +69,7 @@ pub(crate) struct List {
     /// shows them again, unless a verb or the user moves the list first.
     reading: RefCell<Option<Reading>>,
     /// A verb or the user moved the list: where the move goes is the reading position; a move to the end follows the
-    /// end through its frame, as OpenTUI's scroll does. The frame it is solved in (`u64::MAX` until a solve sees
+    /// end through its frame, as RomaTui's scroll does. The frame it is solved in (`u64::MAX` until a solve sees
     /// it), whether it follows the end, and where a verb meant it to go: an offset, or the end (`Some(None)`); a
     /// user's move goes where the first solve after it shows.
     moving: Cell<Option<Moving>>,

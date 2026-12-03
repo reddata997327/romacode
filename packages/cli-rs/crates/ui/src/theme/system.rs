@@ -1,7 +1,7 @@
 //! Builds the system theme from the terminal palette.
 
-use opentui::style::Color;
-use opentui::theme::ThemeMode;
+use romatui::style::Color;
+use romatui::theme::ThemeMode;
 use serde::{Deserialize, Serialize};
 use serde_json::{Map, Value, json};
 
@@ -23,8 +23,8 @@ pub struct TerminalColors {
 }
 
 impl TerminalColors {
-    /// The colors opentui reports, with hex strings as Core writes them.
-    pub fn from_palette(palette: &opentui::term::TerminalPalette) -> Self {
+    /// The colors romatui reports, with hex strings as Core writes them.
+    pub fn from_palette(palette: &romatui::term::TerminalPalette) -> Self {
         let text = |color: Option<Color>| color.map(|color| hex(Color::rgb(color.r, color.g, color.b)));
         let mut other = Map::new();
         other.insert("cursorColor".to_owned(), json!(text(palette.cursor)));

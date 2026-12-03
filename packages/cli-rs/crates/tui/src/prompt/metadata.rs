@@ -9,7 +9,7 @@ use romacode_api::generated::{
 use romacode_store::location::{Catalog as Read, Location};
 use romacode_store::{Data, Parts, State, Task};
 use romacode_ui::theme::Theme;
-use opentui::prelude::*;
+use romatui::prelude::*;
 use unicode_width::UnicodeWidthStr;
 
 use super::editor::Mode;

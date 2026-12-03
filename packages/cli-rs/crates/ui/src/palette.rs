@@ -3,7 +3,7 @@
 use crate::dialog::{DialogCx, DialogKeymap, DialogOptions, Dialogs};
 use crate::keymap::COMMAND_PALETTE_COMMAND;
 use crate::select::{SelectOption, SelectProps, select};
-use opentui::prelude::*;
+use romatui::prelude::*;
 use std::rc::Rc;
 
 /// Runs a picked command by its id, in place of dispatching it at once.

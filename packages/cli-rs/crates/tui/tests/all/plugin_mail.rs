@@ -11,7 +11,7 @@ use std::time::Duration;
 use romacode_plugin::abi::{self, SendError};
 use romacode_tui::plugins::host::host;
 use romacode_tui::{Deps, Route};
-use opentui::app::ProxyError;
+use romatui::app::ProxyError;
 
 const ID: &str = "test.mail";
 

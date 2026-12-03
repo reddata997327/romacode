@@ -1561,7 +1561,7 @@ fn a_script_plugin_reads_host_facts_and_dialog_options() {
 
 #[test]
 fn a_script_command_starts_disabled_and_one_declines() {
-    use opentui::keymap::RunResult;
+    use romatui::keymap::RunResult;
     let h = host();
     let reg = plugin_with(
         &h,

@@ -253,7 +253,7 @@ fn install_layers(tui: &Tui, inner: &Rc<Inner>) {
     let toggle = {
         let weak = Rc::downgrade(inner);
         let tui = tui.weak();
-        move |_: Option<&str>, _: Option<&opentui::input::KeyEvent>| {
+        move |_: Option<&str>, _: Option<&romatui::input::KeyEvent>| {
             let (Some(inner), Some(tui)) = (weak.upgrade(), tui.upgrade()) else { return };
             inner.toggle(&tui);
             tui.dialogs.clear();
@@ -262,7 +262,7 @@ fn install_layers(tui: &Tui, inner: &Rc<Inner>) {
     let close = {
         let weak = Rc::downgrade(inner);
         let tui = tui.weak();
-        move |_: Option<&str>, _: Option<&opentui::input::KeyEvent>| {
+        move |_: Option<&str>, _: Option<&romatui::input::KeyEvent>| {
             let (Some(inner), Some(tui)) = (weak.upgrade(), tui.upgrade()) else { return };
             inner.toggle(&tui);
         }

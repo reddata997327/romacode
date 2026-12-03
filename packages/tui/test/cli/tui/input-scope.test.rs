@@ -3,8 +3,8 @@
 
 // Original imports (mapped to crate modules):
 //   import type { PermissionRequest } from "@romacode/client"
-//   import type { TextareaRenderable } from "@opentui/core"
-//   import { testRender, type JSX } from "@opentui/solid"
+//   import type { TextareaRenderable } from "@romatui/core"
+//   import { testRender, type JSX } from "@romatui/solid"
 //   import { expect, test } from "bun:test"
 //   import { createSignal, onMount } from "solid-js"
 //   import { ConfigProvider } from "../../../src/config"
@@ -27,7 +27,7 @@
 
 
 // ---- remaining module content (verbatim from the TypeScript original) ----
-const _MODULE_REMAINDER: &str = r#"/** @jsxImportSource @opentui/solid */
+const _MODULE_REMAINDER: &str = r#"/** @jsxImportSource @romatui/solid */
 
 
 

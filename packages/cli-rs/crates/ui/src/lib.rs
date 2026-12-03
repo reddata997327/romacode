@@ -1,4 +1,4 @@
-//! UI kit on opentui: themes, keymap, dialogs, and content widgets.
+//! UI kit on romatui: themes, keymap, dialogs, and content widgets.
 
 pub mod activity_calendar;
 pub mod alert;
@@ -29,7 +29,7 @@ pub mod theme;
 pub mod toast;
 pub mod tool_info;
 
-use opentui::prelude::MousePointer;
+use romatui::prelude::MousePointer;
 
 /// Show a hand pointer only over actionable elements.
 pub fn click_pointer(clickable: bool) -> MousePointer {
@@ -37,7 +37,7 @@ pub fn click_pointer(clickable: bool) -> MousePointer {
 }
 
 /// A terminal title with each run of C0 and C1 control characters replaced by one space (`setTerminalTitle`), so a
-/// session title with a newline cannot break the escape sequence, and cut to the [`TITLE_BYTES`] OpenTUI takes on a
+/// session title with a newline cannot break the escape sequence, and cut to the [`TITLE_BYTES`] RomaTui takes on a
 /// character boundary.
 pub fn terminal_title(title: &str) -> String {
     let mut out = terminal_title_uncut(title);
@@ -45,7 +45,7 @@ pub fn terminal_title(title: &str) -> String {
     out
 }
 
-/// The longest title OpenTUI sends, in UTF-8 bytes: its sequence `ESC ] 0 ; <title> BEL` fits 4096 bytes. A longer
+/// The longest title RomaTui sends, in UTF-8 bytes: its sequence `ESC ] 0 ; <title> BEL` fits 4096 bytes. A longer
 /// one fails the app's terminal session, which ends the TUI (`session.zig` `title_bytes_max`).
 pub const TITLE_BYTES: usize = 4096 - "\x1b]0;\x07".len();
 
@@ -92,7 +92,7 @@ mod tests {
     }
 
     #[test]
-    fn terminal_title_fits_opentui() {
+    fn terminal_title_fits_romatui() {
         use super::{TITLE_BYTES, terminal_title};
         assert_eq!(TITLE_BYTES, 4091);
         let cases = [

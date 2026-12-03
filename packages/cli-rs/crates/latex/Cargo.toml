@@ -18,6 +18,6 @@ unicode-width.workspace = true
 [dev-dependencies]
 romacode-plugin.workspace = true
 romacode-ui.workspace = true
-opentui.workspace = true
+romatui.workspace = true
 romacode-parity.workspace = true
 serde_json.workspace = true

@@ -3,7 +3,7 @@
 
 // Original imports (mapped to crate modules):
 //   import { spyOn } from "bun:test"
-//   import { CliRenderer } from "@opentui/core"
+//   import { CliRenderer } from "@romatui/core"
 
 #![allow(dead_code, unused_variables, unused_imports, non_upper_case_globals, non_snake_case)]
 

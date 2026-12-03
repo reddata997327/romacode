@@ -2,7 +2,7 @@
 //! Same module identity, names and responsibilities; Rust semantics.
 
 // Original imports (mapped to crate modules):
-//   import type { useKeymap } from "@opentui/keymap/solid"
+//   import type { useKeymap } from "@romatui/keymap/solid"
 //   import { resolve } from "../../../../tui/src/config"
 //   import { TuiKeybind } from "../../../../tui/src/config/keybind"
 //   import { Keymap } from "../../../../tui/src/context/keymap"
@@ -13,7 +13,7 @@
 
 // ---- remaining module content (verbatim from the TypeScript original) ----
 const _MODULE_REMAINDER: &str = r#"// Runs key sequences through the TypeScript TUI's real Keymap.Provider and records the commands they run.
-// U.2-keymap.ts runs this with OpenTUI's Solid preload from packages/tui. OpenTUI and Solid resolve as packages/tui
+// U.2-keymap.ts runs this with RomaTui's Solid preload from packages/tui. RomaTui and Solid resolve as packages/tui
 // resolves them, so that this file and the TUI sources share one Solid instance. Writes
 // parity/fixtures/U.2/keymap.json.
 
@@ -37,9 +37,9 @@ type Scenario = {
 }
 
 const tui = new URL("../../../../tui/", import.meta.url).pathname
-const { TextareaRenderable } = await import(Bun.resolveSync("@opentui/core", tui))
-const keymapSolid = await import(Bun.resolveSync("@opentui/keymap/solid", tui))
-const { testRender } = await import(Bun.resolveSync("@opentui/solid", tui))
+const { TextareaRenderable } = await import(Bun.resolveSync("@romatui/core", tui))
+const keymapSolid = await import(Bun.resolveSync("@romatui/keymap/solid", tui))
+const { testRender } = await import(Bun.resolveSync("@romatui/solid", tui))
 const { createComponent, createSignal } = await import(Bun.resolveSync("solid-js", tui))
 
 const names = Object.keys(TuiKeybind.Definitions).filter((name) => name !== "leader")

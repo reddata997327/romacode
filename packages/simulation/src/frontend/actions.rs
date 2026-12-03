@@ -2,7 +2,7 @@
 //! Same module identity, names and responsibilities; Rust semantics.
 
 // Original imports (mapped to crate modules):
-//   import { ImageRenderable, type CliRenderer, type Renderable } from "@opentui/core"
+//   import { ImageRenderable, type CliRenderer, type Renderable } from "@romatui/core"
 //   import {
 //   import { Effect, Schema } from "effect"
 //   import { Base64 } from "effect/encoding"
@@ -182,9 +182,9 @@ function all(renderable: Renderable): Renderable[] {
 }
 
 function mouseListeners(renderable: Renderable) {
-  // oxlint-disable-next-line no-restricted-globals -- OpenTUI does not expose listener state through its public API.
+  // oxlint-disable-next-line no-restricted-globals -- RomaTui does not expose listener state through its public API.
   const general = Reflect.get(renderable, "_mouseListener")
-  // oxlint-disable-next-line no-restricted-globals -- OpenTUI does not expose listener state through its public API.
+  // oxlint-disable-next-line no-restricted-globals -- RomaTui does not expose listener state through its public API.
   const specific = Reflect.get(renderable, "_mouseListeners")
   return Boolean(general) || (specific && typeof specific === "object" && Object.keys(specific).length > 0)
 }
@@ -206,7 +206,7 @@ function hit(renderer: CliRenderer, renderable: Renderable) {
  * `currentRenderBuffer`.
  */
  it is also the source used by screenshots.
-    // oxlint-disable-next-line no-restricted-globals -- OpenTUI does not expose the live render buffer publicly.
+    // oxlint-disable-next-line no-restricted-globals -- RomaTui does not expose the live render buffer publicly.
     screen: () => decoder.decode((Reflect.get(renderer, "currentRenderBuffer") as RenderBuffer).getRealCharBytes()),
   }
 }

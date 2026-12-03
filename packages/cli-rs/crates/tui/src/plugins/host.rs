@@ -65,7 +65,7 @@ impl Host for Tui {
         self.page()
     }
 
-    fn theme_mode(&self) -> opentui::theme::ThemeMode {
+    fn theme_mode(&self) -> romatui::theme::ThemeMode {
         self.theme.borrow().mode()
     }
 
@@ -443,7 +443,7 @@ impl Host for Tui {
         Some(crate::features::events::subscribe_deltas(self, move |events| run(events)))
     }
 
-    fn markdown(&self, text: &str) -> opentui::widget::Markdown {
+    fn markdown(&self, text: &str) -> romatui::widget::Markdown {
         markdown(self).set_markdown(text)
     }
 
@@ -1718,15 +1718,15 @@ pub fn tool_claims(tui: &Tui) -> romacode_plugin::claim::ToolClaims {
 
 /// An empty [`abi::Node::Markdown`] widget: Markdown in the page theme with the plugins' fences, markers hidden unless
 /// `session.markdown` is `source`.
-pub fn markdown(tui: &Tui) -> opentui::widget::Markdown {
+pub fn markdown(tui: &Tui) -> romatui::widget::Markdown {
     markdown_with(tui, &code_blocks(tui))
 }
 
-pub fn markdown_with(tui: &Tui, renderers: &CodeBlockRenderers) -> opentui::widget::Markdown {
+pub fn markdown_with(tui: &Tui, renderers: &CodeBlockRenderers) -> romatui::widget::Markdown {
     markdown_in(tui, &tui.page(), renderers)
 }
 
-pub fn markdown_in(tui: &Tui, theme: &Theme, renderers: &CodeBlockRenderers) -> opentui::widget::Markdown {
+pub fn markdown_in(tui: &Tui, theme: &Theme, renderers: &CodeBlockRenderers) -> romatui::widget::Markdown {
     let conceal = tui.config().info.session.as_ref().and_then(|session| session.markdown)
         != Some(romacode_local::cli_config::Markdown::Source);
     let syntax = romacode_ui::code::syntax_theme(theme);

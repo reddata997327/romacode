@@ -1,7 +1,7 @@
 //! Render patch metadata by file, falling back to the applied resource list.
 
 use romacode_local::cli_config::{DiffView as ConfigDiffView, DiffWrap};
-use opentui::widget::DiffView;
+use romatui::widget::DiffView;
 
 use super::dispatch::{Block, BlockColors, BlockTool, Header, Props, Status, content_width, format_path, number};
 use crate::dialogs::open::truncate_file_path;
@@ -140,7 +140,7 @@ pub fn file_blocks(
                     cx.syntax,
                     &file.patch,
                     view,
-                    opentui::syntax::filetype_for_path(&file.relative_path),
+                    romatui::syntax::filetype_for_path(&file.relative_path),
                     wrap,
                     0,
                     paints,
@@ -151,7 +151,7 @@ pub fn file_blocks(
                     let text = Text::new(cx.app, "");
                     let painted = text.clone();
                     paints.add(cx.theme, move |theme| {
-                        // The `<text>` has no fg: OpenTUI's default, white, in every theme.
+                        // The `<text>` has no fg: RomaTui's default, white, in every theme.
                         let plain =
                             |text: &str| Span::styled(text.to_owned(), Style::new().fg(Color::rgb(255, 255, 255)));
                         let mut spans = Vec::new();

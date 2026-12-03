@@ -3,8 +3,8 @@
 
 // Original imports (mapped to crate modules):
 //   import { expect, spyOn, test } from "bun:test"
-//   import { InputRenderable, TextareaRenderable } from "@opentui/core"
-//   import { createTestRenderer } from "@opentui/core/testing"
+//   import { InputRenderable, TextareaRenderable } from "@romatui/core"
+//   import { createTestRenderer } from "@romatui/core/testing"
 //   import { Effect, FileSystem } from "effect"
 //   import { Global } from "@romacode/util/global"
 //   import { createEventStream, createFetch, directory, json } from "./fixture/tui-client"

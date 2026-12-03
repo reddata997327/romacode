@@ -3,8 +3,8 @@
 
 // Original imports (mapped to crate modules):
 //   import { createMemo, createSignal, For, Match, Show, Switch } from "solid-js"
-//   import { RGBA, type Renderable } from "@opentui/core"
-//   import { useRenderer, type JSX } from "@opentui/solid"
+//   import { RGBA, type Renderable } from "@romatui/core"
+//   import { useRenderer, type JSX } from "@romatui/solid"
 //   import type { SessionMessageAssistantTool, SessionMessageInfo } from "@romacode/client"
 //   import { useTheme } from "../../context/theme"
 //   import { reasoningSummary } from "../../context/thinking"

@@ -2,8 +2,8 @@
 //! Same module identity, names and responsibilities; Rust semantics.
 
 // Original imports (mapped to crate modules):
-//   import { TextAttributes, type ColorInput } from "@opentui/core"
-//   import { useTerminalDimensions, type JSX } from "@opentui/solid"
+//   import { TextAttributes, type ColorInput } from "@romatui/core"
+//   import { useTerminalDimensions, type JSX } from "@romatui/solid"
 //   import { createEffect, createMemo, createSignal, type Accessor } from "solid-js"
 //   import { transparent, type RunFooterTheme } from "./theme"
 //   import { Locale } from "../util/locale"
@@ -137,7 +137,7 @@ pub fn RunFooterMenu(_props______theme__Accessor_RunFooterTheme____items__Access
 }
 
 // ---- remaining module content (verbatim from the TypeScript original) ----
-const _MODULE_REMAINDER: &str = r#"/** @jsxImportSource @opentui/solid */
+const _MODULE_REMAINDER: &str = r#"/** @jsxImportSource @romatui/solid */
 
 
 

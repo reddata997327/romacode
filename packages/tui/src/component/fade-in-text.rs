@@ -2,8 +2,8 @@
 //! Same module identity, names and responsibilities; Rust semantics.
 
 // Original imports (mapped to crate modules):
-//   import { RGBA, type OptimizedBuffer, type RenderContext, type TextOptions } from "@opentui/core"
-//   import { extend, type JSX } from "@opentui/solid"
+//   import { RGBA, type OptimizedBuffer, type RenderContext, type TextOptions } from "@romatui/core"
+//   import { extend, type JSX } from "@romatui/solid"
 //   import { splitProps } from "solid-js"
 //   import { useConfig } from "../config"
 //   import { MaskedTextRenderable } from "./masked-text"
@@ -106,8 +106,8 @@ class FadeInTextRenderable extends MaskedTextRenderable {
 
 extend({ fade_in_text: FadeInTextRenderable })
 
-declare module "@opentui/solid" {
-  interface OpenTUIComponents {
+declare module "@romatui/solid" {
+  interface RomaTuiComponents {
     fade_in_text: typeof FadeInTextRenderable
   }
 }

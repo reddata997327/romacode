@@ -2,7 +2,7 @@
 //! Same module identity, names and responsibilities; Rust semantics.
 
 // Original imports (mapped to crate modules):
-//   import { ResourceContext } from "@opentui/core"
+//   import { ResourceContext } from "@romatui/core"
 //   import { generateSyntax, resolveThemeDocument } from "../../../theme/src/tui/index.ts"
 //   import { allThemes, parseTheme } from "../../../tui/src/theme/index.ts"
 

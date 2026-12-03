@@ -2,8 +2,8 @@
 //! Same module identity, names and responsibilities; Rust semantics.
 
 // Original imports (mapped to crate modules):
-//   import type { ScrollBoxRenderable } from "@opentui/core"
-//   import { useKeyboard, useTerminalDimensions } from "@opentui/solid"
+//   import type { ScrollBoxRenderable } from "@romatui/core"
+//   import { useKeyboard, useTerminalDimensions } from "@romatui/solid"
 //   import "../component/spinner-renderable"
 //   import { Show, createMemo, createSignal, indexArray } from "solid-js"
 //   import { SPINNER_FRAMES } from "../component/spinner-frames"
@@ -81,7 +81,7 @@ pub fn RunFooterSubagentBody(_props______active________boolean___theme________Ru
 }
 
 // ---- remaining module content (verbatim from the TypeScript original) ----
-const _MODULE_REMAINDER: &str = r#"/** @jsxImportSource @opentui/solid */
+const _MODULE_REMAINDER: &str = r#"/** @jsxImportSource @romatui/solid */
 
 
 

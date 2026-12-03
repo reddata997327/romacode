@@ -562,9 +562,9 @@ pub(super) fn write(tui: &Tui, change: impl FnOnce(&mut Value) + Send + 'static,
 
 /// Sends `loaded` to the UI from the serial worker, waiting while its queue is full (a suspended terminal), so each
 /// write's `done` runs, in order. Gives up once the app has ended.
-fn deliver(proxy: &opentui::app::AppProxy, loaded: Loaded) {
+fn deliver(proxy: &romatui::app::AppProxy, loaded: Loaded) {
     let mut wait = std::time::Duration::from_millis(1);
-    while let Err(opentui::app::ProxyError::Full) = proxy.send(loaded.clone()) {
+    while let Err(romatui::app::ProxyError::Full) = proxy.send(loaded.clone()) {
         std::thread::sleep(wait);
         wait = (wait * 2).min(std::time::Duration::from_millis(50));
     }
@@ -749,7 +749,7 @@ pub fn show(tui: &Tui, current: Option<&str>) {
             let selected = Rc::new(Cell::new(current));
             let step = |direction: i32| {
                 let (weak, selected, saving) = (weak.clone(), selected.clone(), saving.clone());
-                bind!(weak, |tui, _: Option<&str>, _: Option<&opentui::prelude::KeyEvent>| change(&tui, &saving, selected.get(), direction))
+                bind!(weak, |tui, _: Option<&str>, _: Option<&romatui::prelude::KeyEvent>| change(&tui, &saving, selected.get(), direction))
             };
             let mut props = SelectProps::new("Settings", options(&tui));
             props.search_in_title = true;
@@ -782,7 +782,7 @@ pub fn show(tui: &Tui, current: Option<&str>) {
             selected.set(handle.selected().map_or(current, |option| option.value));
             refresh_on_change(&tui, Rc::downgrade(cx), move |tui| handle.set_options(options(tui)));
             view
-        }, else opentui::prelude::View::new(&cx.app)),
+        }, else romatui::prelude::View::new(&cx.app)),
         None,
         DialogOptions::default(),
     );
@@ -806,7 +806,7 @@ pub fn install(tui: &Rc<Tui>) {
     };
     let layer = KeymapLayer::global(vec![
         command("romacode.settings", "Open settings", "settings", |tui| show(tui, None))
-            .suggested(opentui::keymap::Condition::Always),
+            .suggested(romatui::keymap::Condition::Always),
         command("romacode.debug", "View debug info", "debug", super::debug::show),
     ]);
     match tui.keymap.layer(layer) {

@@ -2,8 +2,8 @@
 //! Same module identity, names and responsibilities; Rust semantics.
 
 // Original imports (mapped to crate modules):
-//   import { OptimizedBuffer, Renderable, RGBA, type RenderableOptions, type RenderContext } from "@opentui/core"
-//   import { extend } from "@opentui/solid"
+//   import { OptimizedBuffer, Renderable, RGBA, type RenderableOptions, type RenderContext } from "@romatui/core"
+//   import { extend } from "@romatui/solid"
 
 #![allow(dead_code, unused_variables, unused_imports, non_upper_case_globals, non_snake_case)]
 

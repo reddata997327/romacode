@@ -24,8 +24,8 @@ pub fn Fragment(_props: String /* { children?: unknown } */) {
 }
 
 // ---- remaining module content (verbatim from the TypeScript original) ----
-const _MODULE_REMAINDER: &str = r#"// `@opentui/solid/jsx-runtime` as OpenTUI ships it, over the compatibility renderer: what Bun's JSX transform calls for
-// a plugin with `@jsxImportSource @opentui/solid`, and so for every module of an installed package.
+const _MODULE_REMAINDER: &str = r#"// `@romatui/solid/jsx-runtime` as RomaTui ships it, over the compatibility renderer: what Bun's JSX transform calls for
+// a plugin with `@jsxImportSource @romatui/solid`, and so for every module of an installed package.
 
 function normalizeProps(props: Record<string, unknown> | null | undefined) {
   if (!props) return {}

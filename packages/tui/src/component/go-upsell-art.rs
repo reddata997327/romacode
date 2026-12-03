@@ -3,7 +3,7 @@
 
 // Original imports (mapped to crate modules):
 //   import {
-//   import { extend } from "@opentui/solid"
+//   import { extend } from "@romatui/solid"
 //   import { go } from "../logo"
 
 #![allow(dead_code, unused_variables, unused_imports, non_upper_case_globals, non_snake_case)]
@@ -260,8 +260,8 @@ const put = (plane: Uint16Array, offset: number, color: RGBA) => {
  */
 
 
-declare module "@opentui/solid" {
-  interface OpenTUIComponents {
+declare module "@romatui/solid" {
+  interface RomaTuiComponents {
     go_upsell_art: typeof GoUpsellArtRenderable
   }
 }

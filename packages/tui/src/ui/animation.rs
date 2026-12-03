@@ -2,8 +2,8 @@
 //! Same module identity, names and responsibilities; Rust semantics.
 
 // Original imports (mapped to crate modules):
-//   import type { CliRenderer } from "@opentui/core"
-//   import { useRenderer } from "@opentui/solid"
+//   import type { CliRenderer } from "@romatui/core"
+//   import { useRenderer } from "@romatui/solid"
 //   import { createEffect, createSignal, onCleanup, type Accessor } from "solid-js"
 
 #![allow(dead_code, unused_variables, unused_imports, non_upper_case_globals, non_snake_case)]

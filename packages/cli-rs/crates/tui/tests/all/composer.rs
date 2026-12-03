@@ -14,8 +14,8 @@ use romacode_api::memory::{Logged, Memory, Route as MemoryRoute};
 use romacode_api::pty::{self, Incoming};
 use romacode_api::transport::{BoxFuture, Request, Response, Transport};
 use romacode_tui::{Deps, Tui};
-use opentui::prelude::MousePointer;
-use opentui::testing::TestApp;
+use romatui::prelude::MousePointer;
+use romatui::testing::TestApp;
 use serde_json::{Value, json};
 
 const CHANNEL: &str = "test";

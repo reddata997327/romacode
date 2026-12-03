@@ -3,8 +3,8 @@
 
 // Original imports (mapped to crate modules):
 //   import type { Plugin } from "@romacode/plugin/tui"
-//   import { BoxRenderable, MouseButton } from "@opentui/core"
-//   import { Portal, useTerminalDimensions } from "@opentui/solid"
+//   import { BoxRenderable, MouseButton } from "@romatui/core"
+//   import { Portal, useTerminalDimensions } from "@romatui/solid"
 //   import { createSignal, onCleanup } from "solid-js"
 
 #![allow(dead_code, unused_variables, unused_imports, non_upper_case_globals, non_snake_case)]
@@ -15,7 +15,7 @@ pub const DIFFFILEMENU_ORIGINAL: &str = r#"export function DiffFileMenu(props: {
   state: { fileIndex: number;"#;
 
 // ---- remaining module content (verbatim from the TypeScript original) ----
-const _MODULE_REMAINDER: &str = r#"/** @jsxImportSource @opentui/solid */
+const _MODULE_REMAINDER: &str = r#"/** @jsxImportSource @romatui/solid */
 
 
 

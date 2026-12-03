@@ -1,6 +1,6 @@
 use indexmap::IndexMap;
 use romacode_ui::theme::{Catalog, TerminalColors, Theme, ThemeMode, generate_system, terminal_mode};
-use opentui::style::Color;
+use romatui::style::Color;
 use serde_json::Value;
 
 const FIXTURE: &str = include_str!("../../../../parity/fixtures/U.1/tokens.json");

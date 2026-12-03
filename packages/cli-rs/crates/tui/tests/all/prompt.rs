@@ -10,7 +10,7 @@ use romacode_api::generated::SessionID;
 use romacode_api::transport::{BoxFuture, Request, Response, Transport};
 use romacode_tui::dialogs::settings;
 use romacode_tui::{Deps, Route};
-use opentui::prelude::*;
+use romatui::prelude::*;
 use serde_json::{Value, json};
 
 type Seen = Arc<Mutex<Vec<(String, String, Value)>>>;

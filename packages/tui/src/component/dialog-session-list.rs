@@ -11,7 +11,7 @@
 //   import path from "path"
 //   import type { SessionInfo } from "@romacode/client"
 //   import { Project } from "@romacode/schema/project"
-//   import { TextAttributes, type RGBA } from "@opentui/core"
+//   import { TextAttributes, type RGBA } from "@romatui/core"
 //   import { DIALOG_LIST_INSET, useDialog } from "../ui/dialog"
 //   import { DialogSelect } from "../ui/dialog-select"
 //   import { useRoute } from "../context/route"

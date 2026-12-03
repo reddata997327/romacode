@@ -2,9 +2,9 @@
 //! Same module identity, names and responsibilities; Rust semantics.
 
 // Original imports (mapped to crate modules):
-//   import { RGBA, type OptimizedBuffer } from "@opentui/core"
-//   import { ManualClock } from "@opentui/core/testing"
-//   import { testRender } from "@opentui/solid"
+//   import { RGBA, type OptimizedBuffer } from "@romatui/core"
+//   import { ManualClock } from "@romatui/core/testing"
+//   import { testRender } from "@romatui/solid"
 //   import type { JSX } from "solid-js"
 //   import "../../../tui/src/component/fade-in-text"
 //   import { OneCellSpinner } from "../../../tui/src/component/one-cell-spinner"
@@ -19,13 +19,13 @@
 
 
 // ---- remaining module content (verbatim from the TypeScript original) ----
-const _MODULE_REMAINDER: &str = r#"/** @jsxImportSource @opentui/solid */
-// P-ORACLE on frame sequences for U.6: renders the TUI's motion renderables under OpenTUI's manual clock and
+const _MODULE_REMAINDER: &str = r#"/** @jsxImportSource @romatui/solid */
+// P-ORACLE on frame sequences for U.6: renders the TUI's motion renderables under RomaTui's manual clock and
 // captures row 0 at fixed instants. Each fixture in parity/fixtures/U.6/ is a filmstrip: row N is the frame at
 // the Nth instant listed in instants.json. crates/ui/tests/all/motion_frames.rs renders the Rust widgets in a TestApp,
 // advances its clock to the same instants, and compares the stacked rows cell by cell.
 //
-// Instants of the stepped spinners are multiples of their interval: OpenTUI ticks a spinner on any frame within
+// Instants of the stepped spinners are multiples of their interval: RomaTui ticks a spinner on any frame within
 // half an interval of a due time, Rust exactly at it (parity/deviations/T20-spinner-tick-phase.md).
 
 

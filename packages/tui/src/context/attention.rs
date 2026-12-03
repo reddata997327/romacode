@@ -3,7 +3,7 @@
 
 // Original imports (mapped to crate modules):
 //   import type { Attention } from "@romacode/plugin/tui/context"
-//   import { useRenderer } from "@opentui/solid"
+//   import { useRenderer } from "@romatui/solid"
 //   import { createContext, onCleanup, useContext, type ParentProps } from "solid-js"
 //   import { createTuiAttention } from "../attention"
 //   import { useConfig } from "../config"

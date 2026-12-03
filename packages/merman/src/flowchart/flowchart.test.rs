@@ -3,7 +3,7 @@
 
 // Original imports (mapped to crate modules):
 //   import { describe, expect, test } from "bun:test"
-//   import { parseColor, TextAttributes } from "@opentui/core"
+//   import { parseColor, TextAttributes } from "@romatui/core"
 //   import stringWidth from "string-width"
 //   import { diagramArrowHeadBetween } from "../core/drawing.js"
 //   import { orthogonalPathPoints } from "../core/geometry.js"

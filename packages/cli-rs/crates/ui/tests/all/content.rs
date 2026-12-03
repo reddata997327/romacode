@@ -2,11 +2,11 @@ use indexmap::IndexMap;
 use romacode_parity::{Fixture, compare, fixtures_dir};
 use romacode_ui::theme::{Catalog, TerminalColors, Theme, ThemeMode, from_hex, generate_system};
 use romacode_ui::{code, diff, markdown};
-use opentui::native::Capture;
-use opentui::prelude::*;
-use opentui::style::Attributes;
-use opentui::testing::TestApp;
-use opentui::widget::DiffView;
+use romatui::native::Capture;
+use romatui::prelude::*;
+use romatui::style::Attributes;
+use romatui::testing::TestApp;
+use romatui::widget::DiffView;
 
 const CORPUS: &str = include_str!("../../../../parity/fixtures/U.4a/corpus.json");
 const SYNTAX: &str = include_str!("../../../../parity/fixtures/U.4a/syntax.json");
@@ -114,10 +114,10 @@ fn assert_parity(capture: &Capture, name: &str) {
 fn app(width: u16, height: u16) -> (TestApp, Theme) {
     let theme = theme("romacode", ThemeMode::Dark);
     let options = AppOptions {
-        theme: opentui::theme::Theme {
+        theme: romatui::theme::Theme {
             background: theme.background.base,
             foreground: Color::WHITE,
-            ..opentui::theme::Theme::default()
+            ..romatui::theme::Theme::default()
         },
         light_theme: None,
         ..AppOptions::default()
@@ -185,7 +185,7 @@ fn markdown_renders_fences_and_streams() {
     let mut renderers = markdown::CodeBlockRenderers::default();
     renderers.register(
         "mermaid",
-        std::rc::Rc::new(|block: &opentui::widget::CodeBlock<'_>| {
+        std::rc::Rc::new(|block: &romatui::widget::CodeBlock<'_>| {
             Some(Text::new(block.app, format!("diagram: {}", block.code.trim())).as_any())
         }),
     );

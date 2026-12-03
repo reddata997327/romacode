@@ -9,7 +9,7 @@
 
 
 // ---- remaining module content (verbatim from the TypeScript original) ----
-const _MODULE_REMAINDER: &str = r#"// reddata997327/opentui#2056 tells a text-sizing probe reply (row 2) from a modified F3 key (`CSI 1;m R`). The settings
+const _MODULE_REMAINDER: &str = r#"// reddata997327/romatui#2056 tells a text-sizing probe reply (row 2) from a modified F3 key (`CSI 1;m R`). The settings
 // dialog is bound to Shift+F3. After startup the terminal sends the legacy form `CSI 1;2R`, which TS opens the dialog
 // on since Core 0.9.4 and Rust reads as a reply under the Kitty protocol (parity/deviations/OT094-legacy-shift-f3.md),
 // then the Kitty form `CSI 13;2~`, which both open it on.

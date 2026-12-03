@@ -8,8 +8,8 @@ use romacode_ui::tool_info::{
     primitive_input_summary, todo_marker, tool_display_content, tool_display_metadata, tool_output_text, tool_path,
     web_search_provider_label,
 };
-use opentui::input::strip_ansi_sequences;
-use opentui::widget::{Code, DiffColors, DiffView, LineNumbers};
+use romatui::input::strip_ansi_sequences;
+use romatui::widget::{Code, DiffColors, DiffView, LineNumbers};
 use serde_json::Map;
 
 use crate::prelude::*;
@@ -699,7 +699,7 @@ pub fn image_commits(part: &SessionMessageAssistantTool, message_id: &str) -> Ve
 }
 
 pub fn filetype(path: &str) -> Option<&'static str> {
-    match opentui::syntax::filetype_for_path(path)? {
+    match romatui::syntax::filetype_for_path(path)? {
         "typescriptreact" | "javascriptreact" | "javascript" | "tsx" | "jsx" => Some("typescript"),
         filetype => Some(filetype),
     }

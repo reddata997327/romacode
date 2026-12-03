@@ -10,7 +10,7 @@
 
 // ---- remaining module content (verbatim from the TypeScript original) ----
 const _MODULE_REMAINDER: &str = r#"// The command palette's search field holds more text than it shows. After Ctrl+A, `input.visual.line.end` (Alt+E)
-// moves to the end of the text, so `X` goes there (OpenTUI #2053, on both sides since 0.9.4).
+// moves to the end of the text, so `X` goes there (RomaTui #2053, on both sides since 0.9.4).
 
 
 export default definePty({

@@ -3,9 +3,9 @@
 
 // Original imports (mapped to crate modules):
 //   import type { KeymapCommand } from "@romacode/plugin/tui/context"
-//   import type { TextareaRenderable } from "@opentui/core"
-//   import { useKeymap } from "@opentui/keymap/solid"
-//   import { testRender } from "@opentui/solid"
+//   import type { TextareaRenderable } from "@romatui/core"
+//   import { useKeymap } from "@romatui/keymap/solid"
+//   import { testRender } from "@romatui/solid"
 //   import { expect, test } from "bun:test"
 //   import { createSignal } from "solid-js"
 //   import { ConfigProvider, useConfig, type Info, type Interface } from "../src/config"
@@ -16,7 +16,7 @@
 
 
 // ---- remaining module content (verbatim from the TypeScript original) ----
-const _MODULE_REMAINDER: &str = r#"/** @jsxImportSource @opentui/solid */
+const _MODULE_REMAINDER: &str = r#"/** @jsxImportSource @romatui/solid */
 
 
 

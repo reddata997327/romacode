@@ -8,7 +8,7 @@
 //   import { useArea } from "~/i18n/content"
 //   import { appsSource } from "~/i18n/content/areas/apps"
 //   import { useLanguage } from "~/context/language"
-//   import { BrowseMark, ExternalArrow, HexMark, NewTab, OpenTUIMark, OpenTunnelMark } from "./icons"
+//   import { BrowseMark, ExternalArrow, HexMark, NewTab, RomaTuiMark, OpenTunnelMark } from "./icons"
 //   import { anomalyProducts, appLink } from "./links"
 //   import { SectionHeading } from "./on-this-page"
 
@@ -116,7 +116,7 @@ pub const anomalyMarks_SOURCE: &str = r#"> JSX.Element> = {
   browse: () => <BrowseMark />,
   hex: () => <HexMark />,
   opentunnel: () => <OpenTunnelMark />,
-  opentui: () => <OpenTUIMark />,
+  romatui: () => <RomaTuiMark />,
 }"#;
 // The original initializer is preserved verbatim above; complex runtime
 // initialization is performed by the corresponding runtime module.

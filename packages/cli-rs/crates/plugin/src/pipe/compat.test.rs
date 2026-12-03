@@ -11,7 +11,7 @@
 // ---- remaining module content (verbatim from the TypeScript original) ----
 const _MODULE_REMAINDER: &str = r#"type Json = any
 
-const runtime = modules["@opentui/solid/jsx-runtime"] as Json
+const runtime = modules["@romatui/solid/jsx-runtime"] as Json
 const solid = modules["solid-js"] as Json
 const h = (type: Json, props: Json = {}) => runtime.jsx(type, props)
 const turn = () => new Promise((resolve) => setTimeout(resolve, 0))

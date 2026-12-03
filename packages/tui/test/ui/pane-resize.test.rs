@@ -3,7 +3,7 @@
 
 // Original imports (mapped to crate modules):
 //   import { afterEach, beforeEach, expect, setSystemTime, test } from "bun:test"
-//   import { MouseButton, MouseEvent } from "@opentui/core"
+//   import { MouseButton, MouseEvent } from "@romatui/core"
 //   import { createRoot, createSignal } from "solid-js"
 //   import { createPaneResize } from "../../src/ui/pane-resize"
 

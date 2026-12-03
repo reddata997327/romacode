@@ -1,5 +1,5 @@
-use opentui::native::ImageFit;
-use opentui::widget::ImageView;
+use romatui::native::ImageFit;
+use romatui::widget::ImageView;
 
 pub use romacode_ui::prompt_input::attach::*;
 

@@ -2,8 +2,8 @@
 //! Same module identity, names and responsibilities; Rust semantics.
 
 // Original imports (mapped to crate modules):
-//   import { CliRenderEvents, type CliRenderer, type CliRendererExternalOutputEvent } from "@opentui/core"
-//   import { render } from "@opentui/solid"
+//   import { CliRenderEvents, type CliRenderer, type CliRendererExternalOutputEvent } from "@romatui/core"
+//   import { render } from "@romatui/solid"
 //   import { batch, createComponent, createSignal, type Accessor, type Setter } from "solid-js"
 //   import { createStore, reconcile } from "solid-js/store"
 //   import { Keymap } from "../context/keymap"

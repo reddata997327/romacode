@@ -2,8 +2,8 @@
 //! Same module identity, names and responsibilities; Rust semantics.
 
 // Original imports (mapped to crate modules):
-//   import { BoxRenderable, TextAttributes } from "@opentui/core"
-//   import { Portal, useRenderer, useTerminalDimensions } from "@opentui/solid"
+//   import { BoxRenderable, TextAttributes } from "@romatui/core"
+//   import { Portal, useRenderer, useTerminalDimensions } from "@romatui/solid"
 //   import { onCleanup, onMount } from "solid-js"
 //   import { useTheme } from "../../tui/src/context/theme"
 //   import { Dialog } from "../../tui/src/ui/dialog"

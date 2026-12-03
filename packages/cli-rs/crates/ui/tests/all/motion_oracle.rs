@@ -3,7 +3,7 @@ use romacode_ui::motion::{
     OneCellMotion, ScannerOptions, ScannerStyle, WORK_SPINNER_NAMES, octant_glyph, one_cell_frame, scanner_frames,
     seed_launch, seed_mono, work_spinner,
 };
-use opentui::style::Color;
+use romatui::style::Color;
 use serde::Deserialize;
 use std::collections::BTreeMap;
 

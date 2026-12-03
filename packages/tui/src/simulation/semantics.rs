@@ -2,7 +2,7 @@
 //! Same module identity, names and responsibilities; Rust semantics.
 
 // Original imports (mapped to crate modules):
-//   import type { Renderable } from "@opentui/core"
+//   import type { Renderable } from "@romatui/core"
 //   import type { SimulationProtocol } from "@romacode/simulation/protocol"
 
 #![allow(dead_code, unused_variables, unused_imports, non_upper_case_globals, non_snake_case)]

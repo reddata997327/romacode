@@ -4,8 +4,8 @@
 // Original imports (mapped to crate modules):
 //   import { createMemo, For, Show, createEffect, onMount, onCleanup } from "solid-js"
 //   import { createStore } from "solid-js/store"
-//   import { TextAttributes, ScrollBoxRenderable } from "@opentui/core"
-//   import { useRenderer } from "@opentui/solid"
+//   import { TextAttributes, ScrollBoxRenderable } from "@romatui/core"
+//   import { useRenderer } from "@romatui/solid"
 //   import type { SessionInfo } from "@romacode/client"
 //   import { useRoute, useRouteData } from "../../../context/route"
 //   import { useData } from "../../../context/data"

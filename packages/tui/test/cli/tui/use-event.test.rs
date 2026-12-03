@@ -4,7 +4,7 @@
 // Original imports (mapped to crate modules):
 //   import { describe, expect, test } from "bun:test"
 //   import type { RomacodeClient, RomacodeEvent } from "@romacode/client"
-//   import { testRender } from "@opentui/solid"
+//   import { testRender } from "@romatui/solid"
 //   import { onMount } from "solid-js"
 //   import { ClientProvider, useClient } from "../../../src/context/client"
 //   import { useEvent } from "../../../src/context/event"
@@ -16,7 +16,7 @@
 
 
 // ---- remaining module content (verbatim from the TypeScript original) ----
-const _MODULE_REMAINDER: &str = r#"/** @jsxImportSource @opentui/solid */
+const _MODULE_REMAINDER: &str = r#"/** @jsxImportSource @romatui/solid */
 
 
 

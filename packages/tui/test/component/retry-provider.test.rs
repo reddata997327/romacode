@@ -3,9 +3,9 @@
 
 // Original imports (mapped to crate modules):
 //   import { expect, test } from "bun:test"
-//   import { BoxRenderable, RGBA, TextAttributes, TextRenderable } from "@opentui/core"
-//   import { createTestRenderer, ManualClock } from "@opentui/core/testing"
-//   import { testRender } from "@opentui/solid"
+//   import { BoxRenderable, RGBA, TextAttributes, TextRenderable } from "@romatui/core"
+//   import { createTestRenderer, ManualClock } from "@romatui/core/testing"
+//   import { testRender } from "@romatui/solid"
 //   import { createSignal, Show } from "solid-js"
 //   import { RetryProvider, RetryProviderRenderable } from "../../src/component/retry-provider"
 //   import { countTickers } from "../fixture/animation-ticks"

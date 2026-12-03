@@ -9,7 +9,7 @@ use romacode_plugin::loader::approval::Decision;
 use romacode_plugin::pipe::{Config, Fault};
 use romacode_tui::plugins::host::{External, external_with};
 use romacode_tui::{Deps, Route};
-use opentui::input::{MouseButton, MouseEventKind};
+use romatui::input::{MouseButton, MouseEventKind};
 use serde_json::{Value, json};
 
 use crate::plugin_pipe::{Pipe, config, copy, open};
@@ -429,7 +429,7 @@ fn a_reload_gives_the_focus_back_only_to_a_field_that_held_it() {
     assert_eq!(focused(), None, "the reload took the focus back from the composer");
 }
 
-const REFOCUS: &str = r#"import { createElement, insert, insertNode, setProp } from "@opentui/solid"
+const REFOCUS: &str = r#"import { createElement, insert, insertNode, setProp } from "@romatui/solid"
 let field
 let layers = 0
 export default { id: "example.refocus", setup(api) {
@@ -714,7 +714,7 @@ fn a_components_command_lives_with_its_mount_across_a_reload() {
         (quiet.received, quiet.trees),
         "the page's change did not settle: something crossed after its command registered"
     );
-    assert!(matches!(tui.keymap.dispatch("v2probe.onpage", None), opentui::keymap::RunResult::Ok));
+    assert!(matches!(tui.keymap.dispatch("v2probe.onpage", None), romatui::keymap::RunResult::Ok));
     pipe.settle();
     assert_eq!(calls(&log), [json!({ "onpage": true })]);
     tui.keymap.dispatch("v2probe.home", None);
@@ -731,7 +731,7 @@ fn a_components_command_lives_with_its_mount_across_a_reload() {
     pipe.settle();
     assert_eq!(calls(&log), [json!({ "onpage": true })], "the page's command ran after the page left");
     pipe.retired();
-    assert!(!matches!(tui.keymap.dispatch("v2probe.onpage", None), opentui::keymap::RunResult::Ok), "it stayed");
+    assert!(!matches!(tui.keymap.dispatch("v2probe.onpage", None), romatui::keymap::RunResult::Ok), "it stayed");
 }
 
 #[test]
@@ -812,7 +812,7 @@ fn a_change_of_commands_alone_keeps_the_route_and_its_field() {
     tui.keymap.dispatch("v2probe.search", None);
     pipe.harness.wait_gone("not searching");
     pipe.settle();
-    let focused = || app.app().focused().map(|widget| opentui::widget::Widget::id(&widget));
+    let focused = || app.app().focused().map(|widget| romatui::widget::Widget::id(&widget));
     let field = focused();
     assert!(field.is_some(), "the field has no focus:\n{}", app.text());
     // The first key mounts the matches and their command: the keys after it go on while the change crosses.
@@ -821,7 +821,7 @@ fn a_change_of_commands_alone_keeps_the_route_and_its_field() {
     pipe.retired();
     assert!(app.text().contains("query notes."), "{}", app.text());
     assert_eq!(focused(), field, "the field was built again");
-    assert!(matches!(tui.keymap.dispatch("v2probe.clear", None), opentui::keymap::RunResult::Ok));
+    assert!(matches!(tui.keymap.dispatch("v2probe.clear", None), romatui::keymap::RunResult::Ok));
     pipe.harness.wait_for("not searching");
     assert_eq!(pipe.status(PROBE), Some(Status::Active));
 }
@@ -949,8 +949,8 @@ fn a_stalled_js_host_holds_keys_no_longer_than_the_limit() {
     // Typed before the UI takes anything else, so the command's answer cannot have arrived between the keys.
     for key in ['%', 'x'] {
         let event =
-            opentui::prelude::KeyEvent::new(opentui::prelude::KeyCode::Char(key), opentui::prelude::Modifiers::NONE);
-        harness.app.app().dispatch(opentui::prelude::Event::Key(event));
+            romatui::prelude::KeyEvent::new(romatui::prelude::KeyCode::Char(key), romatui::prelude::Modifiers::NONE);
+        harness.app.app().dispatch(romatui::prelude::Event::Key(event));
     }
     assert_eq!(harness.text(), "%ab%c", "the JS host answered: a bound key holds again");
     assert_eq!(logged(&pipe, &log, 3).len(), 3);
@@ -1543,15 +1543,15 @@ fn a_dependency_changed_after_approval_runs_nothing_unapproved() {
 }
 
 #[test]
-fn a_plugin_importing_opentuis_classes_links_and_sets_up() {
+fn a_plugin_importing_romatuis_classes_links_and_sets_up() {
     let Some(config) = config() else { return };
     let root = romacode_util::temp::tempdir().unwrap();
     let dir = root.path().join("config/plugins/linked");
     std::fs::create_dir_all(&dir).unwrap();
     let marker = root.path().join("linked.ran");
     let module = format!(
-        "import {{ BoxRenderable, CliRenderEvents, SyntaxStyle, StyledText, TextRenderable }} from \"@opentui/core\"\n\
-         import {{ RendererContext, createDynamic }} from \"@opentui/solid\"\n\
+        "import {{ BoxRenderable, CliRenderEvents, SyntaxStyle, StyledText, TextRenderable }} from \"@romatui/core\"\n\
+         import {{ RendererContext, createDynamic }} from \"@romatui/solid\"\n\
          class Fence extends BoxRenderable {{}}\n\
          const style = SyntaxStyle.fromStyles({{}})\n\
          export default {{ id: \"example.linked\", setup() {{\n\
@@ -1577,9 +1577,9 @@ fn a_plugin_imports_runtime_modules_and_calls_its_own_rpc() {
     std::fs::create_dir_all(&dir).unwrap();
     let log = root.path().join("rpc.log");
     let module = format!(
-        "import {{ createSignal }} from \"opentui:runtime-module:solid-js\"\n\
-         import {{ jsx }} from \"opentui:runtime-module:%40opentui%2Fsolid%2Fjsx-runtime\"\n\
-         import {{ Rpc }} from \"opentui:runtime-module:@romacode/plugin/rpc\"\n\
+        "import {{ createSignal }} from \"romatui:runtime-module:solid-js\"\n\
+         import {{ jsx }} from \"romatui:runtime-module:%40romatui%2Fsolid%2Fjsx-runtime\"\n\
+         import {{ Rpc }} from \"romatui:runtime-module:@romacode/plugin/rpc\"\n\
          import {{ Plugin }} from \"@romacode/plugin/tui\"\n\
          import {{ appendFileSync }} from \"node:fs\"\n\
          const Echo = Rpc.define({{ id: \"echo\", methods: {{ say: {{ input: {{}}, output: {{}} }} }}, events: {{}} }})\n\

@@ -2,7 +2,7 @@
 //! Same module identity, names and responsibilities; Rust semantics.
 
 // Original imports (mapped to crate modules):
-//   import { RGBA, SyntaxStyle, type CliRenderer, type ColorInput, type TerminalColors } from "@opentui/core"
+//   import { RGBA, SyntaxStyle, type CliRenderer, type ColorInput, type TerminalColors } from "@romatui/core"
 //   import { generateSyntax, resolveThemeDocument, themeModes, type ResolvedTheme } from "@romacode/theme/tui"
 //   import { allThemes, getRomacodeTheme, isThemeSource, parseTheme, type ThemeDocumentSource } from "../theme"
 //   import { ansiToRgba } from "../theme/color"

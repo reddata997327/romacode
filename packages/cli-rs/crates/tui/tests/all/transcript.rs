@@ -10,7 +10,7 @@ use romacode_api::generated::V2Event;
 use romacode_api::transport::{BoxFuture, Request, Response, Transport};
 use romacode_local::cli_config::{Bounded, Debug, Info, Markdown, Scroll, Session, TurnTokens, Verbosity, Visibility};
 use romacode_tui::Deps;
-use opentui::widget::Widget;
+use romatui::widget::Widget;
 use serde_json::{Value, json};
 use tokio::sync::Semaphore;
 
@@ -717,11 +717,11 @@ fn a_theme_switch_builds_no_fence_or_diff_again() {
         let h = open(120, 200, "ses_w", messages, support::still());
         h.wait_for("Reply.");
         h.app.render();
-        let first = opentui::widget::View::new(&h.app).id();
+        let first = romatui::widget::View::new(&h.app).id();
         assert!(h.tui.theme.borrow_mut().set("tokyonight"));
         h.tui.theme_changed();
         h.app.render();
-        opentui::widget::View::new(&h.app).id() - first
+        romatui::widget::View::new(&h.app).id() - first
     };
     let text = |fences: bool| move |_: usize| json!([{ "type": "text", "text": reply(fences) }]);
     let with_edit = |index: usize| {

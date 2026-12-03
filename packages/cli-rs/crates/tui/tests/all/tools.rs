@@ -8,7 +8,7 @@ use std::time::Duration;
 use romacode_api::generated::SessionID;
 use romacode_local::cli_config::{Grouping, Info, Session, Verbosity};
 use romacode_tui::{Deps, Route};
-use opentui::prelude::Color;
+use romatui::prelude::Color;
 use serde_json::{Value, json};
 
 fn fake(messages: Vec<Value>, permissions: Vec<Value>) -> Fake {
@@ -167,7 +167,7 @@ fn inline_tools_show_pending_running_and_finished_lines() {
     let capture = h.app.render();
     let cell = capture.cell(u32::from(x), u32::from(y)).unwrap();
     assert_eq!(cell.fg, theme.text.muted);
-    assert!(cell.attributes.contains(opentui::prelude::Attributes::STRIKETHROUGH), "{:?}", cell.attributes);
+    assert!(cell.attributes.contains(romatui::prelude::Attributes::STRIKETHROUGH), "{:?}", cell.attributes);
 }
 
 #[test]
@@ -374,7 +374,7 @@ fn the_edit_diff_splits_in_a_session_pane_above_120_columns() {
     assert!(split, "{}", h.app.text());
 }
 
-/// A write or edit block keeps no copy of its file or patch: the store holds the text, and OpenTUI's views their own.
+/// A write or edit block keeps no copy of its file or patch: the store holds the text, and RomaTui's views their own.
 /// The Rust heap this thread keeps after a mount grows with the text by the copies; the fixed cost cancels out
 /// between two sizes. The store's copy is decoded on the runtime's threads and does not count.
 #[test]
@@ -792,7 +792,7 @@ fn execute_shows_the_files_its_script_changed_below_it() {
     let theme = h.tui.page();
     assert_eq!(h.fg("+2 lines"), theme.diff.text.added);
     assert_eq!(h.fg("-40 lines"), theme.diff.text.removed);
-    // The space between the counts and the unit have no color of their own: OpenTUI's default, white.
+    // The space between the counts and the unit have no color of their own: RomaTui's default, white.
     let (x, y) = h.find("+5 -1 lines");
     assert_eq!(h.app.render().cell(u32::from(x) + 2, u32::from(y)).unwrap().fg, Color::rgb(255, 255, 255));
 }

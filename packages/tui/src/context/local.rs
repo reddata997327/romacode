@@ -10,7 +10,7 @@
 //   import path from "path"
 //   import { useTuiPaths } from "./runtime"
 //   import { useArgs } from "./args"
-//   import { RGBA } from "@opentui/core"
+//   import { RGBA } from "@romatui/core"
 //   import { readJson, writeJsonAtomic } from "../util/persistence"
 //   import {
 //   import { useTheme } from "./theme"

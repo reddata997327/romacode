@@ -10,7 +10,7 @@
 
 
 // ---- remaining module content (verbatim from the TypeScript original) ----
-const _MODULE_REMAINDER: &str = r#"/** @jsxImportSource @opentui/solid */
+const _MODULE_REMAINDER: &str = r#"/** @jsxImportSource @romatui/solid */
 // P-COMP fixtures for the settings and experiments dialogs (packages/tui/src/component/dialog-config.tsx,
 // dialog-experiments.tsx): crates/tui/tests/all/settings.rs. The harness has no config service, so a changed value is
 // shown by starting from a config that already holds it.

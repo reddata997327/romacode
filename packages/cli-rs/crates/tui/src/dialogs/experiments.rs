@@ -90,7 +90,7 @@ pub fn show(tui: &Tui) {
             let (view, handle) = select(cx, props);
             settings::refresh_on_change(&tui, Rc::downgrade(cx), move |tui| handle.set_options(options(tui)));
             view
-        }, else opentui::prelude::View::new(&cx.app)),
+        }, else romatui::prelude::View::new(&cx.app)),
         None,
         DialogOptions::default(),
     );

@@ -3,7 +3,7 @@
 
 // Original imports (mapped to crate modules):
 //   import { createContext, useContext } from "solid-js"
-//   import type { Renderable } from "@opentui/core"
+//   import type { Renderable } from "@romatui/core"
 //   import type { ModelInfo } from "@romacode/client"
 //   import type { SessionInbox } from "@romacode/schema/session-inbox"
 //   import type { useConfig } from "../../config"

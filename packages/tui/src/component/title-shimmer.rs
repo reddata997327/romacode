@@ -3,7 +3,7 @@
 
 // Original imports (mapped to crate modules):
 //   import {
-//   import { extend } from "@opentui/solid"
+//   import { extend } from "@romatui/solid"
 //   import { coast, intensityAt, smootherstep } from "./tab-pulse"
 
 #![allow(dead_code, unused_variables, unused_imports, non_upper_case_globals, non_snake_case)]
@@ -133,7 +133,7 @@ const CONTINUATION = 0xc0000000 | 0
 
     // Shade locally, then composite: colorMatrix itself does not respect ancestor scissors.
     this.scratch.clear(TRANSPARENT)
-    // OpenTUI's framebuffer compositor can paint a cut wide glyph. Clip the native text draw first.
+    // RomaTui's framebuffer compositor can paint a cut wide glyph. Clip the native text draw first.
     const clip = {
       left: Math.max(0, -this.screenX),
       top: Math.max(0, -this.screenY),

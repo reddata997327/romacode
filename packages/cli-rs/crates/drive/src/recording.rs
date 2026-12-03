@@ -1,9 +1,9 @@
-//! Records a headless app as a drive timeline. TS records the bytes its renderer writes; a headless opentui-rust app
+//! Records a headless app as a drive timeline. TS records the bytes its renderer writes; a headless romatui-rust app
 //! writes none, so each presented frame that differs from the last is written as a full repaint.
 
 use base64::Engine;
-use opentui::native::Capture;
-use opentui::style::{Attributes, Color};
+use romatui::native::Capture;
+use romatui::style::{Attributes, Color};
 use serde_json::json;
 use std::fmt::Write as _;
 use std::fs::File;
@@ -116,7 +116,7 @@ fn sgr(out: &mut String, fg: Color, bg: Color, attributes: Attributes) {
 #[cfg(test)]
 mod tests {
     use super::*;
-    use opentui::native::Cell;
+    use romatui::native::Cell;
 
     fn cell(symbol: &str, fg: Color, attributes: Attributes) -> Cell {
         Cell { symbol: symbol.into(), fg, bg: Color::rgba(0, 0, 0, 0), attributes }

@@ -9,7 +9,7 @@ use romacode_api::generated::V2Event;
 use romacode_local::cli_config::{Info, Markdown as MarkdownMode, Session as SessionConfig, Tabs, TabsMode};
 use romacode_tui::Deps;
 use romacode_ui::markdown::{CodeBlockKind, CodeBlockRenderers, MarkdownParser, ShownBlock};
-use opentui::style::Color;
+use romatui::style::Color;
 use serde_json::{Value, json};
 
 const SESSION: &str = "ses_find_test";
@@ -847,7 +847,7 @@ fn find_unmounts_plugin_fences_on_query_change_and_close_and_keeps_builtins_stat
     use std::sync::Mutex;
 
     use romacode_plugin_abi::{Fenced, Plugin, Setup, Span as AbiSpan};
-    use opentui::widget::Widget;
+    use romatui::widget::Widget;
 
     #[derive(Default)]
     struct Log {

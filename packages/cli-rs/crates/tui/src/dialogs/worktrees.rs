@@ -481,7 +481,7 @@ impl Workspaces {
                     *built.select.borrow_mut() = Some(select);
                     built.shown.set(true);
                     let owner = built.clone();
-                    cx.on_close(opentui::keymap::Disposer::new(move || {
+                    cx.on_close(romatui::keymap::Disposer::new(move || {
                         owner.shown.set(false);
                         owner.select.borrow_mut().take();
                     }));

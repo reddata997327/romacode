@@ -3,7 +3,7 @@
 
 // Original imports (mapped to crate modules):
 //   import { expect, test } from "bun:test"
-//   import { createTestRenderer, TestRecorder } from "@opentui/core/testing"
+//   import { createTestRenderer, TestRecorder } from "@romatui/core/testing"
 //   import { Effect, FileSystem } from "effect"
 //   import { Global } from "@romacode/util/global"
 //   import type { SessionMessageInfo } from "@romacode/client"
@@ -155,7 +155,7 @@ const rowOf = (frame: string, label: string) => lines(frame).findIndex((line) =>
 async function toggle(setup: Setup, label: string) {
   const row = rowOf(setup.captureCharFrame(), label)
   expect(row).toBeGreaterThan(0)
-  // Stay outside OpenTUI's 500ms multi-click window so a second toggle is not a word selection.
+  // Stay outside RomaTui's 500ms multi-click window so a second toggle is not a word selection.
   await Bun.sleep(550)
   const recorder = new TestRecorder(setup.renderer)
   recorder.rec()

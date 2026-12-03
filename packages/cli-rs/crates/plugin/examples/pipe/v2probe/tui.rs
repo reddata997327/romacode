@@ -3,8 +3,8 @@
 
 // Original imports (mapped to crate modules):
 //   import { Plugin } from "@romacode/plugin/tui"
-//   import { RGBA } from "@opentui/core"
-//   import { createElement, effect, insert, insertNode, setProp } from "@opentui/solid"
+//   import { RGBA } from "@romatui/core"
+//   import { createElement, effect, insert, insertNode, setProp } from "@romatui/solid"
 //   import { createMemo, createSignal, onCleanup } from "solid-js"
 //   import { appendFileSync, existsSync, readFileSync } from "node:fs"
 //   import path from "node:path"
@@ -13,7 +13,7 @@
 
 
 // ---- remaining module content (verbatim from the TypeScript original) ----
-const _MODULE_REMAINDER: &str = r#"/** @jsxImportSource @opentui/solid */
+const _MODULE_REMAINDER: &str = r#"/** @jsxImportSource @romatui/solid */
 // Exercises the public V2 plugin context and JSX intrinsics. The configured log records the plugin side of each
 // call.
 

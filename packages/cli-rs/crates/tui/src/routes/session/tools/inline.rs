@@ -1,7 +1,7 @@
 use super::dispatch::{Inline, InlineTool, Props, ToolView, finite, format_path, number};
 use crate::routes::session::messages::list::Context;
 use romacode_ui::tool_info::{SearchInput, SkillInput, WebFetchInput, WebSearchInput, web_search_provider_name};
-use opentui::prelude::View;
+use romatui::prelude::View;
 
 type Line = fn(&Context<'_>, &Props<'_>) -> Inline;
 

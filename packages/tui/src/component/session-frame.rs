@@ -3,7 +3,7 @@
 
 // Original imports (mapped to crate modules):
 //   import {
-//   import { useRenderer, useTerminalDimensions } from "@opentui/solid"
+//   import { useRenderer, useTerminalDimensions } from "@romatui/solid"
 //   import { batch, createEffect, createMemo, createResource, createSignal, on, onCleanup, Show } from "solid-js"
 //   import { useConfig } from "../config"
 //   import { useData } from "../context/data"

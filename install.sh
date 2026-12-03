@@ -232,38 +232,38 @@ else
   info "Skipping clean (--no-clean)"
 fi
 
-# ----------------------------------------------- opentui native library ----
-# opentui-sys links OpenTUI's prebuilt static library and needs OPENTUI_LIB_DIR to point at it.
-# Fetched from the OpenTUI release zip and checked against a pinned sha256 (same table as
-# script/opentui-native.ts), so neither bun nor the .ts script is required.
-setup_opentui() {
-  if [[ -n "${OPENTUI_LIB_DIR:-}" ]]; then
-    ok "using OPENTUI_LIB_DIR=$OPENTUI_LIB_DIR"
+# ----------------------------------------------- romatui native library ----
+# romatui-sys links RomaTui's prebuilt static library and needs ROMATUI_LIB_DIR to point at it.
+# Fetched from the RomaTui release zip and checked against a pinned sha256 (same table as
+# script/romatui-native.ts), so neither bun nor the .ts script is required.
+setup_romatui() {
+  if [[ -n "${ROMATUI_LIB_DIR:-}" ]]; then
+    ok "using ROMATUI_LIB_DIR=$ROMATUI_LIB_DIR"
     return 0
   fi
   local ver platform sha dest cache zip url
-  ver="$(sed -n 's/^opentui = .*version = "=\([^"]*\)".*/\1/p' "$WORKSPACE/Cargo.toml" | head -n1)"
-  [[ -n "$ver" ]] || die "cannot read the pinned opentui version from $WORKSPACE/Cargo.toml"
+  ver="$(sed -n 's/^romatui = .*version = "=\([^"]*\)".*/\1/p' "$WORKSPACE/Cargo.toml" | head -n1)"
+  [[ -n "$ver" ]] || die "cannot read the pinned romatui version from $WORKSPACE/Cargo.toml"
   case "$(uname -s)-$(uname -m)" in
     Linux-x86_64)          platform="linux-x64" ;;
     Linux-aarch64|Linux-arm64) platform="linux-arm64" ;;
-    *) die "no OpenTUI native build for $(uname -s)-$(uname -m); set OPENTUI_LIB_DIR yourself" ;;
+    *) die "no RomaTui native build for $(uname -s)-$(uname -m); set ROMATUI_LIB_DIR yourself" ;;
   esac
   case "$ver:$platform" in
     0.9.12:linux-x64)   sha="30758b5c7e99a2c3ba8d2f2fb5f83887bc367970e0cf1266cc1def28b523b5f7" ;;
     0.9.12:linux-arm64) sha="a2765ad86d2b156b83a3aed2bce50efb1a6900684db458be94e4f22b0eb4ab3e" ;;
-    *) die "no pinned checksum for opentui $ver ($platform); add it to this script or set OPENTUI_LIB_DIR" ;;
+    *) die "no pinned checksum for romatui $ver ($platform); add it to this script or set ROMATUI_LIB_DIR" ;;
   esac
-  dest="$WORKSPACE/.opentui/v$ver/host"
-  if [[ -f "$dest/opentui.h" && -f "$dest/libopentui.a" && "$(cat "$dest/.sha256" 2>/dev/null)" == "$sha" ]]; then
-    export OPENTUI_LIB_DIR="$dest"
-    ok "OpenTUI native library v$ver already installed"
+  dest="$WORKSPACE/.romatui/v$ver/host"
+  if [[ -f "$dest/romatui.h" && -f "$dest/libromatui.a" && "$(cat "$dest/.sha256" 2>/dev/null)" == "$sha" ]]; then
+    export ROMATUI_LIB_DIR="$dest"
+    ok "RomaTui native library v$ver already installed"
     return 0
   fi
-  info "Fetching OpenTUI native library v$ver ($platform)"
-  zip="opentui-native-v$ver-$platform.zip"
-  cache="${XDG_CACHE_HOME:-$HOME/.cache}/romacode/opentui-native"
-  url="https://github.com/reddata997327/opentui/releases/download/v$ver/$zip"
+  info "Fetching RomaTui native library v$ver ($platform)"
+  zip="romatui-native-v$ver-$platform.zip"
+  cache="${XDG_CACHE_HOME:-$HOME/.cache}/romacode/romatui-native"
+  url="https://github.com/reddata997327/romatui/releases/download/v$ver/$zip"
   mkdir -p -- "$cache"
   if [[ ! -f "$cache/$zip" ]] || [[ "$(sha256sum "$cache/$zip" | awk '{print $1}')" != "$sha" ]]; then
     curl -fL --retry 3 -o "$cache/$zip.part" "$url" || die "download failed: $url"
@@ -271,13 +271,13 @@ setup_opentui() {
   fi
   [[ "$(sha256sum "$cache/$zip" | awk '{print $1}')" == "$sha" ]] || { rm -f -- "$cache/$zip"; die "checksum mismatch for $zip, refusing to use it"; }
   rm -rf -- "$dest"; mkdir -p -- "$dest/licenses"
-  unzip -qo -j "$cache/$zip" opentui.h libopentui.a -d "$dest"
+  unzip -qo -j "$cache/$zip" romatui.h libromatui.a -d "$dest"
   unzip -qo -j "$cache/$zip" 'LICENSE*' 'AUTHORS*' 'PATENTS*' '*-SOURCE.md' -d "$dest/licenses" 2>/dev/null || true
   printf '%s' "$sha" > "$dest/.sha256"
-  export OPENTUI_LIB_DIR="$dest"
-  ok "OpenTUI native library ready in $dest"
+  export ROMATUI_LIB_DIR="$dest"
+  ok "RomaTui native library ready in $dest"
 }
-setup_opentui
+setup_romatui
 
 # ----------------------------------------------------------------- build ----
 info "Building $BIN_NAME ($PROFILE), this can take a while"

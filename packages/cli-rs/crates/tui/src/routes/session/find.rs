@@ -4,8 +4,8 @@ use std::sync::Arc;
 
 use romacode_api::generated::{SessionMessageAssistantContentItem, SessionMessageCompaction, SessionMessageInfo};
 use romacode_ui::theme::Theme;
-use opentui::style::Span;
-use opentui::widget::InlineSpan;
+use romatui::style::Span;
+use romatui::widget::InlineSpan;
 use regex::{Regex, RegexBuilder};
 use unicode_width::UnicodeWidthChar;
 
@@ -374,7 +374,7 @@ fn char_width(ch: char) -> usize {
 mod tests {
     use romacode_store::MessageKey;
     use romacode_ui::theme::{Catalog, ThemeMode};
-    use opentui::style::Style;
+    use romatui::style::Style;
     use serde_json::json;
 
     use super::*;
@@ -492,7 +492,7 @@ mod tests {
                 (
                     span.content.as_ref(),
                     span.style.bg == Some(theme.find.background.r#match),
-                    span.style.attributes.contains(opentui::style::Attributes::BOLD),
+                    span.style.attributes.contains(romatui::style::Attributes::BOLD),
                 )
             })
             .collect();

@@ -11,8 +11,8 @@ const TARGET: &str = "x86_64-unknown-linux-gnu";
 const ROOT: &str = "romacode-cli";
 const SECTIONS: [&str; 2] = ["[tests]", "[optional]"];
 
-/// OpenTUI's packages, first-party when they come from where the workspace takes OpenTUI.
-const OPENTUI: [&str; 2] = ["opentui", "opentui-sys"];
+/// RomaTui's packages, first-party when they come from where the workspace takes RomaTui.
+const ROMATUI: [&str; 2] = ["romatui", "romatui-sys"];
 
 type Graph = BTreeMap<String, BTreeSet<&'static str>>;
 
@@ -221,7 +221,7 @@ fn graph(manifest: &Path, metadata: &Value, selection: &[&str]) -> Graph {
         })
         .collect::<BTreeSet<_>>();
     let members = metadata["workspace_members"].as_array().unwrap();
-    let opentui = opentui_source(metadata);
+    let romatui = opentui_source(metadata);
 
     let mut graph = Graph::new();
     // `cargo tree` names a crate by name and version only; a second source of the same version (a vendored copy)
@@ -229,7 +229,7 @@ fn graph(manifest: &Path, metadata: &Value, selection: &[&str]) -> Graph {
     for package in metadata["packages"].as_array().unwrap().iter().filter(|p| {
         crates.contains(&(p["name"].as_str().unwrap(), p["version"].as_str().unwrap()))
             && !members.contains(&p["id"])
-            && !(OPENTUI.contains(&p["name"].as_str().unwrap()) && p["id"].as_str().unwrap().starts_with(&opentui))
+            && !(ROMATUI.contains(&p["name"].as_str().unwrap()) && p["id"].as_str().unwrap().starts_with(&romatui))
     }) {
         let kinds = package["targets"]
             .as_array()
@@ -259,21 +259,21 @@ fn graph(manifest: &Path, metadata: &Value, selection: &[&str]) -> Graph {
     graph
 }
 
-/// The package ID prefix of OpenTUI's packages, from the workspace's `opentui` dependency: its registry or git source,
-/// or, for a path, the directory above its `crates/opentui` (an OpenTUI worktree's `packages/rust`).
+/// The package ID prefix of RomaTui's packages, from the workspace's `romatui` dependency: its registry or git source,
+/// or, for a path, the directory above its `crates/romatui` (an RomaTui worktree's `packages/rust`).
 fn opentui_source(metadata: &Value) -> String {
     let dep = metadata["packages"]
         .as_array()
         .unwrap()
         .iter()
         .flat_map(|p| p["dependencies"].as_array().unwrap())
-        .find(|dep| dep["name"] == OPENTUI[0])
-        .expect("a workspace member takes opentui");
+        .find(|dep| dep["name"] == ROMATUI[0])
+        .expect("a workspace member takes romatui");
     if let Some(source) = dep["source"].as_str() {
         return format!("{source}#");
     }
-    let path = dep["path"].as_str().expect("opentui comes from crates.io, git or a path");
-    let root = Path::new(path).parent().and_then(Path::parent).expect("opentui is at <root>/crates/opentui");
+    let path = dep["path"].as_str().expect("romatui comes from crates.io, git or a path");
+    let root = Path::new(path).parent().and_then(Path::parent).expect("romatui is at <root>/crates/romatui");
     format!("path+file://{}/", root.display())
 }
 

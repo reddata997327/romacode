@@ -3,9 +3,9 @@
 
 // Original imports (mapped to crate modules):
 //   import { expect, test } from "bun:test"
-//   import { SyntaxStyle } from "@opentui/core"
-//   import { ManualClock } from "@opentui/core/testing"
-//   import { testRender, useRenderer } from "@opentui/solid"
+//   import { SyntaxStyle } from "@romatui/core"
+//   import { ManualClock } from "@romatui/core/testing"
+//   import { testRender, useRenderer } from "@romatui/solid"
 //   import { onCleanup } from "solid-js"
 //   import { clickedLink } from "../../src/ui/link"
 
@@ -13,7 +13,7 @@
 
 
 // ---- remaining module content (verbatim from the TypeScript original) ----
-const _MODULE_REMAINDER: &str = r#"/** @jsxImportSource @opentui/solid */
+const _MODULE_REMAINDER: &str = r#"/** @jsxImportSource @romatui/solid */
 
 
 

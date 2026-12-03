@@ -1,6 +1,6 @@
 //! The prompt terminal on Windows: console modes as libuv's raw mode sets them, except that the console turns keys
 //! into the escape sequences a Unix terminal sends (virtual terminal input) where libuv translates them itself; sizes
-//! from OpenTUI's console; and waits on the console input handle. Stdin that is not a console, a pipe or a file, is
+//! from RomaTui's console; and waits on the console input handle. Stdin that is not a console, a pipe or a file, is
 //! read on a thread of its own ([`Piped`]), because a pipe cannot be waited on with a timeout.
 
 use std::sync::atomic::{AtomicBool, AtomicU64, Ordering};
@@ -32,12 +32,12 @@ pub fn interactive() -> bool {
 
 /// `process.stdout.columns`: unset when stdout is not a console.
 pub fn columns() -> Option<usize> {
-    Output::Stdout.is_terminal().then(|| opentui::term::size().ok()).flatten().map(|size| usize::from(size.0))
+    Output::Stdout.is_terminal().then(|| romatui::term::size().ok()).flatten().map(|size| usize::from(size.0))
 }
 
 /// `process.stdout.rows`: unset when stdout is not a console.
 pub fn stdout_rows() -> Option<usize> {
-    Output::Stdout.is_terminal().then(|| opentui::term::size().ok()).flatten().map(|size| usize::from(size.1))
+    Output::Stdout.is_terminal().then(|| romatui::term::size().ok()).flatten().map(|size| usize::from(size.1))
 }
 
 /// The rows of the prompt's output console, or 10 when it is not one (`limitOptions`). Asked of that output, so a
@@ -133,7 +133,7 @@ pub(super) fn read(wait: Option<Duration>, buffer: &mut [u8]) -> Read {
         Err(_) => return Read::End,
     }
     // Records without text, such as key releases, give nothing.
-    match opentui::term::read(buffer) {
+    match romatui::term::read(buffer) {
         Ok(Some(count)) => Read::Data(count),
         Ok(None) => Read::Again,
         Err(_) => Read::End,

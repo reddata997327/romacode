@@ -10,8 +10,8 @@ use base64::Engine;
 use romacode_local::cli_config::{Info, Prompt, PromptPaste};
 use romacode_tui::features::links::testing;
 use romacode_tui::features::startup::Args;
-use opentui::native::ClipboardOutcome;
-use opentui::testing::TestApp;
+use romatui::native::ClipboardOutcome;
+use romatui::testing::TestApp;
 use serde_json::{Value, json};
 
 const PNG: &str = "iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAYAAAAfFcSJAAAADUlEQVR42mP8z8BQDwAEhQGAhKmMIQAAAABJRU5ErkJggg==";

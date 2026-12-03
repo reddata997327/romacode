@@ -9,7 +9,7 @@ use indexmap::IndexMap;
 use romacode_api::generated::{SessionID, V2Event};
 use romacode_api::memory::{Logged, Memory, Route as MemoryRoute};
 use romacode_tui::{Args, Deps, Route};
-use opentui::testing::TestApp;
+use romatui::testing::TestApp;
 use serde_json::{Value, json};
 
 const DIRECTORY: &str = "/project";

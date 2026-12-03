@@ -7,9 +7,9 @@ pub mod manifest;
 pub mod protocol;
 pub mod recording;
 
-use opentui::App;
-use opentui::input::{Input, Parser};
-use opentui::widget::Widget;
+use romatui::App;
+use romatui::input::{Input, Parser};
+use romatui::widget::Widget;
 use protocol::{Envelope, Request};
 use serde_json::{Value, json};
 use std::cell::RefCell;
@@ -83,7 +83,7 @@ struct Call {
     reply: mpsc::SyncSender<Result<Value, String>>,
 }
 
-fn serve(stream: TcpStream, proxy: &opentui::app::AppProxy, version: &str) {
+fn serve(stream: TcpStream, proxy: &romatui::app::AppProxy, version: &str) {
     let Ok(mut socket) = tungstenite::accept(stream) else { return };
     loop {
         let input = match socket.read() {
@@ -100,7 +100,7 @@ fn serve(stream: TcpStream, proxy: &opentui::app::AppProxy, version: &str) {
     }
 }
 
-fn respond(input: &str, proxy: &opentui::app::AppProxy, version: &str) -> Option<Value> {
+fn respond(input: &str, proxy: &romatui::app::AppProxy, version: &str) -> Option<Value> {
     let Envelope { id, request } = match protocol::decode(input) {
         Ok(envelope) => envelope,
         Err(message) => return Some(protocol::failure(None, &message)),
@@ -116,10 +116,10 @@ fn respond(input: &str, proxy: &opentui::app::AppProxy, version: &str) -> Option
     }
 }
 
-fn ask(proxy: &opentui::app::AppProxy, request: Request) -> Result<Value, String> {
+fn ask(proxy: &romatui::app::AppProxy, request: Request) -> Result<Value, String> {
     let (reply, answer) = mpsc::sync_channel(1);
     proxy.send(Call { request, reply }).map_err(|error| error.to_string())?;
-    answer.recv().map_err(|_| opentui::app::ProxyError::Closed.to_string())?
+    answer.recv().map_err(|_| romatui::app::ProxyError::Closed.to_string())?
 }
 
 /// The endpoint's state on the UI thread.
@@ -204,15 +204,15 @@ fn state(app: &App) -> Value {
 #[cfg(test)]
 mod tests {
     use super::*;
-    use opentui::app::HeadlessOptions;
-    use opentui::prelude::*;
+    use romatui::app::HeadlessOptions;
+    use romatui::prelude::*;
 
     /// A client on another thread sends each request and collects the responses; the app records the events it got.
     #[test]
     fn requests_drive_a_headless_app() {
         let options = AppOptions { exit_on_ctrl_c: false, ..AppOptions::default() };
         let app = App::headless(HeadlessOptions { width: 30, height: 4, app: options }).unwrap();
-        let input = opentui::widget::Input::new(&app);
+        let input = romatui::widget::Input::new(&app);
         let submitted = Text::new(&app, "");
         app.root().add(&input).add(&submitted);
         app.focus(&input);

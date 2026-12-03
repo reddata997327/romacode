@@ -1,6 +1,6 @@
 //! Color conversion shared by the theme resolver and V1 readers.
 
-use opentui::style::Color;
+use romatui::style::Color;
 
 #[derive(Clone, Copy, Debug, PartialEq)]
 pub(crate) struct Oklch {
@@ -14,7 +14,7 @@ pub(crate) fn is_hex(value: &str) -> bool {
     value.starts_with('#') && Color::parse(value).is_some()
 }
 
-/// Core's `RGBA.fromHex`: OpenTUI's [`Color::parse`], and magenta for anything it rejects.
+/// Core's `RGBA.fromHex`: RomaTui's [`Color::parse`], and magenta for anything it rejects.
 pub fn from_hex(value: &str) -> Color {
     Color::parse(value).unwrap_or(Color::rgba(255, 0, 255, 255))
 }

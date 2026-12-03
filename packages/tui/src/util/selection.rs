@@ -2,7 +2,7 @@
 //! Same module identity, names and responsibilities; Rust semantics.
 
 // Original imports (mapped to crate modules):
-//   import type { SelectionBehavior } from "@opentui/core"
+//   import type { SelectionBehavior } from "@romatui/core"
 //   import type { ClipboardService } from "../context/clipboard"
 
 #![allow(dead_code, unused_variables, unused_imports, non_upper_case_globals, non_snake_case)]

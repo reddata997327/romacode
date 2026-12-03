@@ -11,9 +11,9 @@ pub use romacode_plugin_abi::claim::{FencePart, Part, State, ToolPart};
 use romacode_plugin_abi::v2::{self, ContentRef, Node, Source};
 use romacode_plugin_abi::{self as abi};
 use romacode_ui::theme::Theme;
-use opentui::prelude::*;
-use opentui::style::Color;
-use opentui::widget::MarkdownColors;
+use romatui::prelude::*;
+use romatui::style::Color;
+use romatui::widget::MarkdownColors;
 
 use crate::Host;
 use crate::activation::{Activation, Drawn};
@@ -710,7 +710,7 @@ impl Shows for Core {
         &self.claim.host_time
     }
 
-    fn show(&self, key: ImageKey, image: &opentui::native::Image) {
+    fn show(&self, key: ImageKey, image: &romatui::native::Image) {
         self.state.borrow().tree.each_image(&mut |source, view| {
             if ImageKey::of(source) == Some(key) {
                 view.image(Some(image.clone()));
@@ -893,7 +893,7 @@ struct FenceCode {
 
 /// The source a code view shows, in a theme, a concealment and a background.
 struct Code {
-    markdown: opentui::widget::Markdown,
+    markdown: romatui::widget::Markdown,
     source: String,
     look: (Theme, bool),
     bg: Option<Color>,
@@ -958,7 +958,7 @@ impl FenceCode {
 }
 
 /// A fence's delimiter that no line of `code` closes early, per CommonMark: backticks one longer than its longest run
-/// of them, at least three; tildes so for an `info` that holds a backtick, which a backtick fence's may not. OpenTUI's
+/// of them, at least three; tildes so for an `info` that holds a backtick, which a backtick fence's may not. RomaTui's
 /// block does not say which delimiter opened the fence; this is it whenever that was three backticks and the code
 /// holds no such run.
 fn delimiter(info: &str, code: &str) -> String {

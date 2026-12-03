@@ -8,7 +8,7 @@ use romacode_api::generated::{
 use romacode_local::cli_config::{DiffView as ConfigDiffView, Permissions};
 use romacode_store::State;
 pub use romacode_ui::permission::{Presentation, always_lines, presentation};
-use opentui::widget::{DiffView, Textarea};
+use romatui::widget::{DiffView, Textarea};
 
 use crate::prelude::*;
 
@@ -733,7 +733,7 @@ fn edit_body(tui: &Tui, theme: &Theme, current: &Presentation) -> View {
             _ => DiffView::Unified,
         };
         let file = current.file.as_deref().unwrap_or_default();
-        let filetype = opentui::syntax::filetype_for_path(file);
+        let filetype = romatui::syntax::filetype_for_path(file);
         let diff = romacode_ui::diff::view(app, theme, &syntax, diff, view, filetype, WrapMode::Word, 0);
         return column.child(&scroll().child(&diff));
     }

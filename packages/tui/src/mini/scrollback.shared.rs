@@ -2,7 +2,7 @@
 //! Same module identity, names and responsibilities; Rust semantics.
 
 // Original imports (mapped to crate modules):
-//   import { SyntaxStyle, TextAttributes, type ColorInput, type NativeResourceOwner } from "@opentui/core"
+//   import { SyntaxStyle, TextAttributes, type ColorInput, type NativeResourceOwner } from "@romatui/core"
 //   import { type RunEntryTheme, type RunTheme } from "./theme"
 //   import type { StreamCommit } from "./types"
 

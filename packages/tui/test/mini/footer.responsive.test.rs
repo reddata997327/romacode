@@ -3,8 +3,8 @@
 
 // Original imports (mapped to crate modules):
 //   import { expect, spyOn, test } from "bun:test"
-//   import { RGBA, TextAttributes } from "@opentui/core"
-//   import { createTestRenderer } from "@opentui/core/testing"
+//   import { RGBA, TextAttributes } from "@romatui/core"
+//   import { createTestRenderer } from "@romatui/core/testing"
 //   import { RunFooter } from "../../src/mini/footer"
 //   import { resolveMiniSettings } from "../../src/mini/runtime.boot"
 //   import { RUN_THEME_FALLBACK, RUN_THEME_MONO } from "../../src/mini/theme"

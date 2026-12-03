@@ -9,7 +9,7 @@
 
 // ---- remaining module content (verbatim from the TypeScript original) ----
 const _MODULE_REMAINDER: &str = r#"// A reply with a fence that holds one shell line wider than the transcript, at the top level and in a list item.
-// Both clients wrap the line by word inside the fence (Core's default `wrapMode: "word"`, OpenTUI #2089 in Rust).
+// Both clients wrap the line by word inside the fence (Core's default `wrapMode: "word"`, RomaTui #2089 in Rust).
 
 const duration = { line: "· \\d.*", reason: "the turn duration depends on timing, also in length; the row ends there" }
 const command =

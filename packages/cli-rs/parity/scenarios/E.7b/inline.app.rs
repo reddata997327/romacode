@@ -44,7 +44,7 @@ const messages = [
       tool("call_1", "webfetch", running({ url: "https://example.com/spec" })),
       tool("call_2", "webfetch", completed({ url: "https://github.com/reddata997327/romacode/docs" }, "# Docs")),
       tool("call_3", "websearch", running({})),
-      tool("call_4", "websearch", completed({ query: "opentui rust" }, "results", { provider: "exa" })),
+      tool("call_4", "websearch", completed({ query: "romatui rust" }, "results", { provider: "exa" })),
       tool("call_5", "skill", running({})),
       tool("call_6", "skill", completed({ id: "writing" }, "loaded", { name: "writing-doc" })),
       tool("call_7", "question", running({ questions: [{ question: "Which design?" }] })),

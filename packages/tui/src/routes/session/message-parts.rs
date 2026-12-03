@@ -3,8 +3,8 @@
 
 // Original imports (mapped to crate modules):
 //   import { createMemo, createSignal, Match, Show, Switch } from "solid-js"
-//   import { RGBA, TextAttributes, type MouseEvent } from "@opentui/core"
-//   import { useRenderer, type JSX } from "@opentui/solid"
+//   import { RGBA, TextAttributes, type MouseEvent } from "@romatui/core"
+//   import { useRenderer, type JSX } from "@romatui/solid"
 //   import type {
 //   import { Spinner } from "../../component/spinner"
 //   import { createSyntaxStyleMemo, useTheme, useThemes } from "../../context/theme"
@@ -238,7 +238,7 @@ const _MODULE_REMAINDER: &str = r#"const toolDisplays = new Set([
 
 
 /**
- * Reasoning in the reasoning colors. Rendered mode draws it with OpenTUI's native Markdown, as answers are drawn, so
+ * Reasoning in the reasoning colors. Rendered mode draws it with RomaTui's native Markdown, as answers are drawn, so
  * none of it goes to the highlighter; source mode keeps the highlighted Markdown source.
  */
 

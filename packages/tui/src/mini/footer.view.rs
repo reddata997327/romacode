@@ -2,8 +2,8 @@
 //! Same module identity, names and responsibilities; Rust semantics.
 
 // Original imports (mapped to crate modules):
-//   import { useRenderer, useTerminalDimensions } from "@opentui/solid"
-//   import { RGBA, TextBuffer, TextBufferView } from "@opentui/core"
+//   import { useRenderer, useTerminalDimensions } from "@romatui/solid"
+//   import { RGBA, TextBuffer, TextBufferView } from "@romatui/core"
 //   import { For, Match, Show, Switch, createEffect, createMemo, createSignal, onCleanup } from "solid-js"
 //   import { OneCellSpinner } from "../component/one-cell-spinner"
 //   import { WORK_SPINNERS, SEED_LAUNCH, SEED_MONO } from "../ui/one-cell-motion"
@@ -103,7 +103,7 @@ const _MODULE_REMAINDER: &str = r#"// Footer layout
 //
 // All state comes from the parent RunFooter through SolidJS signals.
 // The view itself is stateless except for derived memos.
-/** @jsxImportSource @opentui/solid */
+/** @jsxImportSource @romatui/solid */
 
 
 

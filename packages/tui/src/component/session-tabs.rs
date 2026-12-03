@@ -4,7 +4,7 @@
 // Original imports (mapped to crate modules):
 //   import {
 //   import {
-//   import { onAnimationTick, Portal, useRenderer, useTerminalDimensions } from "@opentui/solid"
+//   import { onAnimationTick, Portal, useRenderer, useTerminalDimensions } from "@romatui/solid"
 //   import { useConfig } from "../config"
 //   import { useSessionTabs } from "../context/session-tabs"
 //   import { useData } from "../context/data"

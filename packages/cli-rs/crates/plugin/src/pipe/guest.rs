@@ -11,7 +11,7 @@ use romacode_plugin_abi::interact::{Event, Handled};
 use romacode_plugin_abi::v2::{self, ContentRef};
 use romacode_plugin_abi::{HostRequest, InputTo, Manifest, Request, Scope, Span};
 use romacode_ui::keymap::TuiCommand;
-use opentui::keymap::Disposer;
+use romatui::keymap::Disposer;
 
 use super::proto::{Down, Listener, Revision};
 use super::{Call, Scripts, Waiting, count};

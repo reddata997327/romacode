@@ -4,8 +4,8 @@
 // Original imports (mapped to crate modules):
 //   import { expect, test } from "bun:test"
 //   import {
-//   import { createTestRenderer } from "@opentui/core/testing"
-//   import { render } from "@opentui/solid"
+//   import { createTestRenderer } from "@romatui/core/testing"
+//   import { render } from "@romatui/solid"
 //   import { createRoot, createSignal } from "solid-js"
 //   import { createMarkdownRenderer } from "../src/plugin/markdown"
 

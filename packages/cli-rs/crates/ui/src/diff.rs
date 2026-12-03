@@ -3,9 +3,9 @@
 use std::cell::RefCell;
 use std::sync::Arc;
 
-use opentui::prelude::*;
-use opentui::syntax::SyntaxTheme;
-use opentui::widget::{Diff, DiffColors, DiffGutter, DiffView};
+use romatui::prelude::*;
+use romatui::syntax::SyntaxTheme;
+use romatui::widget::{Diff, DiffColors, DiffGutter, DiffView};
 
 use crate::theme::{Paints, Theme};
 

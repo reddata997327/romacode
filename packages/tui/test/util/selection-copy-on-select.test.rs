@@ -3,8 +3,8 @@
 
 // Original imports (mapped to crate modules):
 //   import { expect, test } from "bun:test"
-//   import { ManualClock } from "@opentui/core/testing"
-//   import { testRender, useRenderer } from "@opentui/solid"
+//   import { ManualClock } from "@romatui/core/testing"
+//   import { testRender, useRenderer } from "@romatui/solid"
 //   import { useClipboard } from "../../src/context/clipboard"
 //   import { copyOnSelectRelease } from "../../src/util/selection"
 //   import { TestTuiContexts } from "../fixture/tui-environment"
@@ -13,7 +13,7 @@
 
 
 // ---- remaining module content (verbatim from the TypeScript original) ----
-const _MODULE_REMAINDER: &str = r#"/** @jsxImportSource @opentui/solid */
+const _MODULE_REMAINDER: &str = r#"/** @jsxImportSource @romatui/solid */
 
 
 

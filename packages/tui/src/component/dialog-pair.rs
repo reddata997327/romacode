@@ -2,8 +2,8 @@
 //! Same module identity, names and responsibilities; Rust semantics.
 
 // Original imports (mapped to crate modules):
-//   import { TextAttributes } from "@opentui/core"
-//   import { useTerminalDimensions } from "@opentui/solid"
+//   import { TextAttributes } from "@romatui/core"
+//   import { useTerminalDimensions } from "@romatui/solid"
 //   import { createMemo, createResource, createSignal, For, Show } from "solid-js"
 //   import { renderUnicodeCompact } from "@romacode/util/qr"
 //   import { useClient } from "../context/client"

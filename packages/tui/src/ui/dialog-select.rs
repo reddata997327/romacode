@@ -7,13 +7,13 @@
 //! dialog); this module owns the state machine.
 //!
 // Original imports (mapped to crate modules):
-//   import { CliRenderEvents, InputRenderable, RGBA, ScrollBoxRenderable, TextAttributes } from "@opentui/core"
+//   import { CliRenderEvents, InputRenderable, RGBA, ScrollBoxRenderable, TextAttributes } from "@romatui/core"
 //   import { Keymap, type KeymapCommand } from "../context/keymap"
 //   import { useTheme } from "../context/theme"
 //   import { entries, filter, flatMap, groupBy, pipe } from "remeda"
 //   import { batch, createEffect, createMemo, For, Show, type JSX, on, onCleanup, onMount } from "solid-js"
 //   import { createStore } from "solid-js/store"
-//   import { useRenderer, useTerminalDimensions } from "@opentui/solid"
+//   import { useRenderer, useTerminalDimensions } from "@romatui/solid"
 //   import * as fuzzysort from "fuzzysort"
 //   import { isDeepEqual } from "remeda"
 //   import { Locale } from "../util/locale"

@@ -2,8 +2,8 @@
 //! Same module identity, names and responsibilities; Rust semantics.
 
 // Original imports (mapped to crate modules):
-//   import { TextAttributes, type ScrollBoxRenderable } from "@opentui/core"
-//   import { useKeyboard, useTerminalDimensions } from "@opentui/solid"
+//   import { TextAttributes, type ScrollBoxRenderable } from "@romatui/core"
+//   import { useKeyboard, useTerminalDimensions } from "@romatui/solid"
 //   import { createSignal, For, Show } from "solid-js"
 //   import { getScrollAcceleration } from "../util/scroll"
 //   import { useClipboard } from "../context/clipboard"

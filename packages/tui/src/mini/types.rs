@@ -5,7 +5,7 @@
 //   import type {
 //   import type { Config } from "../config"
 //   import type { Todo } from "../util/todo"
-//   import type { CliRenderer } from "@opentui/core"
+//   import type { CliRenderer } from "@romatui/core"
 //   import type { SessionInbox } from "@romacode/schema/session-inbox"
 
 #![allow(dead_code, unused_variables, unused_imports, non_upper_case_globals, non_snake_case)]
@@ -446,7 +446,7 @@ const _MODULE_REMAINDER: &str = r#"// Shared type vocabulary for the direct inte
 //   V2 events / demo actions → StreamCommit[] + FooterEvent[]
 //     → stream.ts bridges to footer API
 //       → footer.ts queues commits and patches the footer view
-//         → OpenTUI split-footer renderer writes to terminal
+//         → RomaTui split-footer renderer writes to terminal
 
 
 

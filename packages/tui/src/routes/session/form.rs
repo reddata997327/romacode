@@ -4,7 +4,7 @@
 // Original imports (mapped to crate modules):
 //   import { createStore, unwrap } from "solid-js/store"
 //   import { createEffect, createMemo, createSignal, For, onCleanup, onMount, Show } from "solid-js"
-//   import { usePaste, useRenderer, useTerminalDimensions } from "@opentui/solid"
+//   import { usePaste, useRenderer, useTerminalDimensions } from "@romatui/solid"
 //   import {
 //   import { openUrl } from "@romacode/util/open"
 //   import { useTheme } from "../../context/theme"

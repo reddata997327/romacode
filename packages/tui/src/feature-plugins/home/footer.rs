@@ -4,7 +4,7 @@
 // Original imports (mapped to crate modules):
 //   import { Plugin } from "@romacode/plugin/tui"
 //   import { createMemo, Match, Show, Switch } from "solid-js"
-//   import { useTerminalDimensions } from "@opentui/solid"
+//   import { useTerminalDimensions } from "@romatui/solid"
 //   import { usePlugin } from "../../plugin/context"
 //   import { Slot } from "../../plugin/render"
 

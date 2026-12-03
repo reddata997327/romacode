@@ -10,9 +10,9 @@ use romacode_api::pty::{self, Incoming, Remote};
 use romacode_plugin::abi;
 use romacode_tui::{Args, Deps};
 use romacode_ui::toast::{ToastOptions, Variant};
-use opentui::AppOptions;
-use opentui::prelude::*;
-use opentui::testing::TestApp;
+use romatui::AppOptions;
+use romatui::prelude::*;
+use romatui::testing::TestApp;
 use serde_json::{Value, json};
 
 const DIRECTORY: &str = "/project";

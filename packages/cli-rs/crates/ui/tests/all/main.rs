@@ -1,5 +1,5 @@
 //! The UI kit's integration tests, one module per area, linked into one binary so a suite run links the static
-//! OpenTUI and tree-sitter set once. Select an area with `cargo test -p romacode-ui --test all <module>::`.
+//! RomaTui and tree-sitter set once. Select an area with `cargo test -p romacode-ui --test all <module>::`.
 
 mod content;
 mod dialogs;

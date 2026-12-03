@@ -10,7 +10,7 @@ use std::time::Duration;
 use romacode_api::generated::EventKind;
 use romacode_api::memory::{Memory, Route as MemoryRoute};
 use romacode_tui::{Deps, Route};
-use opentui::app::ProxyError;
+use romatui::app::ProxyError;
 use serde_json::{Value, json};
 
 fn routes() -> Vec<MemoryRoute> {

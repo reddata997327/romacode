@@ -5,4 +5,4 @@
 
 
 // ---- remaining module content (verbatim from the TypeScript original) ----
-const _MODULE_REMAINDER: &str = r#"// OpenTUI's runtime plugin transform uses Bun's plugin API. Node loads precompiled plugins without it."#;
+const _MODULE_REMAINDER: &str = r#"// RomaTui's runtime plugin transform uses Bun's plugin API. Node loads precompiled plugins without it."#;

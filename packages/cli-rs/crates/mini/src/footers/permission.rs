@@ -348,7 +348,7 @@ pub fn paint(app: &App, root: &View, body: &Body<'_>) -> Painted {
                     &look,
                     &syntax,
                     diff,
-                    opentui::widget::DiffView::Unified,
+                    romatui::widget::DiffView::Unified,
                     filetype,
                     WrapMode::Word,
                     0,
@@ -361,7 +361,7 @@ pub fn paint(app: &App, root: &View, body: &Body<'_>) -> Painted {
             match &body.run.syntax {
                 Some(syntax) => {
                     romacode_ui::grammars::register();
-                    let code = opentui::widget::Code::new(app)
+                    let code = romatui::widget::Code::new(app)
                         .fg(theme.muted)
                         .syntax_theme(syntax.clone())
                         .filetype(Some("diff"))

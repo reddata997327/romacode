@@ -220,7 +220,7 @@ impl Open {
                     }));
                 }
                 let owner = open.clone();
-                cx.on_close(opentui::keymap::Disposer::new(move || {
+                cx.on_close(romatui::keymap::Disposer::new(move || {
                     owner.select.borrow_mut().take();
                 }));
                 view
@@ -698,7 +698,7 @@ impl Open {
                     );
                     *built.prompt.borrow_mut() = Some(handle);
                     let owner = built.clone();
-                    cx.on_close(opentui::keymap::Disposer::new(move || {
+                    cx.on_close(romatui::keymap::Disposer::new(move || {
                         owner.prompt.borrow_mut().take();
                     }));
                     view

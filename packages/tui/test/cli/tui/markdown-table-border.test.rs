@@ -3,8 +3,8 @@
 
 // Original imports (mapped to crate modules):
 //   import { expect, test } from "bun:test"
-//   import { testRender } from "@opentui/solid"
-//   import { addDefaultParsers } from "@opentui/core"
+//   import { testRender } from "@romatui/solid"
+//   import { addDefaultParsers } from "@romatui/core"
 //   import parsers from "../../../src/parsers-config"
 //   import { ConfigProvider } from "../../../src/config"
 //   import { ThemeProvider, useTheme } from "../../../src/context/theme"

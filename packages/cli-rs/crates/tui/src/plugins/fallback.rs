@@ -74,7 +74,7 @@ fn show(tui: &Rc<Tui>, focus: Option<String>) {
             let (view, select) = romacode_ui::select::select(cx, props);
             handle.replace(Some(select));
             // Kept while the list is open; its close lets the select go.
-            cx.on_close(opentui::keymap::Disposer::new(move || drop(handle.take())));
+            cx.on_close(romatui::keymap::Disposer::new(move || drop(handle.take())));
             view
         },
         None,

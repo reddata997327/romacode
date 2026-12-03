@@ -10,7 +10,7 @@
 
 // ---- remaining module content (verbatim from the TypeScript original) ----
 const _MODULE_REMAINDER: &str = r#"// P-FILE helper for E.2, driven by crates/tui/tests/all/prompt_history.rs. Run it from
-// <ts-root>/packages/tui with OpenTUI's Solid preload, as parity/lib/provider.ts says.
+// <ts-root>/packages/tui with RomaTui's Solid preload, as parity/lib/provider.ts says.
 //
 //   bun E.2-history.ts <ts-root> <state>    stdin: [op]; the real PromptHistoryProvider on <state>
 //

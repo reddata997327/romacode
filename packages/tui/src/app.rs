@@ -11,7 +11,7 @@
 // Original imports (mapped to crate modules):
 //   import { existsSync } from "fs"
 //   import path from "path"
-//   import { render, useRenderer, useTerminalDimensions } from "@opentui/solid"
+//   import { render, useRenderer, useTerminalDimensions } from "@romatui/solid"
 //   import "./component/spinner-renderable"
 //   import { Effect, Latch } from "effect"
 //   import { Service, type Endpoint } from "@romacode/client/effect/service"
@@ -24,7 +24,7 @@
 //   import { EpilogueProvider } from "./context/epilogue"
 //   import { epilogue, type SessionEpilogue } from "./util/presentation"
 //   import { Selection } from "./util/selection"
-//   import { CliRenderEvents, createCliRenderer, getTreeSitterClient, MouseButton, type CliRenderer, type CliRendererConfig, type ThemeMode } from "@opentui/core"
+//   import { CliRenderEvents, createCliRenderer, getTreeSitterClient, MouseButton, type CliRenderer, type CliRendererConfig, type ThemeMode } from "@romatui/core"
 //   import { RouteProvider, useRoute } from "./context/route"
 //   import { Switch, Match, createEffect, createMemo, ErrorBoundary, createSignal, onMount, onCleanup, batch, Show } from "solid-js"
 //   import { TuiLifecycleProvider, TuiAppProvider, TuiPathsProvider, TuiStartupProvider, TuiTerminalEnvironmentProvider, useTuiApp, useTuiPaths, useTuiStartup, useTuiTerminalEnvironment, type TuiApp } from "./context/runtime"

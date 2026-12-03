@@ -8,7 +8,7 @@
 //   import { useConfig } from "../../config"
 //   import { Slot } from "../../plugin/render"
 //   import { withTimestampedFallback } from "@romacode/util/session-title-fallback"
-//   import { TextAttributes } from "@opentui/core"
+//   import { TextAttributes } from "@romatui/core"
 //   import "../../component/title-shimmer"
 //   import { getScrollAcceleration } from "../../util/scroll"
 //   import { SESSION_SIDEBAR_WIDTH } from "../../ui/layout"

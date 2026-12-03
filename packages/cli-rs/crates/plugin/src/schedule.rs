@@ -5,7 +5,7 @@ use std::cell::RefCell;
 use std::collections::HashMap;
 use std::rc::{Rc, Weak};
 
-use opentui::prelude::*;
+use romatui::prelude::*;
 
 use crate::activation::{Activation, Step};
 

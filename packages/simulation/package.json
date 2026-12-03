@@ -36,7 +36,7 @@
     "@romacode/plugin": "workspace:*",
     "@romacode/protocol": "workspace:*",
     "@romacode/util": "workspace:*",
-    "@opentui/core": "catalog:",
+    "@romatui/core": "catalog:",
     "effect": "catalog:",
     "ws": "8.21.0"
   },

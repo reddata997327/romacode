@@ -9,9 +9,9 @@ mod heap;
 mod probe;
 
 use romacode_api::generated::SessionMessageInfo;
-use opentui::prelude::*;
-use opentui::remote::{RemoteOptions, RemoteTerminal};
-use opentui::split::{Scrollback, SplitFooter};
+use romatui::prelude::*;
+use romatui::remote::{RemoteOptions, RemoteTerminal};
+use romatui::split::{Scrollback, SplitFooter};
 use serde::Deserialize;
 
 use crate::replay::Transcript;
@@ -37,7 +37,7 @@ fn mini_replay() {
     let footer = SplitFooter::of(app.session()).expect("a split footer");
     let theme = theme::resolve(&ThemeInput {
         name: None,
-        mode: Some(opentui::theme::ThemeMode::Dark),
+        mode: Some(romatui::theme::ThemeMode::Dark),
         palette: None,
         directories: Vec::new(),
         mono: false,

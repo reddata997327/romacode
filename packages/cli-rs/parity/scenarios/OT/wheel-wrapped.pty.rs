@@ -10,7 +10,7 @@
 
 // ---- remaining module content (verbatim from the TypeScript original) ----
 const _MODULE_REMAINDER: &str = r#"// One long paragraph wraps past the prompt's height, and the wheel steps up over it. The view scrolls through the
-// rows and the cursor moves up with them, so `Q` lands mid-paragraph (OpenTUI #2076, on both sides since 0.9.4).
+// rows and the cursor moves up with them, so `Q` lands mid-paragraph (RomaTui #2076, on both sides since 0.9.4).
 
 
 const words = Array.from({ length: 160 }, (_, index) => `w${String(index).padStart(3, "0")}`).join(" ")

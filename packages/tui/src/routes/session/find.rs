@@ -3,7 +3,7 @@
 
 // Original imports (mapped to crate modules):
 //   import type { SessionMessageInfo } from "@romacode/client"
-//   import type { LineInfo, TextChunk } from "@opentui/core"
+//   import type { LineInfo, TextChunk } from "@romatui/core"
 //   import { stringWidth } from "../../util/string-width"
 //   import { resolvePart, type SessionRow } from "./rows"
 
@@ -151,7 +151,7 @@ const _MODULE_REMAINDER: &str = r#"/** A user prompt or assistant text part, key
 
 /**
  * Maps ranges in a highlighted block's source onto the text of its chunks, using the source range
- * OpenTUI reports for each chunk. Concealed markup has no chunk, so a range that only covers
+ * RomaTui reports for each chunk. Concealed markup has no chunk, so a range that only covers
  * concealed text is dropped.
  */
 

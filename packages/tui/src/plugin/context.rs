@@ -4,7 +4,7 @@
 // Original imports (mapped to crate modules):
 //   import type { PluginInfo } from "@romacode/client"
 //   import type { Plugin } from "@romacode/plugin/tui"
-//   import type { MarkdownCodeBlockRenderer, MarkdownOptions } from "@opentui/core"
+//   import type { MarkdownCodeBlockRenderer, MarkdownOptions } from "@romatui/core"
 //   import {
 //   import path from "path"
 //   import { stat } from "fs/promises"

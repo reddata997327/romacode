@@ -12,7 +12,7 @@ use romacode_api::memory::{Memory, Route as MemoryRoute};
 use romacode_plugin::reconcile;
 use romacode_store::SessionStatus;
 use romacode_tui::{Deps, Route};
-use opentui::prelude::{MouseButton, MouseEventKind};
+use romatui::prelude::{MouseButton, MouseEventKind};
 use serde_json::{Value, json};
 
 const DIRECTORY: &str = "/project";

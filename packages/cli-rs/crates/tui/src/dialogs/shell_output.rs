@@ -8,10 +8,10 @@ use romacode_api::generated::{
 };
 use romacode_store::Location;
 use romacode_ui::dialog::{DIALOG_INSET, DialogCx, FooterAction, FooterProps, footer, layout_view};
-use opentui::widget::ScrollEdge;
+use romatui::widget::ScrollEdge;
 
 use romacode_util::text_boundary;
-use opentui::input::strip_ansi_sequences;
+use romatui::input::strip_ansi_sequences;
 
 use crate::prelude::*;
 

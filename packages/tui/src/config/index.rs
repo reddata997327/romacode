@@ -9,7 +9,7 @@
 //!
 // Original imports (mapped to crate modules):
 //   export * as Config from "."
-//   import { createBindingLookup } from "@opentui/keymap/extras"
+//   import { createBindingLookup } from "@romatui/keymap/extras"
 //   import { Vcs } from "@romacode/schema/vcs"
 //   import { Schema } from "effect"
 //   import { createContext, createMemo, onCleanup, type JSX, useContext } from "solid-js"

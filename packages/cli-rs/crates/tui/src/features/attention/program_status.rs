@@ -3,7 +3,7 @@
 use std::sync::LazyLock;
 
 use indexmap::IndexMap;
-use opentui::native::{ProgramKind, ProgramState, ProgramStatus};
+use romatui::native::{ProgramKind, ProgramState, ProgramStatus};
 use regex::Regex;
 
 use crate::prelude::*;

@@ -3,7 +3,7 @@
 
 // Original imports (mapped to crate modules):
 //   import { Plugin } from "@romacode/plugin/tui"
-//   import { useTerminalDimensions } from "@opentui/solid"
+//   import { useTerminalDimensions } from "@romatui/solid"
 //   import { batch, createSignal, For, Show } from "solid-js"
 //   import { createStore, reconcile } from "solid-js/store"
 //   import {

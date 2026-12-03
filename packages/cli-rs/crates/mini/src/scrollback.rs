@@ -4,10 +4,10 @@
 use std::sync::Arc;
 
 use romacode_api::generated::{SessionMessageAssistantTool, SessionMessageAssistantToolState};
-use opentui::prelude::*;
-use opentui::split::{Scrollback, ScrollbackSurface, SnapshotOptions, SplitFooter, SplitSnapshot};
-use opentui::syntax::SyntaxTheme;
-use opentui::widget::{ColumnWidthMode, Markdown, MarkdownColors, MarkdownTableOptions, MarkdownTableStyle};
+use romatui::prelude::*;
+use romatui::split::{Scrollback, ScrollbackSurface, SnapshotOptions, SplitFooter, SplitSnapshot};
+use romatui::syntax::SyntaxTheme;
+use romatui::widget::{ColumnWidthMode, Markdown, MarkdownColors, MarkdownTableOptions, MarkdownTableStyle};
 
 use crate::theme::{RunTheme, mono_snapshot, mono_text};
 use crate::tools;
@@ -622,7 +622,7 @@ impl Writer {
             .image
             .as_deref()
             .and_then(romacode_ui::prompt_input::attach::data_uri)
-            .and_then(|bytes| opentui::native::Image::decode(app.session().context(), &bytes).ok());
+            .and_then(|bytes| romatui::native::Image::decode(app.session().context(), &bytes).ok());
         let text = if image.is_some() { caption.clone() } else { format!("{caption}\nNo preview") };
         let (fg, attributes) = entry_look(commit, &self.theme);
         let (width, rows) = self.footer.terminal_size();
@@ -635,11 +635,11 @@ impl Writer {
             .width(Length::Percent(100.0))
             .child(&Text::new(&app, text).wrap(WrapMode::Word).fg(fg).attributes(attributes).shrink(0.0));
         if image.is_some() {
-            // TS also clamps the size to the image's pixels with the terminal's pixel resolution, which OpenTUI's
+            // TS also clamps the size to the image's pixels with the terminal's pixel resolution, which RomaTui's
             // Rust host does not expose; without one TS applies no clamp either.
-            let view = opentui::widget::ImageView::new(&app)
+            let view = romatui::widget::ImageView::new(&app)
                 .image(image)
-                .protocol(opentui::native::ImageProtocol::Blocks)
+                .protocol(romatui::native::ImageProtocol::Blocks)
                 .shrink(0.0);
             let available = u32::from(rows).saturating_sub(u32::from(self.footer.renderer_size().1) + caption_rows);
             let (cells, lines) = view.fitted_size(u32::from(width), available, view.cell_aspect());
@@ -895,7 +895,7 @@ mod tests {
             directories: Vec::new(),
             mono: false,
         });
-        let app = opentui::testing::TestApp::new(40, 10);
+        let app = romatui::testing::TestApp::new(40, 10);
         let scrollback = Scrollback::new(app.app()).unwrap();
         let commit = assistant("", Phase::Progress);
         let body = Body::Markdown(String::new());
@@ -916,7 +916,7 @@ mod tests {
             }
         };
         // The rows a terminal shows after the snapshots: a snapshot that does not start on a new line continues the
-        // last row when the one before left it open (`tail_after` in OpenTUI's split footer).
+        // last row when the one before left it open (`tail_after` in RomaTui's split footer).
         let terminal = |snapshots: Vec<SplitSnapshot>| {
             let mut rows: Vec<String> = Vec::new();
             let mut open = false;
@@ -973,7 +973,7 @@ mod tests {
             mono: false,
         });
         let commit = assistant("", Phase::Final);
-        let app = opentui::testing::TestApp::new(10, 5);
+        let app = romatui::testing::TestApp::new(10, 5);
         let markdown = entry_markdown(app.app(), &theme, &commit, &Body::Markdown(String::new()), false);
         app.app().root().add(&markdown);
         markdown.set_markdown("a\n\n---\n\nb");
@@ -990,9 +990,9 @@ mod tests {
                      1. [x] first\n\n> - [ ] quoted\n\n```\n- [ ] fenced\n```\n\n- not [ ] a box\n- [ ]\n- [x]tight";
         let ts = "Todo:\n\n- [ ] open\n- [x] done\n- [x] upper\n- [ ] a long item that\n      wraps past the\n      width\n\n\
                   1. [x] first\n\n| - [ ] quoted\n\n- [ ] fenced\n\n- not [ ] a box\n- [ ]\n- [x]tight";
-        let theme = crate::theme::mono(opentui::theme::ThemeMode::Dark);
+        let theme = crate::theme::mono(romatui::theme::ThemeMode::Dark);
         let commit = assistant("", Phase::Final);
-        let app = opentui::testing::TestApp::new(24, 24);
+        let app = romatui::testing::TestApp::new(24, 24);
         let body = Body::Markdown(reply.into());
         app.app().root().add(&entry_content(app.app(), &theme, true, &commit, &body));
         // The quote bar is mono_snapshot's to map, when the rows are written.
@@ -1010,12 +1010,12 @@ mod tests {
             directories: Vec::new(),
             mono: false,
         });
-        let mono = crate::theme::mono(opentui::theme::ThemeMode::Dark);
+        let mono = crate::theme::mono(romatui::theme::ThemeMode::Dark);
         let commit = assistant("", Phase::Final);
         let code = Body::Code { content: String::new(), filetype: Some("markdown".into()) };
         for theme in [&full, &mono] {
             for body in [Body::Markdown(String::new()), code.clone()] {
-                let app = opentui::testing::TestApp::new(30, 3);
+                let app = romatui::testing::TestApp::new(30, 3);
                 let markdown = entry_markdown(app.app(), theme, &commit, &body, false);
                 app.app().root().add(&markdown);
                 markdown.set_markdown("a ~~gone~~ b");

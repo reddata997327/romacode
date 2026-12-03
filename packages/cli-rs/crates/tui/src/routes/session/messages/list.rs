@@ -25,9 +25,9 @@ use romacode_store::{LoadMore, MessageKey, Parts, State};
 use romacode_ui::markdown::CodeBlockRenderers;
 use romacode_ui::theme::ThemeMode;
 use romacode_ui::tool_info::ToolKind;
-use opentui::input::MouseEventKind;
-use opentui::syntax::SyntaxTheme;
-use opentui::widget::{ScrollCause, ScrollEdge};
+use romatui::input::MouseEventKind;
+use romatui::syntax::SyntaxTheme;
+use romatui::widget::{ScrollCause, ScrollEdge};
 
 use super::super::find::{self, FindPart, FindPartId, FindPartKey};
 use super::super::find_view::{FindHandle, FindSnapshot};
@@ -1083,7 +1083,7 @@ impl Inner {
         first
     }
 
-    /// Scrolls directly to `target` during a resize. While `!at_end`, stops one cell shy of `max_y` so OpenTUI does
+    /// Scrolls directly to `target` during a resize. While `!at_end`, stops one cell shy of `max_y` so RomaTui does
     /// not record an `INFINITY` end-target that would jump past rows mounted by [`Self::reanchor`].
     fn scroll_to_resize(&self, target: f64, at_end: bool) {
         let content = f64::from(self.scroll.content_view().rect().height);
@@ -1779,7 +1779,7 @@ impl Inner {
         true
     }
 
-    /// Re-enables sticky scrolling once the newly mounted rows are laid out, so OpenTUI's `sticky(true)` edge check
+    /// Re-enables sticky scrolling once the newly mounted rows are laid out, so RomaTui's `sticky(true)` edge check
     /// sees the updated `max_y` instead of sticking against the pre-mount bottom.
     fn restore_sticky_after_layout(&self, tui: &Tui) {
         crate::routes::session::scroll::after_layout(

@@ -2,8 +2,8 @@
 
 use romacode_store::Location;
 use romacode_ui::theme::tint;
-use opentui::app::{AnimationTick, Tick};
-use opentui::input::{MouseButton, MouseEvent, MouseEventKind};
+use romatui::app::{AnimationTick, Tick};
+use romatui::input::{MouseButton, MouseEvent, MouseEventKind};
 use unicode_width::UnicodeWidthStr;
 
 use super::marquee::{self, Marquee};

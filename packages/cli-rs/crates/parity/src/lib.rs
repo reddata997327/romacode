@@ -20,8 +20,8 @@ mod fixture;
 
 pub use fixture::Fixture;
 
-use opentui::native::{Capture, Cell};
-use opentui::style::Attributes;
+use romatui::native::{Capture, Cell};
+use romatui::style::Attributes;
 use std::fmt;
 use std::path::PathBuf;
 

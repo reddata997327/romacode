@@ -4,8 +4,8 @@
 // Original imports (mapped to crate modules):
 //   import type {
 //   import type { ResolvedTheme } from "@romacode/theme/tui"
-//   import type { CliRenderer, KeyEvent, MarkdownCodeBlockRenderer, Renderable } from "@opentui/core"
-//   import type { JSX } from "@opentui/solid"
+//   import type { CliRenderer, KeyEvent, MarkdownCodeBlockRenderer, Renderable } from "@romatui/core"
+//   import type { JSX } from "@romatui/solid"
 //   import type { Store } from "solid-js/store"
 
 #![allow(dead_code, unused_variables, unused_imports, non_upper_case_globals, non_snake_case)]

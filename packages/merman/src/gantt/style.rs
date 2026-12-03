@@ -2,7 +2,7 @@
 //! Same module identity, names and responsibilities; Rust semantics.
 
 // Original imports (mapped to crate modules):
-//   import { RGBA } from "@opentui/core"
+//   import { RGBA } from "@romatui/core"
 //   import { blendColor, rgba, type DiagramRgb } from "../core/color/style.js"
 //   import type { GanttBaseCellStyle, GanttCellStyle } from "./types.js"
 

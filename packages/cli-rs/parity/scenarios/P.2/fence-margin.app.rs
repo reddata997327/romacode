@@ -38,9 +38,9 @@ export default defineApp({
     {
       checkpoint: "open",
       until: "render",
-      // opentui-tex's radical: `√ x` where TS draws `╰╯x`. TS's second blank row above each of the five fences.
+      // romatui-tex's radical: `√ x` where TS draws `╰╯x`. TS's second blank row above each of the five fences.
       deviation: [
-        { file: "P2-latex-opentui-tex", cells: 2 },
+        { file: "P2-latex-romatui-tex", cells: 2 },
         { file: "F16-plugin-fence-margin", cells: 175 },
       ],
     },

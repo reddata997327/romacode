@@ -13,7 +13,7 @@ use romacode_tui::dialogs::session_list::pins;
 use romacode_tui::prompt::history::{Cursor, History};
 use romacode_tui::{Deps, Route};
 use romacode_ui::path::Flavor;
-use opentui::testing::TestApp;
+use romatui::testing::TestApp;
 use serde_json::{Value, json};
 
 fn fake() -> Fake {

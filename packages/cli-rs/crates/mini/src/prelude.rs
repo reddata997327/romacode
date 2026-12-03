@@ -8,7 +8,7 @@ pub use romacode_api::client::Client;
 pub use romacode_api::generated::{LocationQueryInput, SessionMessageAssistantTool, SessionMessageInfo, V2Event};
 pub use romacode_local::cli_config::Info;
 pub use romacode_ui::bind;
-pub use opentui::prelude::*;
+pub use romatui::prelude::*;
 pub use serde_json::{Value, json};
 pub use unicode_width::UnicodeWidthStr;
 

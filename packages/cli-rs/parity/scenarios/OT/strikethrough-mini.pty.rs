@@ -10,7 +10,7 @@
 
 // ---- remaining module content (verbatim from the TypeScript original) ----
 const _MODULE_REMAINDER: &str = r#"// Mini replays an answer and its reasoning that both contain `~~gone~~`: the tildes hide and the text is struck
-// through (OpenTUI #2079, on both sides since 0.9.4).
+// through (RomaTui #2079, on both sides since 0.9.4).
 
 
 const messages = [

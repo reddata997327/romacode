@@ -2,7 +2,7 @@
 //! Same module identity, names and responsibilities; Rust semantics.
 
 // Original imports (mapped to crate modules):
-//   import { BorderChars } from "@opentui/core"
+//   import { BorderChars } from "@romatui/core"
 //   import { diagramLineGlyph } from "../core/drawing.js"
 //   import { orthogonalPathPoints, type DiagramDirection } from "../core/geometry.js"
 //   import { SpatialIndex, spatialPathClaim, spatialRectClaim } from "../core/spatial.js"

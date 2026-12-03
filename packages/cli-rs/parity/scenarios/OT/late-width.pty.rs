@@ -11,7 +11,7 @@
 const _MODULE_REMAINDER: &str = r#"// A width-method change after startup (record 692). The terminal's DECRPM 2027 reply arrives once the home screen and
 // its prompt exist. It says the terminal does not cluster graphemes (mode 0), so text is measured by code point from
 // then on (wcwidth). `👍🏽` (a thumb and a skin tone) is then 4 cells, not 2. The prompt's textarea was created before
-// the reply; the cursor after the typed `👍🏽` shows that it measures with the new method (OpenTUI #2148, on both
+// the reply; the cursor after the typed `👍🏽` shows that it measures with the new method (RomaTui #2148, on both
 // sides since 0.9.4).
 
 const config = JSON.stringify({ experimental: { "new-designs": true }, debug: { devtools: false } })

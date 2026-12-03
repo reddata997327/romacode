@@ -23,7 +23,7 @@ const _MODULE_REMAINDER: &str = r#"// Runs the performance scenarios (`crates/tu
 // threshold: by default a regression is a median more than 0.1% above the base's, or the spread of the base's runs if
 // that is larger. Instructions (the measured thread's, from a hardware counter) repeat within 0.1% for one binary but
 // move by up to 3% between two builds of the same code, as the code's layout changes, so they get 3%; peaks get 1%,
-// including the malloc peak of the scenarios that sample it (OpenTUI's native memory with Rust's). Wall and CPU time,
+// including the malloc peak of the scenarios that sample it (RomaTui's native memory with Rust's). Wall and CPU time,
 // and the bytes still held at the end (`kept`, `malloc kept`), are printed for information only.
 
 const root = new URL("..", import.meta.url).pathname
@@ -39,7 +39,7 @@ type Record = {
   all_allocations: number
   all_bytes: number
   all_peak: number
-  /** Process-wide malloc, OpenTUI's native memory included; only the scenarios that sample it have it. */
+  /** Process-wide malloc, RomaTui's native memory included; only the scenarios that sample it have it. */
   malloc_peak?: number | null
   malloc_kept?: number | null
   instructions: number | null

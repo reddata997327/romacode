@@ -41,7 +41,7 @@ pub fn show(tui: &Tui, on_select: OnSelect) {
             )];
             let (view, select) = select::select(cx, props);
             *list.select.borrow_mut() = Some(select);
-            cx.on_close(opentui::keymap::Disposer::new(move || {
+            cx.on_close(romatui::keymap::Disposer::new(move || {
                 list.select.borrow_mut().take();
             }));
             view

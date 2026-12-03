@@ -13,7 +13,7 @@ use romacode_api::generated::{SessionInboxInfo, SessionInboxItem, SessionInfoOut
 use romacode_local::cli_config::TabsScope;
 use romacode_local::storage::Storage;
 use romacode_store::{Catalog, Location, SessionStatus, State};
-use opentui::input::{KeyCode, Modifiers};
+use romatui::input::{KeyCode, Modifiers};
 use serde::{Deserialize, Serialize};
 
 use crate::features::events::Handled;
@@ -104,14 +104,14 @@ pub struct Tabs {
     viewed: RefCell<Option<(String, usize)>>,
     focused: Cell<Option<bool>>,
     acknowledged: RefCell<HashMap<String, f64>>,
-    retry: Cell<Option<opentui::prelude::TimerId>>,
+    retry: Cell<Option<romatui::prelude::TimerId>>,
     attempt: Cell<u32>,
     cwd: RefCell<String>,
     /// The open tabs [`prefetch`] last read, sorted (`openTabSessions`), and its delayed reads.
     fetched: RefCell<String>,
     /// The tab list [`prefetch`] last read: the same list has the same signature.
     fetched_tabs: RefCell<Option<Rc<[Tab]>>>,
-    prefetch: Cell<Option<opentui::prelude::TimerId>>,
+    prefetch: Cell<Option<romatui::prelude::TimerId>>,
     retention: RefCell<Retention>,
     _watch: RefCell<Option<romacode_local::watch::Watch>>,
 }

@@ -9,7 +9,7 @@
 pub const env_SOURCE: &str = r#"{
   ROMACODE_TS_BIN: path.join(import.meta.dir, "bin/romacode"),
   D1_CLI: cli,
-  D1_PRELOAD: Bun.resolveSync("@opentui/solid/preload", cli),
+  D1_PRELOAD: Bun.resolveSync("@romatui/solid/preload", cli),
 }"#;
 // The original initializer is preserved verbatim above; complex runtime
 // initialization is performed by the corresponding runtime module.

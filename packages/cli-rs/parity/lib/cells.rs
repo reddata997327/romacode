@@ -2,7 +2,7 @@
 //! Same module identity, names and responsibilities; Rust semantics.
 
 // Original imports (mapped to crate modules):
-//   import type { OptimizedBuffer } from "@opentui/core"
+//   import type { OptimizedBuffer } from "@romatui/core"
 
 #![allow(dead_code, unused_variables, unused_imports, non_upper_case_globals, non_snake_case)]
 
@@ -78,12 +78,12 @@ const _MODULE_REMAINDER: &str = r#"// The P-COMP cell fixture format, shared wit
 
 type Planes = { width: number; height: number; fg: Uint16Array; bg: Uint16Array; attributes: Uint32Array }
 
-// The native color word layout (opentui.h): RGBA bytes in the low bytes, the palette slot in the high byte
+// The native color word layout (romatui.h): RGBA bytes in the low bytes, the palette slot in the high byte
 // of word 0, and the intent (0 RGB, 1 indexed, 2 default) in the high byte of word 1.
 const META_SHIFT = 8
 
-// Reads the cells of a buffer with the same native calls opentui-rust's Capture uses
-// (ot_buffer_lease_write_resolved_chars with per-cell lengths). OpenTUI keeps this reader private; its
+// Reads the cells of a buffer with the same native calls romatui-rust's Capture uses
+// (ot_buffer_lease_write_resolved_chars with per-cell lengths). RomaTui keeps this reader private; its
 // public getSpanLines merges cells into spans, which loses wide-grapheme cell boundaries.
 
 

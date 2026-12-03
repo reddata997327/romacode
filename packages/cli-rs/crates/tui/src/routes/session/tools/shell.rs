@@ -3,7 +3,7 @@
 use romacode_api::generated::ShellID;
 use romacode_ui::motion::Spinner;
 use romacode_ui::tool_info::ShellInput;
-use opentui::input::strip_ansi_sequences;
+use romatui::input::strip_ansi_sequences;
 
 use super::dispatch::{Block, BlockTool, Header, Props, Status, content_width, format_path, paint_badge, status_badge};
 use crate::prelude::*;

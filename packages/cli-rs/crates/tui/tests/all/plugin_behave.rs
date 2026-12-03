@@ -271,7 +271,7 @@ impl Mounted {
     }
 
     /// Frames until the app wants no more; the last.
-    fn settle(&self) -> opentui::testing::Capture {
+    fn settle(&self) -> romatui::testing::Capture {
         let mut last = self.harness.app.render();
         for _ in 0..12 {
             if !self.harness.app.needs_frame() {
@@ -408,7 +408,7 @@ impl Eager {
     }
 
     /// Render the eager reference at the same viewport and scroll offset.
-    fn at(&self, size: (u16, u16), top: i32) -> opentui::testing::Capture {
+    fn at(&self, size: (u16, u16), top: i32) -> romatui::testing::Capture {
         self.harness.app.resize(size.0, size.1);
         for (name, input) in [("eager.view", None), ("eager.at", Some(top.to_string()))] {
             let _ = self.harness.tui.keymap.dispatch(name, input.as_deref());
@@ -545,7 +545,7 @@ impl Model for Behaviors {
                     let most = oracle.most();
                     oracle.viewport = i32::from(*height) - 1;
                     // The step resolves against the last settled frame; the solve then clamps it to the new size. A
-                    // target at the old end is the end (OpenTUI's scroll to the end follows the end), wherever the
+                    // target at the old end is the end (RomaTui's scroll to the end follows the end), wherever the
                     // new size puts it.
                     let landing = oracle.step(top, *by, most);
                     let new_most = oracle.most();
@@ -802,7 +802,7 @@ fn layout_hears_the_top_card_and_paints_the_edge_in_the_same_frame() {
     let board_view = mount(6, 60, 16, false);
     let app = &board_view.harness.app;
     assert_eq!(board(|board| board.tops.clone()), [(Some("card-0".to_owned()), false)]);
-    let edge = |capture: &opentui::testing::Capture| capture.cell(0, 0).map(|cell| cell.bg);
+    let edge = |capture: &romatui::testing::Capture| capture.cell(0, 0).map(|cell| cell.bg);
     let base = edge(&app.render());
     // Wheel steps inside card 0 move nothing `layout` named.
     let mut steps = 0;
@@ -1068,7 +1068,7 @@ fn a_split_follows_the_drag_and_keeps_its_width() {
     let selected = || harness.app.app().selected_text().filter(|text| !text.is_empty());
     assert_eq!(selected(), None, "the split's drag selected text");
     // The handle's bar, the last column of the first child, lights while the pointer is over the handle.
-    let bar = |capture: &opentui::testing::Capture| capture.cell(u32::from(left + 31), u32::from(row)).map(|c| c.bg);
+    let bar = |capture: &romatui::testing::Capture| capture.cell(u32::from(left + 31), u32::from(row)).map(|c| c.bg);
     harness.app.hover(left + 50, row);
     let dark = bar(&harness.app.render());
     harness.app.hover(left + 32, row);
@@ -1160,13 +1160,13 @@ fn the_transcript_takes_three_verbs_from_a_handler_only() {
 
 /// A host with a theme and nothing else, for adopting trees straight into a [`reconcile::Tree`].
 struct Plain {
-    app: opentui::testing::TestApp,
+    app: romatui::testing::TestApp,
     keymap: romacode_ui::dialog::DialogKeymap,
     theme: romacode_ui::theme::Theme,
 }
 
 impl romacode_plugin::Host for Plain {
-    fn app(&self) -> &opentui::prelude::App {
+    fn app(&self) -> &romatui::prelude::App {
         &self.app
     }
 
@@ -1181,7 +1181,7 @@ impl romacode_plugin::Host for Plain {
 
 fn plain() -> Plain {
     Plain {
-        app: opentui::testing::TestApp::new(40, 10),
+        app: romatui::testing::TestApp::new(40, 10),
         keymap: romacode_ui::dialog::DialogKeymap::new(
             romacode_ui::keymap::Keybinds::defaults(),
             romacode_ui::keymap::Options::default(),
@@ -1605,7 +1605,7 @@ fn top_line(harness: &support::Harness) -> String {
 }
 
 /// Frames until the app wants no more, at most 12; the last.
-fn settled(harness: &support::Harness) -> opentui::testing::Capture {
+fn settled(harness: &support::Harness) -> romatui::testing::Capture {
     let mut last = harness.app.render();
     for _ in 0..12 {
         if !harness.app.needs_frame() {
@@ -2463,7 +2463,7 @@ fn a_panicking_layout_fails_its_plugin_and_leaves_the_behaviors() {
 
 #[test]
 fn the_hook_stays_the_roots_last_child() {
-    use opentui::prelude::*;
+    use romatui::prelude::*;
     let harness = probe(Shape { cards: cards(30, 1), list: true, ..Shape::default() }, 40, 10);
     settled(&harness);
     let before = behave::counts();
@@ -2565,7 +2565,7 @@ fn tops(screen: &str) -> (String, String) {
 
 #[test]
 fn an_event_acts_on_the_mount_it_came_from() {
-    use opentui::prelude::*;
+    use romatui::prelude::*;
     TWICE.with(|twice| twice.borrow_mut().clear());
     let deps = Deps {
         route: Route::Home,
@@ -2651,7 +2651,7 @@ fn keyed_setup(setup: &mut abi::Setup) -> Result<(), String> {
 
 #[test]
 fn a_handler_and_a_layout_name_the_mount_they_are_for() {
-    use opentui::prelude::*;
+    use romatui::prelude::*;
     DRAFTS.with(|drafts| drafts.borrow_mut().clear());
     LAID.with(|laid| laid.borrow_mut().clear());
     let deps = Deps {

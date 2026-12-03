@@ -6,8 +6,8 @@ use romacode_api::generated::{
 };
 use romacode_store::Data;
 use romacode_ui::prompt_input::attach::data_uri;
-use opentui::native::ImageFit;
-use opentui::widget::ImageView;
+use romatui::native::ImageFit;
+use romatui::widget::ImageView;
 
 use super::list::Context;
 

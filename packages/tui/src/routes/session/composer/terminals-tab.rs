@@ -3,7 +3,7 @@
 
 // Original imports (mapped to crate modules):
 //   import { createEffect, createMemo, createSignal, For, onCleanup, onMount, Show } from "solid-js"
-//   import { TextAttributes } from "@opentui/core"
+//   import { TextAttributes } from "@romatui/core"
 //   import { Keymap } from "../../../context/keymap"
 //   import { useSessionTerminals } from "../../../context/session-terminals"
 //   import { useTheme } from "../../../context/theme"

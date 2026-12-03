@@ -6,8 +6,8 @@
 //   import {
 //   import type {
 //   import type { Placement, PlacementKind } from "./structure"
-//   import { infoStringToFiletype, type MarkdownCodeBlockRenderer } from "@opentui/core"
-//   import { useRenderer } from "@opentui/solid"
+//   import { infoStringToFiletype, type MarkdownCodeBlockRenderer } from "@romatui/core"
+//   import { useRenderer } from "@romatui/solid"
 //   import { useClient } from "../context/client"
 //   import { useData } from "../context/data"
 //   import { Keymap } from "../context/keymap"

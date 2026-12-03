@@ -4,7 +4,7 @@
 //! and trailing-newline normalization of pasted content.
 //!
 // Original imports (mapped to crate modules):
-//   import type { TextareaRenderable } from "@opentui/core"
+//   import type { TextareaRenderable } from "@romatui/core"
 
 #![allow(dead_code, unused_variables, unused_imports, non_upper_case_globals, non_snake_case)]
 

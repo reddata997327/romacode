@@ -9,7 +9,7 @@ use romacode_api::generated::{
 use romacode_local::cli_config::{Grouping, Info, Verbosity};
 use romacode_ui::motion::Spinner;
 use romacode_ui::tool_info::{ToolKind, canonical_tool_name, tool_display_metadata};
-use opentui::widget::Markdown;
+use romatui::widget::Markdown;
 
 use romacode_store::MessageKey;
 
@@ -1036,8 +1036,8 @@ impl Thought {
     }
 }
 
-fn thought_colors(theme: &Theme) -> opentui::widget::MarkdownColors {
-    opentui::widget::MarkdownColors { text: theme.text.muted, ..romacode_ui::markdown::colors(theme) }
+fn thought_colors(theme: &Theme) -> romatui::widget::MarkdownColors {
+    romatui::widget::MarkdownColors { text: theme.text.muted, ..romacode_ui::markdown::colors(theme) }
 }
 
 #[cfg(test)]

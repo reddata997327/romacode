@@ -8,7 +8,7 @@
 use std::collections::HashMap;
 use std::sync::LazyLock;
 
-use opentui::style::Color;
+use romatui::style::Color;
 use serde_json::{Map, Value};
 
 use super::color::{from_hex, is_hex};

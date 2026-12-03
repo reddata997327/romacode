@@ -3,8 +3,8 @@
 
 // Original imports (mapped to crate modules):
 //   import { expect, spyOn, test } from "bun:test"
-//   import { EmbeddedTerminalRenderable, type Renderable } from "@opentui/core"
-//   import { createTestRenderer } from "@opentui/core/testing"
+//   import { EmbeddedTerminalRenderable, type Renderable } from "@romatui/core"
+//   import { createTestRenderer } from "@romatui/core/testing"
 //   import { Effect, FileSystem } from "effect"
 //   import { Global } from "@romacode/util/global"
 //   import * as Open from "@romacode/util/open"

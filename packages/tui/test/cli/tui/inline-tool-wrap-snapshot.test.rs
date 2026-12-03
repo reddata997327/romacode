@@ -4,7 +4,7 @@
 // Original imports (mapped to crate modules):
 //   import { afterEach, describe, expect, test } from "bun:test"
 //   import { For } from "solid-js"
-//   import { testRender, type JSX } from "@opentui/solid"
+//   import { testRender, type JSX } from "@romatui/solid"
 //   import {
 
 #![allow(dead_code, unused_variables, unused_imports, non_upper_case_globals, non_snake_case)]

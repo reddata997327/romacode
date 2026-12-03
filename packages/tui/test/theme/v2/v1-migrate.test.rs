@@ -3,7 +3,7 @@
 
 // Original imports (mapped to crate modules):
 //   import { expect, test } from "bun:test"
-//   import type { RGBA } from "@opentui/core"
+//   import type { RGBA } from "@romatui/core"
 //   import {
 //   import { DEFAULT_THEMES, getRomacodeClassicTheme, resolveTheme as resolveV1 } from "../../../src/theme"
 //   import romacodeSource from "../../../src/theme/assets/romacode.json" with { type: "json" }

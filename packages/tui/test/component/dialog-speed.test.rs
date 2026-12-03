@@ -4,7 +4,7 @@
 // Original imports (mapped to crate modules):
 //   import { expect, test } from "bun:test"
 //   import type { ModelInfo } from "@romacode/client"
-//   import { CliRenderEvents, InputRenderable } from "@opentui/core"
+//   import { CliRenderEvents, InputRenderable } from "@romatui/core"
 //   import { once } from "node:events"
 //   import { DialogSpeed } from "../../src/component/dialog-speed"
 //   import { agent, model, renderLocal, session } from "../fixture/local"

@@ -11,7 +11,7 @@ use romacode_tui::dialogs::highlights::Highlight;
 use romacode_tui::dialogs::{pair, settings, status, theme_list};
 use romacode_tui::features::{highlights, update_notification};
 use romacode_tui::{Deps, Route, Tui};
-use opentui::testing::TestApp;
+use romatui::testing::TestApp;
 use serde_json::{Value, json};
 
 use crate::support::{self, Fake, Log, WAIT, wait_for};
@@ -381,9 +381,9 @@ fn the_host_entries_list_and_toggle_like_plugins() {
     let host = romacode_tui::plugins::host::host(tui);
     assert!(tui.plugins.set_active(&host, "romacode.diffs", false));
     assert!(!active(tui, "romacode.diffs"));
-    assert!(!matches!(tui.keymap.dispatch("diff.open", None), opentui::keymap::RunResult::Ok));
+    assert!(!matches!(tui.keymap.dispatch("diff.open", None), romatui::keymap::RunResult::Ok));
     assert!(tui.plugins.set_active(&host, "romacode.diffs", true));
-    assert!(matches!(tui.keymap.dispatch("diff.open", None), opentui::keymap::RunResult::Ok));
+    assert!(matches!(tui.keymap.dispatch("diff.open", None), romatui::keymap::RunResult::Ok));
     // The viewer is a plugin, whose navigation is an effect after its command.
     let route = Route::Plugin { id: "romacode.diffs".to_owned(), name: "diff".to_owned() };
     assert!(app.wait_until(WAIT, || *tui.route() == route), "{:?}", tui.route());

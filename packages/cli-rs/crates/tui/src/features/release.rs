@@ -8,7 +8,7 @@
 use std::cell::Cell;
 use std::time::{Duration, Instant};
 
-use opentui::App;
+use romatui::App;
 
 /// Rows dropped since the last release that make the next one worth it: a few windows' worth of row changes.
 const ROWS: usize = 100;

@@ -3,13 +3,13 @@
 
 // Original imports (mapped to crate modules):
 //   import type { KeymapActive, KeymapCommand, KeymapLayer, KeymapPending } from "@romacode/plugin/tui/context"
-//   import { InputRenderable, TextareaRenderable, type KeyEvent, type Renderable } from "@opentui/core"
-//   import { stringifyKeyStroke, type Binding, type CommandContext } from "@opentui/keymap"
+//   import { InputRenderable, TextareaRenderable, type KeyEvent, type Renderable } from "@romatui/core"
+//   import { stringifyKeyStroke, type Binding, type CommandContext } from "@romatui/keymap"
 //   import {
-//   import { formatCommandBindings, formatKeySequence } from "@opentui/keymap/extras"
-//   import { createDefaultOpenTuiKeymap } from "@opentui/keymap/opentui"
-//   import { KeymapProvider, useBindings, useKeymapSelector } from "@opentui/keymap/solid"
-//   import { useRenderer } from "@opentui/solid"
+//   import { formatCommandBindings, formatKeySequence } from "@romatui/keymap/extras"
+//   import { createDefaultOpenTuiKeymap } from "@romatui/keymap/romatui"
+//   import { KeymapProvider, useBindings, useKeymapSelector } from "@romatui/keymap/solid"
+//   import { useRenderer } from "@romatui/solid"
 //   import {
 //   import { useConfig } from "../config"
 //   import { TuiKeybind } from "../config/keybind"
@@ -40,7 +40,7 @@ pub const Keymap_SOURCE: &str = r#"{
 // initialization is performed by the corresponding runtime module.
 
 // ---- remaining module content (verbatim from the TypeScript original) ----
-const _MODULE_REMAINDER: &str = r#"declare module "@opentui/keymap" {
+const _MODULE_REMAINDER: &str = r#"declare module "@romatui/keymap" {
   interface Command {
     romacode?: KeymapCommand
     slash?: {

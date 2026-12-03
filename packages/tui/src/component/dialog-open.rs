@@ -5,7 +5,7 @@
 //   import { batch, createEffect, createMemo, createResource, createSignal, onCleanup, Show } from "solid-js"
 //   import type { RomacodeEvent, SessionInfo } from "@romacode/client"
 //   import path from "path"
-//   import { useTerminalDimensions } from "@opentui/solid"
+//   import { useTerminalDimensions } from "@romatui/solid"
 //   import { DIALOG_LIST_INSET, dialogWidth, useDialog } from "../ui/dialog"
 //   import { DialogSelect, dialogSelectContentWidth, type DialogSelectRef } from "../ui/dialog-select"
 //   import { DialogPrompt } from "../ui/dialog-prompt"

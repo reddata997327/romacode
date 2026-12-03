@@ -3,8 +3,8 @@
 
 // Original imports (mapped to crate modules):
 //   import { expect, test } from "bun:test"
-//   import { SyntaxStyle, TextAttributes, type MarkdownRenderable } from "@opentui/core"
-//   import { testRender, useRenderer } from "@opentui/solid"
+//   import { SyntaxStyle, TextAttributes, type MarkdownRenderable } from "@romatui/core"
+//   import { testRender, useRenderer } from "@romatui/solid"
 //   import { onCleanup, onMount, type JSX } from "solid-js"
 //   import { ConfigProvider } from "../../src/config"
 //   import { ClientProvider } from "../../src/context/client"
@@ -27,7 +27,7 @@
 
 
 // ---- remaining module content (verbatim from the TypeScript original) ----
-const _MODULE_REMAINDER: &str = r#"/** @jsxImportSource @opentui/solid */
+const _MODULE_REMAINDER: &str = r#"/** @jsxImportSource @romatui/solid */
 
 
 

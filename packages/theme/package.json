@@ -27,7 +27,7 @@
     "typecheck:tsc": "tsc --noEmit"
   },
   "dependencies": {
-    "@opentui/core": "catalog:",
+    "@romatui/core": "catalog:",
     "effect": "catalog:"
   },
   "devDependencies": {

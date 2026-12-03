@@ -4,7 +4,7 @@
 // Original imports (mapped to crate modules):
 //   import type { Plugin } from "@romacode/plugin/tui"
 //   import type { SessionMessageAssistant, SessionMessageAssistantText } from "@romacode/client"
-//   import { useTerminalDimensions } from "@opentui/solid"
+//   import { useTerminalDimensions } from "@romatui/solid"
 //   import { createSignal } from "solid-js"
 //   import { useConfig } from "../../../config"
 //   import { createTimelineAnchors } from "../../../routes/session/anchors"
@@ -28,7 +28,7 @@ const _MODULE_REMAINDER: &str = r#"const text = `Click, double-click, drag, righ
 
 **Long bare URL:** https://www.rockauto.com/en/catalog/dodge,2004,ram+1500,4.7l+v8,1432463,brake+&+wheel+hub,brake+pad,1684
 
-**Named link:** read [the OpenTUI terminal capabilities guide](https://github.com/reddata997327/opentui/blob/main/packages/core/docs/terminal-capabilities.mdx) for details.
+**Named link:** read [the RomaTui terminal capabilities guide](https://github.com/reddata997327/romatui/blob/main/packages/core/docs/terminal-capabilities.mdx) for details.
 
 **URL in inline code (not linked):** \`https://github.com/reddata997327/romacode/issues/51727#issuecomment-wrapped-link\`
 

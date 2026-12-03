@@ -46,7 +46,7 @@ try {
 
   const plugins = Array.from(new Bun.Glob("**/plugin.toml").scanSync({ cwd: root }))
     .map((file) => file.replaceAll("\\", "/"))
-    .filter((file) => !/^(target|node_modules|\.opentui)\//.test(file) && !file.includes("/node_modules/"))
+    .filter((file) => !/^(target|node_modules|\.romatui)\//.test(file) && !file.includes("/node_modules/"))
     .map((file) => path.join(root, path.dirname(file)))
     .sort()
   const expected = Array.from(new Bun.Glob("script/script-expect/*.ts").scanSync({ cwd: root }))

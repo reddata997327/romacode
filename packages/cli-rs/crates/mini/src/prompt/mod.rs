@@ -17,11 +17,11 @@ use romacode_ui::prompt_input::editor::{Mention, normalize, realign_mentions};
 use romacode_ui::prompt_input::parse;
 use romacode_ui::prompt_input::paste::{Content, content};
 use romacode_ui::prompt_input::{self, attach, replace};
-use opentui::input::KeyEvent;
-use opentui::input::strip_ansi_sequences;
-use opentui::keymap::{Condition, Disposer};
-use opentui::native::{ClipboardOutcome, EditorQuery};
-use opentui::widget::{ExtmarkId, ExtmarkOptions};
+use romatui::input::KeyEvent;
+use romatui::input::strip_ansi_sequences;
+use romatui::keymap::{Condition, Disposer};
+use romatui::native::{ClipboardOutcome, EditorQuery};
+use romatui::widget::{ExtmarkId, ExtmarkOptions};
 
 use self::complete::{Action, Catalog, Choice};
 use self::history::History;
@@ -170,7 +170,7 @@ pub struct Prompt(Rc<Inner>);
 impl Prompt {
     pub fn new(app: &App, theme: &RunTheme, mono: bool, config: &Info) -> Self {
         let textarea = Textarea::new(app)
-            .set_keymap(opentui::input::Keymap::new())
+            .set_keymap(romatui::input::Keymap::new())
             .wrap(WrapMode::Word)
             .colors(theme.footer.text, theme.background)
             .focused_colors(theme.footer.text, theme.background)
@@ -191,7 +191,7 @@ impl Prompt {
             .child(&textarea);
         let body = View::new(app).column().width(Length::percent(100.0)).shrink(0.0).child(&rail);
         let keymap = Rc::new(keymap(app, config, &textarea));
-        let terminal = opentui::term::size().unwrap_or((app.size().0, 0));
+        let terminal = romatui::term::size().unwrap_or((app.size().0, 0));
         let inner = Rc::new(Inner {
             app: app.clone(),
             textarea,
@@ -1628,7 +1628,7 @@ mod tests {
             (r#"{ "leader": { "timeout": 250 } }"#, 249, true),
             (r#"{ "leader": { "timeout": 250 } }"#, 250, false),
         ] {
-            let app = opentui::testing::TestApp::new(40, 12);
+            let app = romatui::testing::TestApp::new(40, 12);
             let info = romacode_local::cli_config::decode_text(config).unwrap();
             let prompt = Prompt::new(&app, &theme, false, &info);
             app.root().add(prompt.root());
@@ -1656,7 +1656,7 @@ mod tests {
     #[test]
     fn undo_brings_back_a_deleted_chip_with_its_part() {
         let theme = crate::theme::resolve(&crate::theme::ThemeInput::default());
-        let app = opentui::testing::TestApp::new(40, 12);
+        let app = romatui::testing::TestApp::new(40, 12);
         let info = romacode_local::cli_config::decode_text("{}").unwrap();
         let prompt = Prompt::new(&app, &theme, false, &info);
         app.root().add(prompt.root());

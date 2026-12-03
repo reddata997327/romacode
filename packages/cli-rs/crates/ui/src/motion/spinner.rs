@@ -1,8 +1,8 @@
 use super::text::{paint_shaded, shimmer_strength_at};
 use super::{Motion, OneCellMotion, channels, millis, one_cell_frame, rgba, running};
-use opentui::App;
-use opentui::prelude::*;
-use opentui::widget::{Component, Constraint, Custom, Element, Painter, Widget};
+use romatui::App;
+use romatui::prelude::*;
+use romatui::widget::{Component, Constraint, Custom, Element, Painter, Widget};
 use std::rc::Rc;
 use std::time::Duration;
 
@@ -250,7 +250,7 @@ impl Component for SpinnerView {
                 SpinnerColor::Solid(color) => *color,
                 SpinnerColor::Each(color) => color(index, char, self.glyphs.len(), glyphs.len()),
             };
-            // A transparent background makes OpenTUI blend translucent glyphs with the underlying cell.
+            // A transparent background makes RomaTui blend translucent glyphs with the underlying cell.
             painter.text(x, 0, glyph, Style::new().fg(color).bg(Color::TRANSPARENT));
             x += painter.text_width(glyph) as i32;
         }

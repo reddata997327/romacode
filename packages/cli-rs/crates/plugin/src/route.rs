@@ -7,8 +7,8 @@ use std::rc::{Rc, Weak};
 
 use romacode_ui::dialog::FocusId;
 use romacode_ui::keymap::{Bind, KeymapLayer, TuiCommand};
-use opentui::keymap::Disposer;
-use opentui::prelude::*;
+use romatui::keymap::Disposer;
+use romatui::prelude::*;
 
 use crate::node::{Mount, MountFn, SlotRender};
 use crate::{Claimed, Host, SlotInput, abi};
@@ -35,7 +35,7 @@ pub(crate) fn commands(scoped: &[(String, TuiCommand)], name: &str) -> Vec<TuiCo
 }
 
 pub(crate) struct View {
-    root: opentui::prelude::View,
+    root: romatui::prelude::View,
     content: Box<dyn Claimed>,
     layer: RefCell<Option<Disposer>>,
     app: App,
@@ -72,7 +72,7 @@ impl View {
 
     fn page(host: &dyn Host, inner: &impl Widget, content: Box<dyn Claimed>, layer: Option<Disposer>) -> Self {
         let app = host.app();
-        let root = opentui::prelude::View::new(app)
+        let root = romatui::prelude::View::new(app)
             .width(Length::percent(100.0))
             .height(Length::percent(100.0))
             .bg(host.theme().background.base)
@@ -117,7 +117,7 @@ pub(crate) fn layer(host: &dyn Host, commands: Vec<TuiCommand>) -> Option<Dispos
 }
 
 impl Claimed for View {
-    fn root(&self) -> opentui::prelude::View {
+    fn root(&self) -> romatui::prelude::View {
         self.root.clone()
     }
 

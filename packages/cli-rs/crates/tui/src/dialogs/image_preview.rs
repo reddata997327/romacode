@@ -3,8 +3,8 @@
 use romacode_api::generated::{ExperimentalMediaGetInput, MediaHash};
 use romacode_ui::dialog::{DialogCx, FooterAction, FooterProps, layout};
 use romacode_ui::prompt_input::attach::data_uri;
-use opentui::native::ImageFit;
-use opentui::widget::ImageView;
+use romatui::native::ImageFit;
+use romatui::widget::ImageView;
 
 use crate::prelude::*;
 use crate::routes::session::messages::images::media_hash;
@@ -48,7 +48,7 @@ pub fn show_closing(
             viewer.draw();
             let root = viewer.root.clone();
             // The dialog owns the viewer; its handlers hold weak references.
-            cx.on_close(opentui::keymap::Disposer::new(move || drop(viewer)));
+            cx.on_close(romatui::keymap::Disposer::new(move || drop(viewer)));
             root
         },
         on_close,

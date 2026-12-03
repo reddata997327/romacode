@@ -8,7 +8,7 @@ use romacode_plugin::abi::{self, Align, Command, Justify, Layout, Read, RequestI
 use romacode_ui::activity_calendar::{activity_calendar, time_zone};
 use romacode_ui::theme::tint;
 use romacode_util::time::{self, Date, Zone};
-use opentui::style::Color;
+use romatui::style::Color;
 
 use super::fetch::{data, fetch_of};
 

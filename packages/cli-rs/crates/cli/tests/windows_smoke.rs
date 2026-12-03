@@ -9,10 +9,10 @@ use std::process::{Command, ExitStatus};
 use std::rc::Rc;
 use std::time::{Duration, Instant};
 
-use opentui::native::EmbeddedTerminalOptions;
-use opentui::pty::Pty;
-use opentui::testing::TestApp;
-use opentui::widget::{TerminalData, TerminalView};
+use romatui::native::EmbeddedTerminalOptions;
+use romatui::pty::Pty;
+use romatui::testing::TestApp;
+use romatui::widget::{TerminalData, TerminalView};
 use serde_json::{Value, json};
 
 const ENTER_ALT: &str = "\x1b[?1049h";

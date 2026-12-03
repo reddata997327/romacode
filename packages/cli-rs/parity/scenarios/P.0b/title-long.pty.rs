@@ -9,7 +9,7 @@
 
 
 // ---- remaining module content (verbatim from the TypeScript original) ----
-const _MODULE_REMAINDER: &str = r#"// A plugin's title longer than the 4091 bytes OpenTUI takes: the TUI sends it cut on a
+const _MODULE_REMAINDER: &str = r#"// A plugin's title longer than the 4091 bytes RomaTui takes: the TUI sends it cut on a
 // character boundary and keeps running, instead of failing its terminal session and exiting. Rust only.
 
 

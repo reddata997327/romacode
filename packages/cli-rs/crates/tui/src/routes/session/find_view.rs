@@ -6,8 +6,8 @@ use std::sync::Arc;
 use romacode_ui::markdown::{
     CodeBlockKind, CodeBlockRenderers, MarkdownParser, ParsedMarkdown, ShownBlock, hyperlinks, tag_untagged_code_blocks,
 };
-use opentui::syntax::SyntaxTheme;
-use opentui::widget::{CodeBlock, InlineContext, InlineSpan, Input, Markdown, MarkdownColors, WeakWidget};
+use romatui::syntax::SyntaxTheme;
+use romatui::widget::{CodeBlock, InlineContext, InlineSpan, Input, Markdown, MarkdownColors, WeakWidget};
 
 use super::find::{
     FindMatch, FindPart, FindPartId, FindPartKey, FindPattern, PLAIN_FENCE_LANG, find_matches, find_pattern,
@@ -1299,9 +1299,9 @@ fn scan_cached_blocks(blocks: &[CachedBlock], pattern: &FindPattern) -> (bool, u
 
 fn highlight_code_spans(code: &str, language: Option<&str>, syntax: &SyntaxTheme, fg: Color) -> Vec<Span<'static>> {
     if let Some(language) = language
-        && let Some(captures) = opentui::syntax::highlights(code, language)
+        && let Some(captures) = romatui::syntax::highlights(code, language)
     {
-        opentui::syntax::spans(code, &captures, syntax)
+        romatui::syntax::spans(code, &captures, syntax)
     } else {
         vec![Span::styled(code.to_owned(), Style::new().fg(fg))]
     }

@@ -5,7 +5,7 @@ use romacode_ui::tool_info::call_summary;
 use super::dispatch::{ICON_WIDTH, Inline, InlineTool, Props, Status};
 use crate::prelude::*;
 use crate::routes::session::messages::list::{Context, Switch};
-use opentui::input::strip_ansi_sequences;
+use romatui::input::strip_ansi_sequences;
 
 pub struct Generic(Rc<Inner>);
 

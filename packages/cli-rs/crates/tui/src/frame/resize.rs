@@ -3,7 +3,7 @@
 use std::sync::atomic::{AtomicU64, Ordering};
 use std::time::Instant;
 
-use opentui::input::{MouseButton, MouseEvent, MouseEventKind};
+use romatui::input::{MouseButton, MouseEvent, MouseEventKind};
 
 use crate::prelude::*;
 
