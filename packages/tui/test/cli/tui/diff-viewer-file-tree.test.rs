@@ -1,0 +1,201 @@
+//! Rust counterpart of the TypeScript module `romacode/packages/tui/test/cli/tui/diff-viewer-file-tree.test.rs`.
+//! Same module identity, names and responsibilities; Rust semantics.
+
+// Original imports (mapped to crate modules):
+//   import { describe, expect, test } from "bun:test"
+//   import { testRender } from "@opentui/solid"
+//   import type { JSX } from "solid-js"
+//   import { createTuiResolvedConfig } from "../../fixture/tui-runtime"
+//   import { emptyThemeSource } from "../../fixture/fixture"
+//   import { ThemeProvider } from "../../../src/context/theme"
+//   import { ConfigProvider } from "../../../src/config"
+//   import { DiffViewerFileTree } from "../../../src/feature-plugins/system/diff-viewer-file-tree"
+//   import { TestTuiContexts } from "../../fixture/tui-environment"
+//   import {
+
+#![allow(dead_code, unused_variables, unused_imports, non_upper_case_globals, non_snake_case)]
+
+
+// ---- remaining module content (verbatim from the TypeScript original) ----
+const _MODULE_REMAINDER: &str = r#"/** @jsxImportSource @opentui/solid */
+
+
+
+
+
+
+
+
+
+
+describe("DiffViewerFileTree", () => {
+  test("defaults to text-line file icons and triangle folders with straight rails", async () => {
+    const frame = await renderFrame(() => (
+      <DiffViewerFileTree
+        width={32}
+        files={[
+          { file: "z-file.ts" },
+          { file: "b/file.ts" },
+          { file: "a/zeta.ts" },
+          { file: "b/alpha.ts" },
+          { file: "a/alpha.ts" },
+        ]}
+        loading={false}
+        error={undefined}
+      />
+    ))
+
+    expect(visibleLines(frame)).toEqual([
+      "Files 0/5 reviewed",
+      "▾ a",
+      "│ ≡ alpha.ts ?",
+      "│ ≡ zeta.ts ?",
+      "▾ b",
+      "│ ≡ alpha.ts ?",
+      "│ ≡ file.ts ?",
+      "≡ z-file.ts ?",
+    ])
+    expect(frame).not.toMatch(/[├└─]/)
+  })
+
+  test("keeps loading and error quiet while rendering an empty settled state", async () => {
+    const loading = await renderFrame(() => (
+      <DiffViewerFileTree width={32} files={[]} loading={true} error={undefined} />
+    ))
+    const failed = await renderFrame(() => (
+      <DiffViewerFileTree width={32} files={[]} loading={false} error={new Error("nope")} />
+    ))
+    const empty = await renderFrame(() => (
+      <DiffViewerFileTree width={32} files={[]} loading={false} error={undefined} />
+    ))
+
+    expect(loading).not.toContain("Loading diff…")
+    expect(loading).not.toContain("No files")
+    expect(failed).not.toContain("Failed to load diff")
+    expect(failed).not.toContain("No files")
+    expect(empty).toContain("No files")
+    expect(
+      empty
+        .split("\n")
+        .find((line) => line.includes("No files"))
+        ?.indexOf("No files"),
+    ).toBe(2)
+  })
+
+  test.each(["tree", "list"] as const)("%s layout uses two-cell horizontal sidebar padding", async (layout) => {
+    const frame = await renderFrame(() => (
+      <DiffViewerFileTree
+        width={32}
+        layout={layout}
+        files={[
+          { file: "src/a.ts", status: "added" },
+          { file: "README.md", status: "modified" },
+        ]}
+        loading={false}
+        error={undefined}
+      />
+    ))
+    const lines = frame
+      .split("\n")
+      .slice(1)
+      .filter((line) => line.trim())
+    expect(lines.find((line) => line.includes("Files"))?.indexOf("Files")).toBe(2)
+    const file = lines.find((line) => line.includes("README.md"))!
+    expect(file.indexOf("≡")).toBe(2)
+    expect(file.slice(29, 32)).toBe("M  ")
+    expect(lines.every((line) => line.startsWith("  ") && line.slice(30, 32) === "  ")).toBe(true)
+  })
+
+  test.each(["dark", "light"] as const)("full top padding keeps the heading one row down in %s mode", async (mode) => {
+    const frame = await renderFrame(
+      () => <DiffViewerFileTree width={32} files={[{ file: "README.md" }]} loading={false} error={undefined} />,
+      mode,
+    )
+    const lines = frame.split("\n")
+    expect(lines[0].trim()).toBe("")
+    expect(lines[1].indexOf("Files")).toBe(2)
+    expect(lines.find((line) => line.includes("README.md"))?.indexOf("≡")).toBe(2)
+  })
+
+  test("does not render text markers for selected files", async () => {
+    const files = [{ file: "src/config/tui.ts" }, { file: "README.md" }]
+    const selected = visibleLines(
+      await renderFrame(() => (
+        <DiffViewerFileTree width={32} files={files} loading={false} error={undefined} selectedFileIndex={0} />
+      )),
+    )
+    const unselected = visibleLines(
+      await renderFrame(() => <DiffViewerFileTree width={32} files={files} loading={false} error={undefined} />),
+    )
+
+    expect(selected).toContain("▾ src/config")
+    expect(unselected).toContain("▾ src/config")
+    expect(selected.some((line) => line.includes("*"))).toBe(false)
+    expect(unselected.some((line) => line.includes("*"))).toBe(false)
+  })
+
+  test("renders collapsed and expanded directory rows", async () => {
+    const files = [{ file: "src/config/tui.ts" }, { file: "README.md" }]
+    const tree = buildFileTree(files)
+    const src = tree.nodes.find((node) => node.kind === "directory" && node.name === "src")!
+    const collapsed = allExpandedFileTreeDirectories(tree)
+    collapsed.delete(src.id)
+
+    expect(
+      visibleLines(
+        await renderFrame(() => (
+          <DiffViewerFileTree width={32} files={files} loading={false} error={undefined} expandedNodes={collapsed} />
+        )),
+      ),
+    ).toEqual(["Files 0/2 reviewed", "▸ src/config", "≡ README.md ?"])
+
+    expect(
+      visibleLines(
+        await renderFrame(() => (
+          <DiffViewerFileTree
+            files={files}
+            width={32}
+            loading={false}
+            error={undefined}
+            expandedNodes={allExpandedFileTreeDirectories(tree)}
+          />
+        )),
+      ),
+    ).toEqual(["Files 0/2 reviewed", "▾ src/config", "│ ≡ tui.ts ?", "≡ README.md ?"])
+  })
+
+  test.each(["dark", "light"] as const)(
+    "file tabs distinguish duplicate basenames and review state in %s",
+    async (mode) => {
+      const frame = await renderFrame(
+        () => (
+          <DiffViewerFileTree
+            width={32}
+            layout="list"
+            files={[
+              { file: "src/sidebar.tsx", status: "added" },
+              { file: "test/sidebar.tsx", status: "modified" },
+            ]}
+            loading={false}
+            error={undefined}
+            selectedFileIndex={0}
+            reviewedFileNames={new Set(["src/sidebar.tsx"])}
+          />
+        ),
+        mode,
+      )
+      expect(visibleLines(frame)).toEqual(["Files 1/2 reviewed", "≡ sidebar.tsx ✓", "src", "≡ sidebar.tsx M", "test"])
+      expect(frame).not.toMatch(/[│├└─]/)
+    },
+  )
+
+  test("keeps rows quiet: straight rails, single status letters, no hooks or dots", async () => {
+    const frame = await renderFrame(() => (
+      <DiffViewerFileTree
+        width={32}
+        files={[
+          { file: "src/a.ts", status: "added" },
+          { file: "src/b.ts", status: "modified" },
+          { file: "test/a.ts", status: "deleted" },
+        ]}
+        l"#;

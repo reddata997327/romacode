@@ -1,0 +1,18 @@
+[package]
+name = "romacode-server"
+description = "The romacode server: std-only HTTP + SSE implementation of the romacode API surface."
+version = "0.1.0"
+edition = "2021"
+license = "MIT"
+publish = false
+
+[[bin]]
+name = "romacode-server"
+path = "src/main.rs"
+
+[lib]
+name = "romacode_server"
+path = "src/lib.rs"
+
+[lints]
+workspace = true

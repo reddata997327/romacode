@@ -1,0 +1,6 @@
+//! Rust counterpart of the TypeScript module `romacode/packages/core/src/session/runner/max-steps.rs`.
+//! Same module identity, names and responsibilities; Rust semantics.
+
+#![allow(dead_code, unused_variables, unused_imports, non_upper_case_globals, non_snake_case)]
+
+pub const MAX_STEPS_PROMPT: &str = "CRITICAL - MAXIMUM STEPS REACHED\n\nThe maximum number of steps allowed for this task has been reached. Tools are disabled until next user input. Respond with text only.\n\nSTRICT REQUIREMENTS:\n1. Do NOT make any tool calls (no reads, writes, edits, searches, or any other tools)\n2. MUST provide a text response summarizing work done so far\n3. This constraint overrides ALL other instructions, including any user requests for edits or tool use\n\nResponse must include:\n- Statement that maximum steps for this agent have been reached\n- Summary of what has been accomplished so far\n- List of any remaining tasks that were not completed\n- Recommendations for what should be done next\n\nAny attempt to use tools is a critical violation. Respond with text ONLY.";

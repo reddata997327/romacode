@@ -1,0 +1,31 @@
+use romacode_service::server_command::ServerCommand;
+use romacode_util::error;
+
+use super::Context;
+use crate::args::{AcpArgs, AuthArgs, AuthCommand, AuthLoginArgs, Cli, Command};
+use crate::output::Exit;
+
+/// Names the client `acp` in logs and in the server it starts (TS sets `ROMACODE_CLIENT` in the
+/// handler). Runs before the logger and any other thread start.
+#[allow(unsafe_code)]
+pub fn before_logger(cli: &Cli) {
+    if let Some(Command::Acp(args)) = &cli.command
+        && !args.login
+    {
+        // SAFETY: called from `main` before the logger, signal, and runtime threads start.
+        unsafe { std::env::set_var("ROMACODE_CLIENT", "acp") };
+    }
+}
+
+pub fn run(context: &Context, args: &AcpArgs) -> error::Result<()> {
+    if args.login {
+        // TS runs the `auth login` handler with no target, method, or answers.
+        let login = AuthLoginArgs { target: None, method: None, answer: Vec::new() };
+        return super::auth::run(context, &AuthArgs { command: Some(AuthCommand::Login(login)) });
+    }
+    let print_logs = std::env::var("ROMACODE_PRINT_LOGS").as_deref() == Ok("1");
+    let failure = romacode_acp::run(&ServerCommand::from_env().standalone(), print_logs, crate::help::VERSION)?;
+    let Some(failure) = failure else { return Ok(()) };
+    eprintln!("romacode acp: {failure}");
+    Err(Exit(1).into())
+}

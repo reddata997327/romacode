@@ -1,0 +1,48 @@
+//! Rust counterpart of the TypeScript module `romacode/packages/cli-rs/parity/scenarios/M.1/fence-wrap.pty.rs`.
+//! Same module identity, names and responsibilities; Rust semantics.
+
+// Original imports (mapped to crate modules):
+//   import { definePty } from "../../pty/run"
+//   import { assistant, config, server, statusMask, user } from "./fixture"
+
+#![allow(dead_code, unused_variables, unused_imports, non_upper_case_globals, non_snake_case)]
+
+
+// ---- remaining module content (verbatim from the TypeScript original) ----
+const _MODULE_REMAINDER: &str = r#"// Mini replays an answer with a fence that holds one shell line wider than the terminal, at the top level and in a
+// list item. Both clients wrap the line by word inside the fence (Core's default `wrapMode: "word"`, OpenTUI #2089
+// in Rust).
+
+
+const command =
+  "ROMACODE_STORY_MEDIA=/home/user/src/romacode/packages/tui/fixtures/story-media.json ROMACODE_STORY=transcript-fences bun run dev:live"
+const text = `Run the story:\n\n\`\`\`sh\n${command}\n\`\`\`\n\n1. Then in a list:\n\n   \`\`\`sh\n   ${command}\n   \`\`\`\n\nDone.`
+
+const rest = String.raw`\n\s*\S*json ROMACODE_STORY=transcript-fences bun run dev:live\s*\n`
+const wrapped = new RegExp(String.raw`${rest}[\s\S]*${rest}[\s\S]*Done\.`)
+
+// The reply is cut where Core 0.8.4 cuts it; TS loses the blank row there, before `Done.`, and Rust keeps it.
+
+const messages = [user("msg_u1", "show the story command", 10), assistant("msg_a1", [{ type: "text", text }], 11)]
+
+export default definePty({
+  args: ["mini", "-s", "ses_mini"],
+  cols: 80,
+  rows: 30,
+  server: server({ messages }),
+  setup: (root) => config(root),
+  steps: [
+    // Each fence's second row starts with the wrapped rest of the line, so a cut-off line times out.
+    {
+      until: { screen: wrapped },
+      settle: 800,
+      timeout: 30_000,
+      checkpoint: "replayed",
+      scrollback: 30,
+    },
+    { keys: "\x03", settle: 200 },
+    { keys: "\x03", settle: 400, checkpoint: "exited" },
+  ],
+  exits: true,
+  masks: [statusMask],
+})"#;

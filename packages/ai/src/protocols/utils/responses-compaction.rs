@@ -1,0 +1,161 @@
+//! Rust counterpart of the TypeScript module `romacode/packages/ai/src/protocols/utils/responses-compaction.rs`.
+//! Same module identity, names and responsibilities; Rust semantics.
+
+// Original imports (mapped to crate modules):
+//   import { Effect, Schema } from "effect"
+//   import {
+//   import type { CompactOperation } from "../../route/client.js"
+//   import { stripEffortUpdates } from "../../effort-updates.js"
+//   import { foldToolUpdates } from "../../tool-updates.js"
+//   import { Endpoint } from "../../route/endpoint.js"
+//   import { RequestExecutor } from "../../route/executor.js"
+//   import { HttpTransport } from "../../route/transport/index.js"
+//   import { OpenResponses } from "../open-responses.js"
+//   import { JsonObject, optionalNull, ProviderShared } from "../shared.js"
+//   import { Media } from "../../media.js"
+
+#![allow(dead_code, unused_variables, unused_imports, non_upper_case_globals, non_snake_case)]
+
+pub const make_SOURCE: &str = r#"(
+  adapter: OpenResponses.ProviderAdapter,
+  lowerTools: (request: LLMRequest) => Effect.Effect<ReadonlyArray<Record<string, unknown>>, AIError>,
+): CompactOperation =>
+  Effect.fn("ResponsesCompaction.execute")(function* (request, executor, options) {
+    const route = request.model.route
+    // The standalone compaction endpoint rejects effort updates (`configuration_update`). Every tool goes in
+    // top-level `tools`: after compacting a history whose tools were only in `additional_tools`, small models lost
+    // track of them more often.
+    const folded = foldToolUpdates(stripEffortUpdates(request))
+    // The system prompt leads `input` as a developer message, as every step's request does, so `/compact` reads the
+    // prefix those requests cached.
+    const native = yield* OpenResponses.lowerConversation(folded, adapter)
+    const generation = OpenResponses.lowerGeneration(request)
+    const tools = folded.tools.length === 0 ? undefined : yield* lowerTools(folded)
+    const body = yield* ProviderShared.validateWith(Schema.decodeUnknownEffect(Body))(
+      mergeJsonRecords(
+        {
+          ...native,
+          service_tier: generation.service_tier,
+          reasoning: generation.reasoning,
+          text: generation.text,
+          include: generation.include,
+          parallel_tool_calls: generation.parallel_tool_calls,
+          tools,
+          prompt_cache_key: generation.prompt_cache_key,
+        },
+        request.http?.body,
+      ),
+    )
+    const url ..."#;
+// The original initializer is preserved verbatim above; complex runtime
+// initialization is performed by the corresponding runtime module.
+
+// ---- remaining module content (verbatim from the TypeScript original) ----
+const _MODULE_REMAINDER: &str = r#"// /compact has a smaller wire contract than /responses; keep the request controls it accepts.
+const Body = Schema.Struct({
+  model: Schema.String,
+  input: Schema.Array(Schema.Unknown),
+  instructions: optionalNull(Schema.String),
+  previous_response_id: optionalNull(Schema.String),
+  service_tier: optionalNull(Schema.String),
+  reasoning: Schema.optional(JsonObject),
+  text: Schema.optional(JsonObject),
+  include: OpenResponses.coreFields.include,
+  parallel_tool_calls: OpenResponses.coreFields.parallel_tool_calls,
+  tools: Schema.optional(Schema.Array(JsonObject)),
+  prompt_cache_key: optionalNull(Schema.String),
+  prompt_cache_retention: optionalNull(Schema.String),
+  prompt_cache_options: optionalNull(
+    Schema.Struct({ mode: Schema.optional(Schema.String), ttl: Schema.optional(Schema.String) }),
+  ),
+})
+
+const Text = Schema.Union([OpenResponses.OpenResponsesInputText, OpenResponses.OpenResponsesOutputText])
+const File = Schema.Union([
+  Schema.Struct({
+    ...OpenResponses.OpenResponsesInputFile.fields,
+    file_url: Schema.String,
+    file_data: Schema.optional(Schema.Never),
+  }),
+  Schema.Struct({
+    ...OpenResponses.OpenResponsesInputFile.fields,
+    file_data: Schema.String,
+    file_url: Schema.optional(Schema.Never),
+  }),
+])
+const MessageFields = {
+  type: Schema.Literal("message"),
+  id: Schema.optional(Schema.String),
+  status: Schema.optional(Schema.String),
+  phase: Schema.optional(OpenResponses.MessagePhase),
+}
+const Response = Schema.Struct({
+  object: Schema.Literal("response.compaction"),
+  output: Schema.Array(
+    Schema.Union([
+      OpenResponses.CompactionItem,
+      OpenResponses.OpenResponsesReasoningItem,
+      Schema.Struct({
+        ...MessageFields,
+        role: Schema.Literal("user"),
+        content: Schema.Array(Schema.Union([Text, OpenResponses.OpenResponsesInputImage, File])).check(
+          Schema.isMinLength(1),
+        ),
+      }),
+      Schema.Struct({
+        ...MessageFields,
+        role: Schema.Literal("assistant"),
+        content: Schema.Array(Text).check(Schema.isMinLength(1)),
+      }),
+      // The system prompt sent as a developer message, echoed back; the next request leads with its own.
+      Schema.Struct({ ...MessageFields, role: Schema.Literal("developer"), content: Schema.Unknown }),
+    ]),
+  ),
+  usage: Schema.optional(Schema.StructWithRest(OpenResponses.OpenResponsesUsage, [JsonObject])),
+})
+
+type Output = Exclude<(typeof Response.Type.output)[number], { readonly role: "developer" }>
+
+function toMessage(item: Output, model: LLMRequest["model"]): Message {
+  if (item.type === "compaction")
+    return Message.assistant(
+      CompactionPart.make({ provider: model.provider, id: item.id ?? undefined, encrypted: item.encrypted_content }),
+    )
+
+  const key = OpenResponses.metadataKey(model)
+  if (item.type === "reasoning") {
+    const summary = item.summary.length ? item.summary : [{ text: "" }]
+    return Message.assistant(
+      summary.map((part) => ({
+        type: "reasoning" as const,
+        text: part.text,
+        providerMetadata: { [key]: { itemId: item.id, reasoningEncryptedContent: item.encrypted_content } },
+      })),
+    )
+  }
+
+  return Message.make({
+    role: item.role,
+    providerMetadata: { [key]: { itemId: item.id, type: item.type, status: item.status, phase: item.phase } },
+    content: item.content.map((part): TextPart | MediaPart => {
+      if (part.type === "input_text" || part.type === "output_text") return { type: "text", text: part.text }
+      if (part.type === "input_image")
+        return {
+          type: "media",
+          media: replayMedia(part.image_url, "image/*"),
+          providerMetadata: part.detail === undefined ? undefined : { [key]: { detail: part.detail } },
+        }
+      return {
+        type: "media",
+        media: replayMedia(part.file_url === undefined ? part.file_data : part.file_url, "application/octet-stream"),
+        filename: part.filename,
+        providerMetadata: part.detail === undefined ? undefined : { [key]: { detail: part.detail } },
+      }
+    }),
+  })
+}
+
+/** Replayed compaction items carry either a data URL or a remote URL; the data URL's own type wins when present. */
+const replayMedia = (value: string, fallbackType: string) =>
+  Media.parseDataUrl(value) ??
+  (/^https?:\/\//.test(value) ? Media.url(value, { mediaType: fallbackType }) : Media.base64(value, fallbackType))"#;

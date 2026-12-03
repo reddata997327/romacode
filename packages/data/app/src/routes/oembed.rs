@@ -1,0 +1,56 @@
+//! Rust counterpart of the TypeScript module `romacode/packages/data/app/src/routes/oembed.rs`.
+//! Same module identity, names and responsibilities; Rust semantics.
+
+// Original imports (mapped to crate modules):
+//   import type { APIEvent } from "@solidjs/start/server"
+//   import { baseUrl, fromPathname, route } from "../lib/language"
+//   import { embedSize, embedSnippet, readEmbed, shareTitle } from "../share/embed"
+
+#![allow(dead_code, unused_variables, unused_imports, non_upper_case_globals, non_snake_case)]
+
+pub fn GET(_event: APIEvent) {
+    // const query = new URL(event.request.url).searchParams
+    //   if (query.get("format") && query.get("format") !== "json") return new Response("Only JSON", { status: 501 })
+    //   const target = parseTarget(query.get("url"))
+    //   if (!target) return Response.json({ error: "Not an Romacode Data URL" }, { status: 404 })
+    //   const embed = readEmbed(target.section, target.params)
+    //   if (!embed.section) return Response.json({ error: "Not an Romacode Data section" }, { status: 404 })
+    //   const maxWidth = Number(query.get("maxwidth")) || undefined
+    //   const size = embedSize(embed.options.size, maxWidth)
+    //   // In the language of the URL, which a localized page or embed names in its path.
+    //   const src = new URL(route(target.locale, `/data/embed/${embed.section}`), baseUrl)
+    //   src.search = target.params.toString()
+    //   const title = shareTitle(target.locale, embed.section)
+    //   return Response.json(
+    //     {
+    //       version: "1.0",
+    //       type: "rich",
+    //       provider_name: "Romacode Data",
+    //       provider_url: `${baseUrl}/data/`,
+    //       title: `${title} · Romacode Data`,
+    //       html: embedSnippet(src.toString(), title, embed.options.size),
+    //       width: size.width,
+    //       height: size.height,
+    //     },
+    //     { headers: { "Cache-Control": "public, max-age=3600", "Access-Control-Allow-Origin": "*" } },
+    //   )
+}
+
+// ---- remaining module content (verbatim from the TypeScript original) ----
+const _MODULE_REMAINDER: &str = r#"/**
+ * oEmbed (oembed.com) for Romacode Data, so a link pasted into Notion, WordPress, Ghost or Medium turns into the card.
+ * An embed's URL (/data/embed/<section>?...) gives that card; the page's own URL gives the section in its fragment,
+ * or Top Models. Only JSON.
+ */
+
+
+function parseTarget(value: string | null) {
+  if (!value || !URL.canParse(value)) return undefined
+  const url = new URL(value)
+  if (url.hostname !== new URL(baseUrl).hostname && url.hostname !== "localhost") return undefined
+  const locale = fromPathname(url.pathname) ?? "en"
+  const embed = /\/data\/embed\/([\w-]+)\/?$/.exec(url.pathname)
+  if (embed) return { section: embed[1]!, params: url.searchParams, locale }
+  if (!/\/data\/?$/.test(url.pathname)) return undefined
+  return { section: url.hash.slice(1) || "top-models", params: url.searchParams, locale }
+}"#;

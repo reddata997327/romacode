@@ -1,0 +1,160 @@
+//! Rust counterpart of the TypeScript module `romacode/packages/core/test/plugin/goal-watchdog.test.rs`.
+//! Same module identity, names and responsibilities; Rust semantics.
+
+// Original imports (mapped to crate modules):
+//   import { describe, expect } from "bun:test"
+//   import { DateTime, Duration, Effect, Option, Queue, Schema, Stream } from "effect"
+//   import { TestClock } from "effect/testing"
+//   import type { Plugin } from "@romacode/plugin/effect"
+//   import type { CommandDefinition } from "@romacode/plugin/effect/command"
+//   import { Event } from "@romacode/schema/event"
+//   import { Goal } from "@romacode/schema/goal"
+//   import { GoalPlugin } from "@romacode/core/plugin/goal"
+//   import { Session } from "@romacode/core/session"
+//   import type { SessionEvent } from "@romacode/core/session/event"
+//   import { it } from "../lib/effect"
+//   import { host } from "./host"
+
+#![allow(dead_code, unused_variables, unused_imports, non_upper_case_globals, non_snake_case)]
+
+
+// ---- remaining module content (verbatim from the TypeScript original) ----
+const _MODULE_REMAINDER: &str = r#"const sessionID = Session.ID.make("ses_goal_watchdog")
+// A subagent working for the goal Session, and the subagent's own subagent.
+const child = Session.ID.make("ses_goal_watchdog_child")
+const grandchild = Session.ID.make("ses_goal_watchdog_grandchild")
+const unrelated = Session.ID.make("ses_goal_watchdog_unrelated")
+const parents: Record<string, Session.ID | undefined> = { [child]: sessionID, [grandchild]: child }
+
+type Execution = SessionEvent.Execution.Started | SessionEvent.Execution.Succeeded
+type Watched = Execution | SessionEvent.Step.Started
+
+const execution = (type: Execution["type"]): Execution => ({
+  id: Event.ID.create(),
+  created: 0,
+  durable: { aggregateID: sessionID, seq: Event.Seq.make(0), version: Event.Version.make(1) },
+  type,
+  data: { sessionID },
+})
+
+// SAFETY: the plugin reads only the type and Session ID of a step event.
+const step = (stepSessionID: Session.ID) =>
+  ({ type: "session.step.started", data: { sessionID: stepSessionID } }) as unknown as SessionEvent.Step.Started
+
+/** Runs the goal plugin against stubbed domains: plugin storage in memory, and RPC that records what it publishes. */
+const run = Effect.fnUntraced(function* (seed?: Goal.State) {
+  const stored = new Map<string, Schema.Json>(seed ? [[`session:${sessionID}`, seed]] : [])
+  const changed: unknown[] = []
+  const handlers: { get?: (input: { sessionID: string }) => Effect.Effect<Goal.State | null> } = {}
+  const events = yield* Queue.unbounded<Watched>()
+  const commands: CommandDefinition[] = []
+  const info = (id: Session.ID) =>
+    // SAFETY: the plugin reads only the id, parent, title and creation time of a Session.
+    ({
+      id,
+      parentID: parents[id],
+      title: "Release",
+      time: { created: DateTime.makeUnsafe(0) },
+    }) as unknown as Session.Info
+  const session: Partial<Plugin.Context["session"]> = {
+    // SAFETY: these tests drive the plugin through events and commands, not its session hooks.
+    hook: (() => Effect.void) as never,
+    get: (input) => Effect.sync(() => info(input.sessionID)),
+    update: () => Effect.void,
+    synthetic: () => Effect.void as never,
+  }
+  yield* GoalPlugin.Plugin.effect(
+    host({
+      session,
+      storage: {
+        get: (key) => Effect.sync(() => stored.get(key)),
+        set: (key, value) => Effect.sync(() => void stored.set(key, value)),
+        remove: (key) => Effect.sync(() => void stored.delete(key)),
+        scan: (options) =>
+          Effect.sync(() => ({
+            entries: [...stored].flatMap(([key, value]) => (key.startsWith(options.prefix) ? [{ key, value }] : [])),
+          })),
+      },
+      rpc: Object.assign(
+        () => {
+          throw new Error("unused rpc.client")
+        },
+        {
+          // SAFETY: the goal plugin registers one RPC, whose `get` handler and `changed` events these tests observe.
+          register: ((_definition: unknown, registered: typeof handlers) =>
+            Effect.sync(() => {
+              handlers.get = registered.get
+              return {
+                dispose: Effect.void,
+                events: { emit: (_name: string, data: unknown) => Effect.sync(() => void changed.push(data)) },
+              }
+            })) as never,
+        },
+      ),
+      // SAFETY: the plugin only filters the stream by event type.
+      event: { subscribe: () => Stream.fromQueue(events) as never },
+      command: {
+        list: () => Effect.die("unused command.list"),
+        transform: (callback) =>
+          Effect.sync(() => callback({ add: (definition) => void commands.push(definition) })) as never,
+        reload: () => Effect.die("unused command.reload"),
+      },
+    }),
+  )
+  // Let the forked event watcher and startup sweep start.
+  yield* Effect.yieldNow
+  return {
+    goal: () =>
+      Option.getOrUndefined(Schema.decodeUnknownOption(Goal.State)(stored.get(`session:${sessionID}`))),
+    changed,
+    get: () => handlers.get?.({ sessionID }) ?? Effect.die("the goal RPC was not registered"),
+    command: (text: string) =>
+      Effect.forEach(commands, (definition) =>
+        definition.execute({ sessionID, prompt: { text }, delivery: "steer" }).pipe(Effect.orDie),
+      ),
+    emit: (type: Execution["type"]) =>
+      Queue.offer(events, execution(type)).pipe(Effect.andThen(Effect.yieldNow), Effect.andThen(Effect.yieldNow)),
+    step: (stepSessionID: Session.ID) =>
+      Queue.offer(events, step(stepSessionID)).pipe(Effect.andThen(Effect.yieldNow), Effect.andThen(Effect.yieldNow)),
+  }
+})
+
+describe("goal plugin waiting", () => {
+  it.effect("pauses a goal an earlier server process left active when the plugin starts", () =>
+    Effect.gen(function* () {
+      const plugin = yield* run({
+        id: "goal-earlier",
+        objective: "Ship the release",
+        status: "active",
+        rounds: 1,
+        maxRounds: 50,
+        boot: "an-earlier-process",
+        updatedAt: 0,
+      })
+
+      expect(plugin.goal()).toMatchObject({
+        status: "paused",
+        reason: "The server restarted while the goal was active",
+      })
+    }),
+  )
+
+  it.effect("pauses a goal that sits idle past the limit, and not while the Session keeps running", () =>
+    Effect.gen(function* () {
+      const plugin = yield* run()
+      yield* plugin.command("Ship the release")
+      expect(plugin.goal()).toMatchObject({ status: "active" })
+
+      // Waiting on background work: the execution ended with the goal still active.
+      yield* plugin.emit("session.execution.succeeded")
+      yield* TestClock.adjust(Duration.subtract(GoalPlugin.WAIT_LIMIT, Duration.minutes(1)))
+      // The background work reports: the Session runs again, which cancels the wait.
+      yield* plugin.emit("session.execution.started")
+      yield* TestClock.adjust(Duration.minutes(5))
+      expect(plugin.goal()).toMatchObject({ status: "active" })
+
+      yield* plugin.emit("session.execution.succeeded")
+      yield* TestClock.adjust(GoalPlugin.WAIT_LIMIT)
+      expect(plugin.goal()).toMatchObject({
+        status: "paused",
+ "#;

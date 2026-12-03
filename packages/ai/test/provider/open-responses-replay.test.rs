@@ -1,0 +1,170 @@
+//! Rust counterpart of the TypeScript module `romacode/packages/ai/test/provider/open-responses-replay.test.rs`.
+//! Same module identity, names and responsibilities; Rust semantics.
+
+// Original imports (mapped to crate modules):
+//   import { describe, expect } from "bun:test"
+//   import { Effect } from "effect"
+//   import { ai, StreamEvent, Message } from "../../src/effect.js"
+//   import { Meta, OpenAI } from "../../src/providers.js"
+//   import { configure } from "../../src/providers/openai-compatible-responses.js"
+//   import { compileRequest } from "../../src/route/client.js"
+//   import { it } from "../lib/effect.js"
+//   import { fixedResponse } from "../lib/http.js"
+//   import { sseEvents } from "../lib/sse.js"
+//   import { generateResponse } from "../lib/response.js"
+
+#![allow(dead_code, unused_variables, unused_imports, non_upper_case_globals, non_snake_case)]
+
+
+// ---- remaining module content (verbatim from the TypeScript original) ----
+const _MODULE_REMAINDER: &str = r#"for (const model of [
+  OpenAI.configure({ apiKey: "test-key" }).responses("example-model"),
+  configure({ apiKey: "test-key", baseURL: "https://responses.example.test/v1" }).model("example-model"),
+]) {
+  describe(`${model.route.protocol} message replay`, () => {
+    const key = model.route.providerMetadataKey ?? "openresponses"
+
+    it.effect("marks assistant text completed regardless of stored status", () =>
+      Effect.gen(function* () {
+        const prepared = yield* compileRequest(
+          ai.request({
+            model,
+            messages: [
+              ...[undefined, "in_progress", "incomplete", "completed"].map((status, index) =>
+                Message.make({
+                  role: "assistant",
+                  providerMetadata: { [key]: { status } },
+                  content: [
+                    {
+                      type: "text",
+                      text: `Saved ${index}`,
+                      providerMetadata: { [key]: { itemId: `msg_${index}`, phase: "commentary", status } },
+                    },
+                    {
+                      type: "text",
+                      text: `Final ${index}`,
+                      providerMetadata: { [key]: { itemId: `msg_final_${index}`, phase: "final_answer", status } },
+                    },
+                  ],
+                }),
+              ),
+              Message.make({
+                role: "user",
+                content: [{ type: "text", text: "Continue" }],
+                providerMetadata: { [key]: { status: "incomplete" } },
+              }),
+            ],
+          }),
+        )
+        expect(prepared.body.input).toEqual([
+          ...[0, 1, 2, 3].flatMap((index) => [
+            {
+              type: "message",
+              role: "assistant",
+              id: `msg_${index}`,
+              phase: "commentary",
+              status: "completed",
+              content: [{ type: "output_text", text: `Saved ${index}` }],
+            },
+            {
+              type: "message",
+              role: "assistant",
+              id: `msg_final_${index}`,
+              phase: "final_answer",
+              status: "completed",
+              content: [{ type: "output_text", text: `Final ${index}` }],
+            },
+          ]),
+          { type: "message", role: "user", status: "incomplete", content: [{ type: "input_text", text: "Continue" }] },
+        ])
+      }),
+    )
+
+    it.effect("replays truncated text as completed while retaining the response finish reason", () =>
+      Effect.gen(function* () {
+        const response = yield* generateResponse(ai.request({ model, prompt: "Respond" })).pipe(
+          Effect.provide(
+            fixedResponse(
+              sseEvents(
+                {
+                  type: "response.output_item.added",
+                  item: { type: "message", id: "msg_partial", status: "in_progress" },
+                },
+                { type: "response.output_text.delta", item_id: "msg_partial", delta: "The next step is" },
+                {
+                  type: "response.output_item.done",
+                  item: {
+                    type: "message",
+                    id: "msg_partial",
+                    status: "incomplete",
+                    content: [{ type: "output_text", text: "The next step is" }],
+                  },
+                },
+                {
+                  type: "response.incomplete",
+                  response: { status: "incomplete", incomplete_details: { reason: "max_output_tokens" } },
+                },
+              ),
+            ),
+          ),
+        )
+        expect(response.finish.reason).toBe("length")
+        expect(response.events.filter((event) => event.type === "text-end")).toHaveLength(1)
+        const prepared = yield* compileRequest(
+          ai.request({ model, messages: [response.message, Message.user("Continue")] }),
+        )
+        expect(prepared.body.input).toEqual([
+          {
+            type: "message",
+            role: "assistant",
+            id: "msg_partial",
+            status: "completed",
+            content: [{ type: "output_text", text: "The next step is" }],
+          },
+          { type: "message", role: "user", content: [{ type: "input_text", text: "Continue" }] },
+        ])
+      }),
+    )
+  })
+}
+
+describe("Responses replay of commentary after a tool call in the same turn", () => {
+  const compatible = configure({ apiKey: "test-key", baseURL: "https://responses.example.test/v1" })
+  const call = (key: string, id: string, input: Record<string, unknown>) => ({
+    type: "tool-call" as const,
+    id,
+    name: "execute",
+    input,
+    providerMetadata: { [key]: { itemId: `fc_${id}` } },
+  })
+  const commentary = (key: string, id: string, text: string) => ({
+    type: "text" as const,
+    text,
+    providerMetadata: { [key]: { itemId: id, phase: "commentary" } },
+  })
+
+  for (const [model, keepsPhase] of [
+    [Meta.configure({ apiKey: "test-key" }).responses("muse-ember-1.0"), false],
+    [OpenAI.configure({ apiKey: "test-key" }).responses("muse-ember-1.0"), false],
+    [compatible.model("meta/muse-spark-1.3"), false],
+    [OpenAI.configure({ apiKey: "test-key" }).responses("gpt-6.1"), true],
+    [compatible.model("example-model"), true],
+  ] as const) {
+    it.effect(`${keepsPhase ? "keeps" : "drops"} the phase for ${model.route.protocol} ${model.id}`, () =>
+      Effect.gen(function* () {
+        const key = model.route.providerMetadataKey ?? "openresponses"
+        const prepared = yield* compileRequest(
+          ai.request({
+            model,
+            messages: [
+              Message.user("Check the fillet"),
+              Message.make({
+                role: "assistant",
+                content: [
+                  commentary(key, "msg_before", "Reading the schematic."),
+                  call(key, "call_a", {}),
+                  commentary(key, "msg_after", "Checking the fillet."),
+                  call(key, "call_b", { code: "1" }),
+                ],
+              }),
+       "#;

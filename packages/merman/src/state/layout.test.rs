@@ -1,0 +1,185 @@
+//! Rust counterpart of the TypeScript module `romacode/packages/merman/src/state/layout.test.rs`.
+//! Same module identity, names and responsibilities; Rust semantics.
+
+// Original imports (mapped to crate modules):
+//   import { describe, expect, test } from "bun:test"
+//   import { spatialPathClaim } from "../core/spatial.js"
+//   import { diagramTextWidth } from "../core/text.js"
+//   import type { StateDiagram } from "./types.js"
+//   import { createStateDiagramLayout, expandCompositeBoundsForInternalTransitions } from "./layout.js"
+//   import { stateDiagramNoteConnector } from "./note.js"
+//   import { parseMermaidStateDiagram } from "./parser.js"
+//   import { createStateTransitionRenderPlans } from "./routing.js"
+//   import { prepareVisibleStateDiagram } from "./visible-model.js"
+
+#![allow(dead_code, unused_variables, unused_imports, non_upper_case_globals, non_snake_case)]
+
+
+// ---- remaining module content (verbatim from the TypeScript original) ----
+const _MODULE_REMAINDER: &str = r#"describe("StateDiagramLayout", () => {
+  test("lays out horizontal main-path states before branch states", () => {
+    const diagram: StateDiagram = {
+      direction: "LR",
+      states: [
+        { id: "A", label: "A", kind: "state" },
+        { id: "B", label: "B", kind: "state" },
+        { id: "C", label: "C", kind: "state" },
+      ],
+      transitions: [
+        { from: "A", to: "B", label: "main" },
+        { from: "A", to: "C", label: "branch" },
+      ],
+      composites: [],
+      notes: [],
+    }
+
+    const layout = createStateDiagramLayout(diagram, { minStateGap: 5 })
+    const a = layout.bounds.get("A")!
+    const b = layout.bounds.get("B")!
+    const c = layout.bounds.get("C")!
+
+    expect(a.left).toBeLessThan(b.left)
+    expect(c.top).toBeGreaterThan(a.top)
+  })
+
+  test("aligns a reconverging side branch under the parallel main-path stage", () => {
+    const diagram: StateDiagram = {
+      direction: "LR",
+      states: ["Fork", "Upper", "Lower", "Join"].map((id) => ({ id, label: id, kind: "state" })),
+      transitions: [
+        { from: "Fork", to: "Upper", label: "upper" },
+        { from: "Fork", to: "Lower", label: "lower" },
+        { from: "Upper", to: "Join", label: "join" },
+        { from: "Lower", to: "Join", label: "join" },
+      ],
+      composites: [],
+      notes: [],
+    }
+
+    const layout = createStateDiagramLayout(diagram, { minStateGap: 5 })
+    const upper = layout.bounds.get("Upper")!
+    const lower = layout.bounds.get("Lower")!
+
+    expect(lower.centerX).toBe(upper.centerX)
+    expect(lower.top).toBeGreaterThan(upper.top)
+  })
+
+  test("places note bounds outside their target state", () => {
+    const diagram: StateDiagram = {
+      direction: "LR",
+      states: [
+        { id: "A", label: "A", kind: "state" },
+        { id: "B", label: "B", kind: "state" },
+      ],
+      transitions: [{ from: "A", to: "B", label: "next" }],
+      composites: [],
+      notes: [{ target: "A", position: "right", lines: ["note"] }],
+    }
+
+    const layout = createStateDiagramLayout(diagram, { minStateGap: 5 })
+    const target = layout.bounds.get("A")!
+    const note = layout.noteBounds[0]!
+
+    expect(note.left).toBeGreaterThanOrEqual(target.left + target.width)
+    expect(note.lines).toEqual(["note"])
+  })
+
+  test("widens only the horizontal gap that carries a long label", () => {
+    const diagram: StateDiagram = {
+      direction: "LR",
+      states: [
+        { id: "A", label: "A", kind: "state" },
+        { id: "B", label: "B", kind: "state" },
+        { id: "C", label: "C", kind: "state" },
+      ],
+      transitions: [
+        { from: "A", to: "B", label: "a transition label requiring substantially more room" },
+        { from: "B", to: "C", label: "ok" },
+      ],
+      composites: [],
+      notes: [],
+    }
+
+    const layout = createStateDiagramLayout(diagram, { minStateGap: 5 })
+    const a = layout.bounds.get("A")!
+    const b = layout.bounds.get("B")!
+    const c = layout.bounds.get("C")!
+    const longGap = b.left - (a.left + a.width)
+    const shortGap = c.left - (b.left + b.width)
+
+    expect(longGap).toBeGreaterThan(shortGap)
+  })
+
+  test("reserves notes and connectors from final transition geometry", () => {
+    const diagram = prepareVisibleStateDiagram(
+      parseMermaidStateDiagram(`stateDiagram-v2
+  direction LR
+  A --> B: advance
+  B --> C: continue
+  note right of B: first note
+  note right of B: second note
+  note left of C: left note`),
+    )
+    const layout = createStateDiagramLayout(diagram, { minStateGap: 5 })
+    const plans = createStateTransitionRenderPlans(diagram, layout.bounds, 30, { noteBounds: layout.noteBounds })
+    const occupiedByNote = layout.noteBounds.map((noteBound) => {
+      const target = layout.bounds.get(noteBound.note.target)!
+      const connector = spatialPathClaim(
+        `connector:${noteBound.id}`,
+        `connector:${noteBound.id}`,
+        "boundary",
+        stateDiagramNoteConnector(noteBound, target).points,
+      )
+      return new Set([
+        ...Array.from({ length: noteBound.height }, (_, dy) =>
+          Array.from({ length: noteBound.width }, (_, dx) => `${noteBound.left + dx}:${noteBound.top + dy}`),
+        ).flat(),
+        ...connector.spans.flatMap((span) =>
+          Array.from({ length: span.toX - span.fromX + 1 }, (_, dx) => `${span.fromX + dx}:${span.y}`),
+        ),
+      ])
+    })
+
+    for (const [index, occupied] of occupiedByNote.entries()) {
+      for (const other of occupiedByNote.slice(index + 1)) {
+        expect([...occupied].some((cell) => other.has(cell))).toBe(false)
+      }
+    }
+    const noteCells = new Set(occupiedByNote.flatMap((occupied) => [...occupied]))
+    for (const plan of plans) {
+      expect(plan.path.some(([x, y]) => noteCells.has(`${x}:${y}`))).toBe(false)
+      if (!plan.label) continue
+      const width = Math.max(...plan.label.lines.map(diagramTextWidth))
+      expect(
+        plan.label.lines.some((_, dy) =>
+          Array.from({ length: width }, (_, dx) => `${plan.label!.x + dx}:${plan.label!.y + dy}`).some((cell) =>
+            noteCells.has(cell),
+          ),
+        ),
+      ).toBe(false)
+    }
+  })
+
+  test("finalizes nested composite bounds after transition-aware note placement", () => {
+    const diagram = prepareVisibleStateDiagram(
+      parseMermaidStateDiagram(`stateDiagram-v2
+  direction LR
+  state Outer {
+    state Inner {
+      A --> B: internal route
+      note right of B: nested note
+    }
+  }
+  Outer --> Done: leave composite`),
+    )
+    const layout = createStateDiagramLayout(diagram, { minStateGap: 5 })
+    const note = layout.noteBounds[0]!
+    const inner = layout.compositeBounds.get("Inner")!
+    const outer = layout.compositeBounds.get("Outer")!
+    const done = layout.bounds.get("Done")!
+
+    for (const composite of [inner, outer]) {
+      expect(note.left).toBeGreaterThan(composite.left)
+      expect(note.top).toBeGreaterThan(composite.top)
+      expect(note.left + note.width).toBeLessThan(composite.left + composite.width)
+   "#;

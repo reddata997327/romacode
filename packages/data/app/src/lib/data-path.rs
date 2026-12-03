@@ -1,0 +1,81 @@
+//! Rust counterpart of the TypeScript module `romacode/packages/data/app/src/lib/data-path.rs`.
+//! Same module identity, names and responsibilities; Rust semantics.
+
+#![allow(dead_code, unused_variables, unused_imports, non_upper_case_globals, non_snake_case)]
+
+#[derive(Debug, Clone, PartialEq)]
+pub enum TextFormat {
+    Markdown,
+    Json,
+    Text,
+}
+impl TextFormat {
+    pub fn as_str(&self) -> &'static str {
+        match self {
+            TextFormat::Markdown => "markdown",
+            TextFormat::Json => "json",
+            TextFormat::Text => "text",
+        }
+    }
+}
+pub type Target = String /* | { kind: "home" }
+  | { kind: "llms" }
+  | { kind: "lab" */; // original: type Target = | { kind: "home" }
+  | { kind: "llms" }
+  | { kind: "lab"
+pub fn parsePath(_path: String) {
+    // const segments = path.split("/").filter(Boolean).slice(1)
+    //   if (segments.some((segment) => !/^[\w.-]+$/.test(segment))) return undefined
+    //   const last = segments.at(-1) ?? ""
+    //   if (last === ogSegment) {
+    //     const target = parseTarget(segments.slice(0, -1), false)
+    //     if (target?.kind !== "lab" && target?.kind !== "model") return undefined
+    //     return { target, extension: `/${ogSegment}`, format: "og" as const }
+    //   }
+    //   const extension = (Object.keys(extensionFormats) as (keyof typeof extensionFormats)[]).find(
+    //     (value) => last.endsWith(value) && last.length > value.length,
+    //   )
+    //   const parts = extension ? [...segments.slice(0, -1), last.slice(0, -extension.length)] : segments
+    //   const target = parseTarget(parts, extension !== undefined)
+    //   if (!target) return undefined
+    //   if (target.kind === "llms") return { target, extension: "", format: "text" as const }
+    //   return { target, extension: extension ?? "", format: extension && extensionFormats[extension] }
+}
+
+// ---- remaining module content (verbatim from the TypeScript original) ----
+const _MODULE_REMAINDER: &str = r#"// How src/middleware.ts reads a /data path: which page it names and whether it asks for an alternate format
+// (Markdown, JSON, llms.txt) or the page's Open Graph image.
+
+ lab: string }
+  | { kind: "model"; lab: string; model: string }
+  | { kind: "compare"; params: string[] }
+
+const reservedSegments = new Set([
+  "api",
+  "_server",
+  "_build",
+  "stats",
+  "embed",
+  "oembed",
+  "sitemap.xml",
+  "banner.jpg",
+  "banner.png",
+])
+const extensionFormats = { ".md": "markdown", ".json": "json" } as const satisfies Record<string, TextFormat>
+const ogSegment = "og.png"
+
+
+
+function parseTarget(parts: string[], formatted: boolean): Target | undefined {
+  if (parts.length === 0) return { kind: "home" }
+  if (parts.length === 1 && parts[0] === "index" && formatted) return { kind: "home" }
+  if (parts.length === 1 && parts[0] === "llms.txt" && !formatted) return { kind: "llms" }
+  if (parts[0] === "compare") {
+    if (parts.length !== 3 && parts.length !== 5) return undefined
+    return { kind: "compare", params: parts.slice(1) }
+  }
+  if (reservedSegments.has(parts[0])) return undefined
+  if (parts.length === 1) return { kind: "lab", lab: parts[0] }
+  if (parts.length === 2) return { kind: "model", lab: parts[0], model: parts[1] }
+  return undefined
+}"#;

@@ -1,0 +1,26 @@
+//! Rust counterpart of the TypeScript module `romacode/packages/ai/test/provider/speech-recording.rs`.
+//! Same module identity, names and responsibilities; Rust semantics.
+
+// Original imports (mapped to crate modules):
+//   import { expect } from "bun:test"
+//   import { Effect, Stream } from "effect"
+//   import { SpeechEvent } from "../../src/experimental.js"
+
+#![allow(dead_code, unused_variables, unused_imports, non_upper_case_globals, non_snake_case)]
+
+pub const TEXT: &str = "Hello from Romacode.";
+pub const collectSpeech_SOURCE: &str = r#"<E, R>(stream: Stream.Stream<SpeechEvent, E, R>) =>
+  Effect.gen(function* () {
+    const events = Array.from(yield* Stream.runCollect(stream))
+    const finish = events.at(-1)
+    const deltas = events.filter((event) => event.type === "audio-delta")
+    expect(deltas.length).toBeGreaterThan(0)
+    expect(events.filter((event) => event.type === "finish")).toHaveLength(1)
+    if (!finish || finish.type !== "finish") throw new Error("Expected the speech stream to end with finish")
+    const audio = yield* finish.audio.bytes()
+    expect(audio.length).toBeGreaterThan(0)
+    expect(audio.length).toBe(deltas.reduce((total, event) => total + event.chunk.length, 0))
+    return { events, finish }
+  })"#;
+// The original initializer is preserved verbatim above; complex runtime
+// initialization is performed by the corresponding runtime module.

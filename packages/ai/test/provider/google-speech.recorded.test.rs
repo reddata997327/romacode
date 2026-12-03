@@ -1,0 +1,53 @@
+//! Rust counterpart of the TypeScript module `romacode/packages/ai/test/provider/google-speech.recorded.test.rs`.
+//! Same module identity, names and responsibilities; Rust semantics.
+
+// Original imports (mapped to crate modules):
+//   import { describe, expect } from "bun:test"
+//   import { Effect } from "effect"
+//   import { Speech } from "../../src/experimental.js"
+//   import { Google } from "../../src/providers.js"
+//   import { recordedTests } from "../recorded-test.js"
+//   import { TEXT, collectSpeech } from "./speech-recording.js"
+
+#![allow(dead_code, unused_variables, unused_imports, non_upper_case_globals, non_snake_case)]
+
+
+// ---- remaining module content (verbatim from the TypeScript original) ----
+const _MODULE_REMAINDER: &str = r#"const google = Google.configure({ apiKey: process.env.GOOGLE_GENERATIVE_AI_API_KEY ?? "fixture" })
+
+const recorded = recordedTests({
+  prefix: "google-speech",
+  provider: "google",
+  protocol: "google-speech",
+  requires: ["GOOGLE_GENERATIVE_AI_API_KEY"],
+})
+
+describe("Google Speech recorded", () => {
+  recorded.effect("generates speech", () =>
+    Effect.gen(function* () {
+      const response = yield* Speech.generate({
+        model: google.speech("gemini-2.5-flash-preview-tts"),
+        text: `Say: ${TEXT}`,
+        voice: "Kore",
+      })
+
+      expect(response.audio.mediaType).toMatch(/^audio\/l16/i)
+      expect(response.audio.info).toMatchObject({ encoding: "pcm_s16le", sampleRate: 24000, channels: 1 })
+      expect((yield* response.audio.bytes()).length).toBeGreaterThan(0)
+      expect(response.usage?.type).toBe("tokens")
+    }),
+  )
+
+  // Only Gemini 3.1 TTS and later support `streamGenerateContent`.
+  recorded.effect("streams speech", () =>
+    Effect.gen(function* () {
+      const { finish } = yield* collectSpeech(
+        Speech.stream({ model: google.speech("gemini-3.1-flash-tts-preview"), text: `Say: ${TEXT}`, voice: "Kore" }),
+      )
+
+      expect(finish.audio.mediaType).toMatch(/^audio\/l16/i)
+      expect(finish.audio.info).toMatchObject({ encoding: "pcm_s16le", sampleRate: 24000, channels: 1 })
+      expect(finish.usage?.type).toBe("tokens")
+    }),
+  )
+})"#;

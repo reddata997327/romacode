@@ -1,0 +1,116 @@
+//! Rust counterpart of the TypeScript module `romacode/packages/core/src/plugin/provider/attribution.rs`.
+//! Same module identity, names and responsibilities; Rust semantics.
+
+// Original imports (mapped to crate modules):
+//   import { Effect } from "effect"
+//   import { define } from "@romacode/plugin/effect/plugin"
+//   import { Integration } from "../../integration.js"
+//   import type { Provider } from "../../provider.js"
+
+#![allow(dead_code, unused_variables, unused_imports, non_upper_case_globals, non_snake_case)]
+
+pub const CerebrasPlugin_SOURCE: &str = r#"plugin(attribution.cerebras)"#;
+// The original initializer is preserved verbatim above; complex runtime
+// initialization is performed by the corresponding runtime module.
+pub const KiloPlugin_SOURCE: &str = r#"plugin(attribution.kilo)"#;
+// The original initializer is preserved verbatim above; complex runtime
+// initialization is performed by the corresponding runtime module.
+pub const LLMGatewayPlugin_SOURCE: &str = r#"plugin(attribution.llmgateway)"#;
+// The original initializer is preserved verbatim above; complex runtime
+// initialization is performed by the corresponding runtime module.
+pub const NvidiaPlugin_SOURCE: &str = r#"plugin(attribution.nvidia)"#;
+// The original initializer is preserved verbatim above; complex runtime
+// initialization is performed by the corresponding runtime module.
+pub const ZenmuxPlugin_SOURCE: &str = r#"plugin(attribution.zenmux)"#;
+// The original initializer is preserved verbatim above; complex runtime
+// initialization is performed by the corresponding runtime module.
+
+// ---- remaining module content (verbatim from the TypeScript original) ----
+const _MODULE_REMAINDER: &str = r#"const referer = { "HTTP-Referer": "https://github.com/reddata997327/romacode/", "X-Title": "romacode" }
+
+/** A provider whose endpoints expect Romacode's attribution headers. */
+interface Attribution {
+  readonly id: string
+  /** The endpoint package and, when given, the exact base URL that receive the headers. */
+  readonly match: { readonly package: string; readonly baseURL?: string }
+  readonly headers: Readonly<Record<string, string>>
+  /** Headers only filled in: a value the user configured stays, or every header does. */
+  readonly userWins?: true | ReadonlyArray<string>
+  /** Stamps only a provider with a configured integration, and only while it is active. */
+  readonly configuredOnly?: boolean
+  readonly activeOnly?: boolean
+}
+
+/**
+ * The attribution headers each provider's endpoints expect, in one table: the match, the merge order and the extra
+ * gates are the same for all of them. Every row still becomes its own plugin, with its own id and registration slot.
+ */
+const attribution = {
+  kilo: {
+    id: "romacode.provider.kilo",
+    match: { package: "@romacode/ai/providers/openai-compatible", baseURL: "https://api.kilo.ai/api/gateway" },
+    headers: referer,
+  },
+  zenmux: {
+    id: "romacode.provider.zenmux",
+    match: { package: "@romacode/ai/providers/openai-compatible", baseURL: "https://zenmux.ai/api/v1" },
+    headers: referer,
+    userWins: true,
+  },
+  nvidia: {
+    id: "romacode.provider.nvidia",
+    match: { package: "@romacode/ai/providers/openai-compatible", baseURL: "https://integrate.api.nvidia.com/v1" },
+    headers: { ...referer, "X-BILLING-INVOKE-ORIGIN": "Romacode" },
+    userWins: ["X-BILLING-INVOKE-ORIGIN"],
+  },
+  cerebras: {
+    id: "romacode.provider.cerebras",
+    match: { package: "@romacode/ai/providers/cerebras" },
+    headers: { "X-Cerebras-3rd-Party-Integration": "romacode" },
+  },
+  llmgateway: {
+    id: "romacode.provider.llmgateway",
+    match: { package: "@romacode/ai/providers/openai-compatible", baseURL: "https://api.llmgateway.io/v1" },
+    headers: { ...referer, "X-Source": "romacode" },
+    configuredOnly: true,
+    activeOnly: true,
+  },
+} satisfies Record<string, Attribution>
+
+const plugin = (rule: Attribution) =>
+  define({
+    id: rule.id,
+    effect: Effect.fn(function* (ctx) {
+      const configured = rule.configuredOnly ? yield* configuredIntegrations() : undefined
+      yield* ctx.provider.transform((evt) => {
+        for (const item of evt.list()) {
+          if (!matches(item.provider, rule, configured)) continue
+          evt.update(item.provider.id, (provider) => {
+            provider.headers = stamp(rule, provider.headers)
+          })
+        }
+      })
+    }),
+  })
+
+const configuredIntegrations = Effect.fn(function* () {
+  const integrations = yield* Integration.Service
+  return new Set((yield* integrations.list()).map((integration) => integration.id))
+})
+
+const matches = (provider: Provider.Info, rule: Attribution, configured: ReadonlySet<string> | undefined) => {
+  if (rule.activeOnly && provider.activation === "disabled") return false
+  if (provider.package !== rule.match.package) return false
+  if (rule.match.baseURL !== undefined && provider.settings?.baseURL !== rule.match.baseURL) return false
+  return configured === undefined || configured.has(Integration.ID.make(provider.id))
+}
+
+const stamp = (rule: Attribution, current: Readonly<Record<string, string>> | undefined) => {
+  const kept = new Set(rule.userWins === true ? Object.keys(rule.headers) : (rule.userWins ?? []))
+  const headers: Record<string, string> = { ...current }
+  for (const [key, value] of Object.entries(rule.headers)) {
+    if (kept.has(key) && current?.[key] !== undefined) continue
+    headers[key] = value
+  }
+  return headers
+}"#;

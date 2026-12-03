@@ -1,0 +1,34 @@
+//! Rust counterpart of the TypeScript module `romacode/packages/cli-rs/parity/scenarios/P.0b/foreground-title.pty.rs`.
+//! Same module identity, names and responsibilities; Rust semantics.
+
+// Original imports (mapped to crate modules):
+//   import { definePty } from "../../pty/run"
+//   import { home, install, leave, run } from "./fixture"
+
+#![allow(dead_code, unused_variables, unused_imports, non_upper_case_globals, non_snake_case)]
+
+
+// ---- remaining module content (verbatim from the TypeScript original) ----
+const _MODULE_REMAINDER: &str = r#"// The title after a program in the foreground: suspending the terminal clears it, and the
+// TUI sends its last title again once it is back, also one a plugin set. Rust only.
+
+
+export default definePty({
+  args: [],
+  cols: 100,
+  rows: 30,
+  server: { fallback: "tui" },
+  setup: (root) => install(root),
+  steps: [
+    ...home,
+    { keys: "/p0btitle", until: { screen: "Set the title" }, settle: 300 },
+    { keys: "\r", until: { osc: "p0b title" }, settle: 300 },
+    ...run("printf '\\033]0;child title\\007'; sleep 1", 1),
+    // The reply sets its own title after: the TUI's title came back before it.
+    { until: { osc: "child title", oscCount: ["p0b title", 2] }, settle: 300 },
+    ...leave,
+  ],
+  osc: ["title"],
+  exits: true,
+  rsOnly: true,
+})"#;

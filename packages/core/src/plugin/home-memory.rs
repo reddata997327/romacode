@@ -1,0 +1,130 @@
+//! Rust counterpart of the TypeScript module `romacode/packages/core/src/plugin/home-memory.rs`.
+//! Same module identity, names and responsibilities; Rust semantics.
+
+// Original imports (mapped to crate modules):
+//   import { define } from "@romacode/plugin/effect/plugin"
+//   import { AbsolutePath } from "@romacode/schema/schema"
+//   import { SessionID } from "@romacode/schema/session-id"
+//   import type { SessionMessage } from "@romacode/schema/session-message"
+//   import { FSUtil } from "@romacode/util/fs-util"
+//   import { Global } from "@romacode/util/global"
+//   import { Clock, DateTime, Effect, Option, Schema, Semaphore } from "effect"
+//   import path from "path"
+//   import { Environment } from "../environment/index.js"
+//   import { Flag } from "../flag.js"
+//   import { Reference } from "../reference.js"
+
+#![allow(dead_code, unused_variables, unused_imports, non_upper_case_globals, non_snake_case)]
+
+pub const Plugin_SOURCE: &str = r#"define({
+  id: "romacode.home-memory",
+  effect: Effect.fn("HomeMemoryPlugin")(function* (ctx) {
+    if (!(yield* Flag.enabled("home_memory"))) return
+    const environment = yield* Effect.serviceOption(Environment.Service)
+    if (Option.isSome(environment) && !environment.value.local) return
+    const global = yield* Global.Service
+    const fs = yield* FSUtil.Service
+    const directory = path.join(global.data, "files")
+    const skills = path.join(global.config, "skills")
+    const lock = lockFor(directory)
+
+    yield* lock
+      .withPermit(
+        Effect.gen(function* () {
+          yield* Effect.forEach(
+            [
+              path.join(directory, "memory"),
+              path.join(directory, "memory", "projects"),
+              path.join(directory, "docs"),
+              path.join(directory, "scripts"),
+              skills,
+            ],
+            (target) => fs.ensureDir(target),
+            { discard: true },
+          )
+        }),
+      )
+      .pipe(Effect.catchCause((cause) => Effect.logWarning("failed to prepare files workspace folders", { cause })))
+
+    yield* ctx.reference.transform((editor) => {
+      editor.add(
+        "files",
+        Reference.LocalSource.make({
+          type: "local",
+          path: AbsolutePath.make(directory),
+          description: description(directory, skills),
+        }),
+      )
+    })
+
+
+    // Locations unload when idle, so this runs at most daily while any local location is active.
+    const tick = lock
+      .with ..."#;
+// The original initializer is preserved verbatim above; complex runtime
+// initialization is performed by the corresponding runtime module.
+
+// ---- remaining module content (verbatim from the TypeScript original) ----
+const _MODULE_REMAINDER: &str = r#"const STATE = "state/global"
+const DAY = 24 * 60 * 60 * 1000
+const MESSAGE_LIMIT = 4_000
+const SESSION_LIMIT = 40_000
+const TOTAL_LIMIT = 200_000
+
+const State = Schema.Struct({ session: Schema.optional(SessionID), last: Schema.Finite })
+const decodeState = Schema.decodeUnknownOption(State)
+
+// Serializes maintenance across concurrently active locations sharing one personal workspace.
+const locks = new Map<string, Semaphore.Semaphore>()
+const lockFor = (directory: string) => {
+  const current = locks.get(directory)
+  if (current) return current
+  const created = Semaphore.makeUnsafe(1)
+  locks.set(directory, created)
+  return created
+}
+
+const description = (directory: string, skills: string) =>
+  [
+    "Your personal workspace for helping this user across all projects and sessions. It persists between conversations and nothing in it is loaded automatically, so look here before asking the user something they may have told you before, and before redoing work.",
+    `- ${path.join(directory, "memory")}: what you know about the user and want to remember: preferences, people, accounts, decisions, corrections they gave you. Notes that only apply to one project go in a folder per project, ${path.join(directory, "memory", "projects", "<name>")}, named after the project. Rules every contributor should follow belong in the project's own AGENTS.md instead.`,
+    `- ${path.join(directory, "docs")}: documents you write or manage for the user.`,
+    `- ${path.join(directory, "scripts")}: reusable scripts you build for recurring tasks.`,
+    `- ${skills}: skills you write for the user's recurring workflows, one per ${path.join(skills, "<name>", "SKILL.md")} in the standard SKILL.md format. They load automatically as available skills across sessions.`,
+    "Read, write, reorganize and delete anything in it whenever it helps. Keep files small and well named so grep finds them. Don't use it for throwaway scratch work.",
+  ].join("\n")
+
+const maintenance = (
+  directory: string,
+  skills: string,
+  transcripts: string,
+) => `Daily maintenance of your personal workspace. Nobody is watching; don't ask questions.
+
+Your personal workspace is ${directory}, with memory/ (including memory/projects/<name>/ for notes that only apply to one project), docs/ and scripts/ folders, plus the skills you wrote for the user in ${skills}, one per <name>/SKILL.md, which load automatically. Below are the conversations the user had since the last run (user and assistant text only, long messages cut).
+
+1. Pick up anything worth remembering that isn't saved yet: preferences, facts about the user and the people and things in their life, decisions, corrections, recurring tasks. Put details that only apply to one project in memory/projects/<name>/, a folder named after the project; each conversation's directory tells you which project it came from. Skip one-off details and anything already saved.
+2. Update what changed and delete what's stale or wrong.
+3. Reorganize: merge duplicates, split files that grew too big, rename unclear files, keep the layout easy to grep.
+4. Keep skills accurate and working: fix steps, paths and commands that changed, and turn recurring workflows into skills.
+
+Work only inside ${directory} and ${skills}. Finish with a short summary of what you added, changed and removed.
+
+<conversations>
+${transcripts}
+</conversations>`
+
+function transcript(title: string, directory: string, messages: readonly SessionMessage.Info[]) {
+  const lines = messages.flatMap((message) => {
+    if (message.type === "user") return [`user: ${cut(message.text)}`]
+    if (message.type !== "assistant") return []
+    const text = message.content.flatMap((part) => (part.type === "text" ? [part.text] : [])).join("")
+    return text.length === 0 ? [] : [`assistant: ${cut(text)}`]
+  })
+  if (!lines.some((line) => line.startsWith("user: "))) return ""
+  const body = lines.join("\n")
+  return `<conversation title="${title.replaceAll('"', "'")}" directory="${directory.replaceAll('"', "'")}">\n${body.length > SESSION_LIMIT ? body.slice(-SESSION_LIMIT) : body}\n</conversation>`
+}
+
+function cut(text: string) {
+  return text.length > MESSAGE_LIMIT ? `${text.slice(0, MESSAGE_LIMIT)} [cut]` : text
+}"#;

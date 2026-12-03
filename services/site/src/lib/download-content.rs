@@ -1,0 +1,209 @@
+//! Rust counterpart of the TypeScript module `romacode/services/site/src/lib/download-content.rs`.
+//! Same module identity, names and responsibilities; Rust semantics.
+
+// Original imports (mapped to crate modules):
+//   import {
+//   import type { Translate } from "~/i18n"
+//   import { v1DocsUrl } from "~/lib/docs"
+//   import { desktopBuilds, desktopInstall, getDownloadHref } from "~/lib/download"
+//   import { homeFaq } from "~/lib/faq-content"
+//   import { sdkInstalls } from "~/lib/install-commands"
+//   import { blocks, codeFence, link, richToMarkdown, type MarkdownContext } from "~/lib/markdown"
+
+#![allow(dead_code, unused_variables, unused_imports, non_upper_case_globals, non_snake_case)]
+
+pub fn downloadContent(_t: Translate, _route: String /* (path: string) => string */) {
+    // return {
+    //     title: t("download.title"),
+    //     // Only the English description names Android; the translations name no phones yet.
+    //     description:
+    //       androidSoon && /android/i.test(t("download.meta.description"))
+    //         ? t("download.meta.descriptionAndroidSoon")
+    //         : t("download.meta.description"),
+    //     desktop: {
+    //       title: "Desktop",
+    //       builds: desktopBuilds.map((build) => ({
+    //         id: build.id,
+    //         platform: build.platform,
+    //         label: t(build.label),
+    //         href: getDownloadHref(build.id),
+    //       })),
+    //       install: desktopInstall,
+    //     },
+    //     mobile: {
+    //       title: "Mobile",
+    //       stores: mobileStores.map((store) => ({
+    //         ...store,
+    //         href: store.href.startsWith("/") ? route(store.href) : store.href,
+    //       })),
+    //     },
+    //     terminal: { title: "Terminal", installs },
+    //     extensions: {
+    //       title: "Extensions",
+    //       items: ["VS Code", "Cursor", "Zed", "Windsurf", "VSCodium"].map((label) => ({
+    //         label,
+    //         href: v1DocsUrl("/ide/"),
+    //       })),
+    //     },
+    //     actions: { download: t("download.action.download"), install: t("download.action.install") },
+    //     faq: homeFaq(t, route),
+    //   }
+}
+pub fn downloadSectionsMarkdown(_context: MarkdownContext, _options: String /* { apps?: boolean; editors?: boolean; beforeFaq?: string } */) {
+    // const content = downloadContent(context.t, context.route)
+    //   return blocks(
+    //     options?.apps !== false && downloadAppsMarkdown(context),
+    //     options?.editors !== false && `## ${content.extensions.title}`,
+    //     options?.editors !== false && content.extensions.items.map((item) => `- ${link(item.label, item.href)}`).join("\n"),
+    //     options?.beforeFaq,
+    //     `## ${content.faq.title}`,
+    //     ...content.faq.items.map((item) => blocks(`### ${item.question}`, richToMarkdown(item.answer)).trimEnd()),
+    //   )
+}
+pub fn productDownloads(_slug: PageSlug, _route: String /* (path: string) => string */) {
+    // const none = { lead: undefined, commandsLead: undefined, commands: [], links: [], more: undefined }
+    //   const result: {
+    //     lead?: string
+    //     /** A line above the commands, when something else comes between them and the lead. * /
+    //     commandsLead?: string
+    //     commands: readonly { id: string; command: string }[]
+    //     links: readonly { label: string; href: string; external?: boolean }[]
+    //     more?: { label: string; href: string }
+    //   } =
+    //     slug === "mobile"
+    //       ? {
+    //           ...none,
+    //         }
+    //       : slug === "terminal"
+    //         ? { ...none, commands: installs }
+    //         : slug === "sdk"
+    //           ? { ...none, commands: sdkInstalls, more: { label: "Read the SDK docs", href: route(sdkDocs) } }
+    //           : slug === "mini"
+    //             ? {
+    //                 ...none,
+    //                 lead: "Mini comes with the Romacode CLI. Install it with any of these, then run romacode mini.",
+    //                 commands: [...installs, { id: "run", command: "romacode mini" }],
+    //               }
+    //             : none
+    //   return result
+}
+pub fn productDownloadMarkdown(_slug: PageSlug, _context: MarkdownContext) {
+    // const content = downloadContent(context.t, context.route)
+    //   const details = productDownloads(slug, context.route)
+    //   return blocks(
+    //     slug === "terminal" ? "## Install" : "## Download",
+    //     details.lead,
+    //     slug === "desktop" &&
+    //       blocks(
+    //         content.desktop.builds.map((build) => `- ${link(build.label, build.href)}`).join("\n"),
+    //         codeFence("bash", content.desktop.install.command),
+    //       ).trimEnd(),
+    //     slug === "mobile" && content.mobile.stores.map((store) => `- ${storeMarkdown(store)}`).join("\n"),
+    //     slug === "mobile" && pairMarkdown(),
+    //     details.links.length > 0 && details.links.map((item) => `- ${link(item.label, item.href)}`).join("\n"),
+    //     details.commandsLead,
+    //     details.commands.length > 0 &&
+    //       codeFence("bash", details.commands.map((item) => `# ${item.id}\n${item.command}`).join("\n\n")),
+    //     details.more && link(details.more.label, details.more.href),
+    //   ).trimEnd()
+}
+pub fn storeMarkdown(_store: String /* { label: string; device: string; href: string; soon: boolean; beta: boolean } */) {
+    // if (store.soon) return `${store.label} (${store.device}, coming soon)`
+    //   if (store.beta) return `${link(store.label, store.href)} (${store.device}, public beta)`
+    //   return `${link(store.label, store.href)} (${store.device})`
+}
+pub fn pairContent() {
+    // const command = "romacode pair --remote"
+    //   return {
+    //     title: "Connect your phone",
+    //     cardTitle: "Pair your phone with one command",
+    //     intro:
+    //       "Romacode Mobile is a remote for Romacode on your computer. Your sessions keep running there; the app shows them and lets you steer them.",
+    //     command,
+    //     steps: [
+    //       {
+    //         title: "Get the app",
+    //         body: androidSoon
+    //           ? "Install Romacode on your iPhone from the App Store. The Android app is coming soon."
+    //           : "Install Romacode on your iPhone from the App Store, or on your Android phone from Google Play.",
+    //       },
+    //       {
+    //         title: "Run this on your computer",
+    //         body: "It prints a one-time link and a QR code. They work once and expire in 5 minutes.",
+    //         command,
+    //       },
+    //       {
+    //         title: "Scan the code",
+    //         body: "Scan the QR code with the app, or paste the link. Your computer's recent sessions open on your phone.",
+    //       },
+    //     ],
+    //     note: "--remote connects through an OpenTunnel address, so it works from any network. On the same Wi-Fi, run romacode service set hostname 0.0.0.0 once, then romacode pair.",
+    //     facts: [
+    //       "Pairing works from any network, because --remote connects through an OpenTunnel address.",
+    //       "The link and code work once and expire in 5 minutes.",
+    //       "Keep the computer on, because the agent runs there and not on the phone.",
+    //       "On the same Wi-Fi, run romacode service set hostname 0.0.0.0 once, then romacode pair.",
+    //     ],
+    //   }
+}
+
+// ---- remaining module content (verbatim from the TypeScript original) ----
+const _MODULE_REMAINDER: &str = r#"/** The download lists' copy (product pages and /product), for the pages and their Markdown. `route` localizes a site path. */
+
+
+/**
+ * The download sections. `apps: false` leaves out Desktop, Terminal and
+ * Mobile, as at the bottom of /product.
+ */
+
+
+/**
+ * What a product page's Download section shows beyond the shared lists (desktop builds, mobile
+ * stores): its lead, commands to copy, links and a docs link. Shared by the page and its Markdown.
+ */
+
+
+/** A product page's Download section (Install on the Terminal page) as Markdown. */
+
+
+/** A store as Markdown: its link and device, or, while it is coming soon, its name with no link. */
+
+
+/** The Desktop, Terminal and Mobile download sections. */
+function downloadAppsMarkdown(context: MarkdownContext) {
+  const content = downloadContent(context.t, context.route)
+  return blocks(
+    `## ${content.desktop.title}`,
+    content.desktop.builds.map((build) => `- ${link(build.label, build.href)}`).join("\n"),
+    codeFence("bash", content.desktop.install.command),
+    `## ${content.terminal.title}`,
+    codeFence("bash", content.terminal.installs.map((item) => `# ${item.id}\n${item.command}`).join("\n\n")),
+    `## ${content.mobile.title}`,
+    content.mobile.stores.map((store) => `- ${storeMarkdown(store)}`).join("\n"),
+  ).trimEnd()
+}
+
+/**
+ * Pairing a phone with Romacode on a computer, for the Mobile page (pair-panel.tsx) and its Markdown.
+ * From `romacode pair` (packages/cli/src/commands/handlers/pair.ts: one-time links that expire in 5
+ * minutes, and a QR code of the reachable addresses; --remote pairs through the OpenTunnel address,
+ * turning remote access on if needed) and the iOS app (scan the code or paste the link; Pair From
+ * Anywhere; after pairing, the computer's recent sessions open).
+ */
+
+
+/** "Connect your phone" as Markdown. */
+function pairMarkdown() {
+  const pair = pairContent()
+  return blocks(
+    `### ${pair.title}`,
+    pair.intro,
+    pair.steps
+      .map(
+        (step, index) =>
+          `${index + 1}. **${step.title}:** ${step.body}${step.command ? ` Run \`${step.command}\`.` : ""}`,
+      )
+      .join("\n"),
+    pair.note,
+  ).trimEnd()
+}"#;

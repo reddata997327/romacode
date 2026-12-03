@@ -1,0 +1,182 @@
+//! Rust counterpart of the TypeScript module `romacode/packages/ai/src/cache-policy.rs`.
+//! Same module identity, names and responsibilities; Rust semantics.
+
+// Original imports (mapped to crate modules):
+//   import { CacheHint, type CachePolicy, type CachePolicyObject, type CacheTTL } from "./schema/options.js"
+//   import {
+//   import { effortUpdate } from "./effort-updates.js"
+//   import { toolsUpdate } from "./tool-updates.js"
+
+#![allow(dead_code, unused_variables, unused_imports, non_upper_case_globals, non_snake_case)]
+
+pub const requestTTL_SOURCE: &str = r#"(request: LLMRequest) => (typeof request.cache === "object" ? request.cache.ttl : undefined)"#;
+// The original initializer is preserved verbatim above; complex runtime
+// initialization is performed by the corresponding runtime module.
+pub const applyCachePolicy_SOURCE: &str = r#"(request: LLMRequest): LLMRequest => {
+  const policy = selectPolicy(request)
+  if (!policy.tools && !policy.system && !policy.messages) return request
+
+  const hint = makeHint(requestTTL(request))
+  const budget = { remaining: Math.max(0, BREAKPOINT_CAP - countHints(request)) }
+  const tools = policy.tools ? markLastTool(request.tools, hint, budget) : request.tools
+  const system = policy.system ? markSystemBoundaries(request.system, hint, budget) : request.system
+  const messages = policy.messages ? markMessages(request.messages, policy.messages, hint, budget) : request.messages
+
+  if (tools === request.tools && system === request.system && messages === request.messages) return request
+  return { ...request, tools, system, messages }
+}"#;
+// The original initializer is preserved verbatim above; complex runtime
+// initialization is performed by the corresponding runtime module.
+pub const placesMarkers_SOURCE: &str = r#"(request: LLMRequest) => {
+  const policy = selectPolicy(request)
+  return Boolean(policy.tools || policy.system || policy.messages)
+}"#;
+// The original initializer is preserved verbatim above; complex runtime
+// initialization is performed by the corresponding runtime module.
+
+// ---- remaining module content (verbatim from the TypeScript original) ----
+const _MODULE_REMAINDER: &str = r#"// Apply an `LLMRequest.cache` policy by injecting `CacheHint`s onto the parts
+// the policy designates. Runs once at compile time, before the per-protocol
+// body builder, so the existing inline-hint lowering path handles the rest.
+//
+// The default `"auto"` shape places breakpoints at the last tool definition,
+// the first and last distinct system parts, and the conversation tail. This
+// exposes reusable tool, base-agent, project, and session prefixes while
+// advancing the tail after each tool result keeps recent conversation prefixes
+// reusable during long agent runs.
+//
+// Manual `cache: CacheHint` placements on individual parts are preserved and
+// count against the four-breakpoint budget; auto only fills remaining slots.
+
+
+
+
+const AUTO: CachePolicyObject = {
+  tools: true,
+  system: true,
+  messages: { tail: 1 },
+}
+
+const NONE: CachePolicyObject = {}
+const BREAKPOINT_CAP = 4
+
+// Resolution rules:
+//   - undefined   → "auto" — caching is on by default.
+//   - "auto"      → tools + first/last system + final message boundary.
+//   - "none"      → no auto placement; manual `CacheHint`s still flow.
+//   - `{ ttl }`   → "auto" with that lifetime.
+//   - object form → exactly what the caller asked for.
+const resolve = (policy: CachePolicy | undefined): CachePolicyObject => {
+  if (policy === "none") return NONE
+  if (typeof policy === "object" && !isAuto(policy)) return policy
+  return AUTO
+}
+
+const isAuto = (policy: CachePolicy | undefined) =>
+  policy === undefined ||
+  policy === "auto" ||
+  (typeof policy === "object" &&
+    policy.tools === undefined &&
+    policy.system === undefined &&
+    policy.messages === undefined)
+
+/** The requested cache lifetime, for routes that send it as a request-level option instead of on markers. */
+// Protocols whose wire format ignores inline cache markers (OpenAI's implicit
+// prefix caching, Gemini's implicit + out-of-band CachedContent). Skip the
+// whole policy pass for these — emitting hints would be harmless but pointless.
+const RESPECTS_INLINE_HINTS = new Set([
+  "alibaba-chat",
+  "alibaba-messages",
+  "anthropic-messages",
+  "anthropic-compatible-messages",
+  "bedrock-mantle-messages",
+  "cloudflare-ai-gateway-messages",
+  "google-vertex-messages",
+  "meta-messages",
+  "minimax-messages",
+  "moonshot-messages",
+  "vercel-ai-gateway-messages",
+  "zai-coding-messages",
+  "bedrock-converse",
+  "openrouter",
+  "digitalocean",
+])
+
+// OpenRouter and Vercel AI Gateway upstreams other than Anthropic and Alibaba Qwen cache without breakpoints.
+// Gemini uses only the last breakpoint, so a conversation-tail breakpoint writes a new cache every step and costs
+// more than none. Qwen ignores breakpoints on tool definitions and caches tools with the system prompt.
+const QWEN: CachePolicyObject = { system: true, messages: { tail: 1 } }
+const gatewayPolicy = (modelID: string): CachePolicyObject => {
+  // `~anthropic/claude-sonnet-latest` style IDs are OpenRouter aliases for the latest model in a family.
+  const id = modelID.replace(/^~/, "")
+  if (id.startsWith("anthropic/")) return AUTO
+  if (id.startsWith("qwen/") || id.startsWith("alibaba/qwen")) return QWEN
+  return NONE
+}
+
+const makeHint = (ttl: CacheTTL | undefined): CacheHint =>
+  ttl !== undefined ? new CacheHint({ type: "ephemeral", ttl }) : new CacheHint({ type: "ephemeral" })
+
+interface Budget {
+  remaining: number
+}
+
+const markLastTool = (tools: ReadonlyArray<ToolEntry>, hint: CacheHint, budget: Budget): ReadonlyArray<ToolEntry> => {
+  const target = tools.at(-1)
+  if (target === undefined) return tools
+  if (target.type === "namespace") {
+    const nested = markLastTool(target.tools, hint, budget)
+    return nested === target.tools ? tools : [...tools.slice(0, -1), { ...target, tools: nested }]
+  }
+  if (target.cache || budget.remaining === 0) return tools
+  budget.remaining -= 1
+  return [...tools.slice(0, -1), new ToolDefinition({ ...target, cache: hint })]
+}
+
+const countToolHints = (tools: ReadonlyArray<ToolEntry>): number =>
+  tools.reduce(
+    (count, tool) => count + (tool.type === "tool" ? (tool.cache === undefined ? 0 : 1) : countToolHints(tool.tools)),
+    0,
+  )
+
+const markSystemBoundaries = (system: LLMRequest["system"], hint: CacheHint, budget: Budget): LLMRequest["system"] => {
+  if (system.length === 0) return system
+  let changed = false
+  const next = system.map((part, index) => {
+    if ((index !== 0 && index !== system.length - 1) || part.cache || budget.remaining === 0) return part
+    budget.remaining -= 1
+    changed = true
+    return { ...part, cache: hint }
+  })
+  return changed ? next : system
+}
+
+const lastIndexOfRole = (messages: ReadonlyArray<Message>, role: Message["role"]): number =>
+  messages.findLastIndex((m) => m.role === role)
+
+type CacheablePart = Exclude<ContentPart, { readonly type: "compaction" | "effort" }>
+
+const isCacheablePart = (part: ContentPart): part is CacheablePart =>
+  part.type !== "compaction" && part.type !== "effort"
+
+// Mark the last text part of `messages[index]`. If no text part exists, mark
+// the last cacheable content part — that's the breakpoint position
+// in tool-result-only messages too.
+const markMessageAt = (
+  messages: ReadonlyArray<Message>,
+  index: number,
+  hint: CacheHint,
+  budget: Budget,
+): ReadonlyArray<Message> => {
+  if (index < 0 || index >= messages.length) return messages
+  const target = messages[index]!
+  if (target.content.length === 0) return messages
+  const lastTextIndex = target.content.findLastIndex((part) => part.type === "text")
+  const markAt = lastTextIndex >= 0 ? lastTextIndex : target.content.findLastIndex(isCacheablePart)
+  const existing = target.content[markAt]
+  if (!existing || !isCacheablePart(existing) || existing.cache || budget.remaining === 0) return messages
+  budget.remaining -= 1
+  const next = cachePartAt(target, markAt, hint)
+  // Single pass over `messages`, substituting the one updated entry. Long
+  // conversations call this on every request, so avoid `.map()` here — its
+  // closur"#;

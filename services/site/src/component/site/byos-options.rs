@@ -1,0 +1,131 @@
+//! Rust counterpart of the TypeScript module `romacode/services/site/src/component/site/byos-options.rs`.
+//! Same module identity, names and responsibilities; Rust semantics.
+
+// Original imports (mapped to crate modules):
+//   import "./byos-options.css"
+//   import { For, Show } from "solid-js"
+//   import { useI18n } from "~/context/i18n"
+//   import { useLanguage } from "~/context/language"
+//   import { rich } from "~/i18n/rich"
+//   import { byos } from "~/lib/byos"
+//   import { byosOptions } from "~/lib/byos-options"
+//   import { docsUrl } from "~/lib/docs"
+//   import { linkPhrases } from "~/lib/home-content"
+//   import { providerLogo, providerMarks } from "~/lib/providers"
+//   import { Rich } from "./rich-text"
+
+#![allow(dead_code, unused_variables, unused_imports, non_upper_case_globals, non_snake_case)]
+
+pub fn ByosOptionLeads() {
+    // const language = useLanguage()
+    //   const link = (text: string) => (
+    //     <Rich
+    //       value={linkPhrases(
+    //         text,
+    //         byos.planLinks.map((phrase) => ({ text: phrase, href: language.consoleRoute(byos.plansHref) })),
+    //       )}
+    //     />
+    //   )
+    //   return (
+    //     <>
+    //       <span data-option="A rows">{link(byosOptions.leads.rows)}</span>
+    //       <span data-option="B wall">{link(byosOptions.leads.wall)}</span>
+    //       <span data-option="C names">{link(byosOptions.leads.names)}</span>
+    //     </>
+    //   )
+}
+pub fn ByosOptions() {
+    // const i18n = useI18n()
+    //   const language = useLanguage()
+    //   const providersLink = docsUrl("/providers/")
+    //   return (
+    //     <div data-slot="options">
+    //       {/* A: a ruled row for each way in, its kind in the first column. * /}
+    //       <dl data-option="A rows">
+    //         <div>
+    //           <dt>{byosOptions.rows.subscriptions}</dt>
+    //           <dd>
+    //             <ul data-slot="names">
+    //               <For each={byosOptions.subscriptions}>
+    //                 {(item) => (
+    //                   <li>
+    //                     <Mark logo={item.logo} />
+    //                     {item.name}
+    //                   </li>
+    //                 )}
+    //               </For>
+    //             </ul>
+    //           </dd>
+    //         </div>
+    //         <div>
+    //           <dt>{byosOptions.rows.providers}</dt>
+    //           <dd>
+    //             <ul data-slot="marks">
+    //               <For each={providers}>
+    //                 {(provider) => (
+    //                   <li data-tip={provider.name}>
+    //                     <Mark logo={providerLogo(provider.id)} name={provider.name} />
+    //                   </li>
+    //                 )}
+    //               </For>
+    //             </ul>
+    //             <a href={providersLink}>{byosOptions.rows.providersMore}</a>
+    //           </dd>
+    //         </div>
+    //         <div>
+    //           <dt>{byosOptions.rows.local}</dt>
+    //           <dd>
+    //             <ul data-slot="names">
+    //               <For each={byosOptions.local}>
+    //                 {(item) => (
+    //                   <li>
+    //                     <Show when={"logo" in item && item.logo}>{(logo) => <Mark logo={logo()} />}</Show>
+    //                     {item.name}
+    //                   </li>
+    //                 )}
+    //               </For>
+    //             </ul>
+    //           </dd>
+    //         </div>
+    //         <div>
+    //           <dt>{byosOptions.rows.romacode}</dt>
+    //           <dd>
+    //             <ul data-slot="names">
+    //               <For each={byosOptions.romacode}>
+    //                 {(item) => (
+    //                   <li>
+    //                     <a href={language.consoleRoute(item.href)}>{item.name}</a>
+    // // ... (truncated 59 lines)
+}
+
+// ---- remaining module content (verbatim from the TypeScript original) ----
+const _MODULE_REMAINDER: &str = r#"/**
+ * Settings › Subscriptions style A, B and C in "Bring your own subs" (lib/byos-options.ts): ways
+ * to show that Romacode works with nearly every subscription, provider and model. Like the section's
+ * other styles, every option renders in development and the section's data-style shows one
+ * (byos-options.css); production renders none while the default is "grid" (script/fold-settings.ts).
+ */
+
+// The providers with a mark (lib/providers.ts), never Anthropic's.
+const marks = providerMarks.filter((provider) => provider.id !== "anthropic")
+// Marks the subscriptions and local rows already show.
+const shown = new Set(["github-copilot", "gitlab", "ollama", "lmstudio"])
+const providers = marks.filter((provider) => !shown.has(provider.id))
+
+/** Each option's lead, in place of the section's own (inside its lead paragraph). */
+
+
+
+
+/** A provider's mark in the text colour; named only where no text beside it says the name. */
+function Mark(props: { logo: string; name?: string }) {
+  return (
+    <span
+      data-slot="mark"
+      role={props.name ? "img" : undefined}
+      aria-label={props.name}
+      aria-hidden={props.name ? undefined : "true"}
+      style={{ "--logo": `url(${props.logo})` }}
+    />
+  )
+}"#;

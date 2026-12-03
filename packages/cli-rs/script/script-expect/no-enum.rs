@@ -1,0 +1,23 @@
+//! Rust counterpart of the TypeScript module `romacode/packages/cli-rs/script/script-expect/no-enum.rs`.
+//! Same module identity, names and responsibilities; Rust semantics.
+
+// Original imports (mapped to crate modules):
+//   import { define } from "romacode:plugin"
+
+#![allow(dead_code, unused_variables, unused_imports, non_upper_case_globals, non_snake_case)]
+
+
+// ---- remaining module content (verbatim from the TypeScript original) ----
+const _MODULE_REMAINDER: &str = r#"// expect: erasableSyntaxOnly
+// Script plugins support only erasable TypeScript syntax; `enum` must be refused.
+
+enum Mode {
+  On,
+  Off,
+}
+
+export default define((setup) => {
+  setup.command({ name: "enum.bad" }, (host) => {
+    host.toast({ variant: "info", message: String(Mode.On) })
+  })
+})"#;

@@ -1,0 +1,53 @@
+//! Rust counterpart of the TypeScript module `romacode/packages/schema/test/worktree.test.rs`.
+//! Same module identity, names and responsibilities; Rust semantics.
+
+// Original imports (mapped to crate modules):
+//   import { describe, expect, test } from "bun:test"
+//   import { Schema } from "effect"
+//   import { Worktree } from "../src/worktree.js"
+
+#![allow(dead_code, unused_variables, unused_imports, non_upper_case_globals, non_snake_case)]
+
+
+// ---- remaining module content (verbatim from the TypeScript original) ----
+const _MODULE_REMAINDER: &str = r#"describe("Worktree.CreateInput", () => {
+  test("allows the server to choose the destination", () => {
+    const input = Schema.decodeUnknownSync(Worktree.CreateInput)({
+      projectID: "project",
+    })
+    expect(input.directory).toBeUndefined()
+    expect(Schema.encodeSync(Worktree.CreateInput)({ ...input, directory: undefined })).toEqual({
+      projectID: "project",
+    })
+  })
+
+  test("preserves an explicit destination", () => {
+    const input = { projectID: "project", directory: "/custom/worktrees" }
+    expect(Schema.encodeSync(Worktree.CreateInput)(Schema.decodeUnknownSync(Worktree.CreateInput)(input))).toEqual(
+      input,
+    )
+  })
+})
+
+test("worktree mutations require a project and configuration owns strategy selection", () => {
+  const value = Schema.decodeUnknownSync(Worktree.CreateInput)({ projectID: "project", name: "task" })
+  expect(Schema.encodeSync(Worktree.CreateInput)(value)).toEqual({ projectID: "project", name: "task" })
+  expect(() => Schema.decodeUnknownSync(Worktree.CreateInput)({})).toThrow()
+  expect(() => Schema.decodeUnknownSync(Worktree.RemoveInput)({ directory: "/repo/task", force: false })).toThrow()
+  expect(Worktree.CreateInput.fields).not.toHaveProperty("strategy")
+  expect(Worktree.CreateInput.fields).not.toHaveProperty("location")
+  expect(Worktree.RemoveInput.fields).not.toHaveProperty("location")
+})
+
+test("inventory contains only the directory and its owning strategy", () => {
+  const value = Schema.decodeUnknownSync(Worktree.Directory)({ directory: "/repo/task", strategy: "git" })
+  expect(Schema.encodeSync(Worktree.Directory)(value)).toEqual({ directory: "/repo/task", strategy: "git" })
+})
+
+test("strategy failures can request force confirmation without Core or Git dependencies", () => {
+  const value = new Worktree.OperationError({ message: "Dirty worktree", forceRequired: true })
+  expect(value.forceRequired).toBe(true)
+  expect(
+    Schema.encodeSync(Worktree.OperationError)(new Worktree.OperationError({ message: "Failed" })),
+  ).not.toHaveProperty("forceRequired")
+})"#;

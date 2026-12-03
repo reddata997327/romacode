@@ -1,0 +1,40 @@
+{
+  "name": "@romacode/pty",
+  "version": "0.6.0",
+  "description": "Persistent PTY service for Romacode",
+  "type": "module",
+  "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/reddata997327/romacode.git",
+    "directory": "packages/process-daemon/npm"
+  },
+  "exports": {
+    ".": {
+      "types": "./index.d.ts",
+      "default": "./index.js"
+    },
+    "./package.json": "./package.json"
+  },
+  "bin": {
+    "romacode-pty": "./bin/romacode-pty.js"
+  },
+  "files": [
+    "bin",
+    "index.d.ts",
+    "index.js"
+  ],
+  "optionalDependencies": {
+    "@romacode/pty-darwin-arm64": "0.6.0",
+    "@romacode/pty-darwin-x64": "0.6.0",
+    "@romacode/pty-linux-arm64-gnu": "0.6.0",
+    "@romacode/pty-linux-arm64-musl": "0.6.0",
+    "@romacode/pty-linux-x64-gnu": "0.6.0",
+    "@romacode/pty-linux-x64-musl": "0.6.0",
+    "@romacode/pty-win32-arm64": "0.6.0",
+    "@romacode/pty-win32-x64": "0.6.0"
+  },
+  "publishConfig": {
+    "access": "public"
+  }
+}

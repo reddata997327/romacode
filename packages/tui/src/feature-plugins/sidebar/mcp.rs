@@ -1,0 +1,84 @@
+//! Rust counterpart of the TypeScript module `romacode/packages/tui/src/feature-plugins/sidebar/mcp.rs`.
+//! Same module identity, names and responsibilities; Rust semantics.
+
+// Original imports (mapped to crate modules):
+//   import { Plugin } from "@romacode/plugin/tui"
+//   import { createMemo, For, Match, Show, Switch } from "solid-js"
+//   import { DialogMcp } from "../../component/dialog-mcp"
+
+#![allow(dead_code, unused_variables, unused_imports, non_upper_case_globals, non_snake_case)]
+
+pub fn SidebarMcp(_props: String /* { context: Plugin.Context; sessionID: string } */) {
+    // const [view, updateView] = props.context.storage.store("view", { initial: { open: true } })
+    //   const theme = props.context.theme
+    //   const session = createMemo(() => props.context.data.session.get(props.sessionID))
+    //   const list = createMemo(() => props.context.data.location.mcp.server.list(session()?.location) ?? [])
+    //   const on = createMemo(() => list().filter((item) => item.status.status === "connected").length)
+    //   const bad = createMemo(
+    //     () => list().filter((item) => item.status.status === "failed" || item.status.status === "needs_auth").length,
+    //   )
+    //
+    //   const dot = (status: string) => {
+    //     if (status === "connected") return theme.text.feedback.success.base
+    //     if (status === "failed") return theme.text.feedback.error.base
+    //     if (status === "disabled") return theme.text.muted
+    //     if (status === "needs_auth") return theme.text.feedback.warning.base
+    //     return theme.text.muted
+    //   }
+    //
+    //   return (
+    //     <Show when={list().length > 0}>
+    //       <box>
+    //         <box
+    //           flexDirection="row"
+    //           gap={1}
+    //           onMouseDown={() => {
+    //             if (list().length <= 2) return
+    //             void updateView((draft) => {
+    //               draft.open = !draft.open
+    //             }).catch((error) => console.error("Failed to persist MCP sidebar state", error))
+    //           }}
+    //         >
+    //           <Show when={list().length > 2}>
+    //             <text fg={theme.text.base}>{view.open ? "▼" : "▶"}</text>
+    //           </Show>
+    //           <text fg={theme.text.base}>
+    //             <b>MCP</b>
+    //             <Show when={!view.open}>
+    //               <span style={{ fg: theme.text.muted }}>
+    //                 {" "}
+    //                 ({on()} active{bad() > 0 ? `, ${bad()} error${bad() > 1 ? "s" : ""}` : ""})
+    //               </span>
+    //             </Show>
+    //           </text>
+    //         </box>
+    //         <Show when={list().length <= 2 || view.open}>
+    //           <For each={list()}>
+    //             {(item) => (
+    //               <box
+    //                 flexDirection="row"
+    //                 gap={1}
+    //                 minWidth={0}
+    //                 onMouseUp={() =>
+    //                   props.context.ui.dialog.show(() => (
+    //                     <DialogMcp initialServer={item.name} details={item.status.status === "failed"} />
+    //                   ))
+    //                 }
+    //               >
+    //                 <text
+    //                   flexShrink={0}
+    //                   style={{
+    //                     fg: dot(item.status.status),
+    // // ... (truncated 27 lines)
+}
+
+// ---- remaining module content (verbatim from the TypeScript original) ----
+const _MODULE_REMAINDER: &str = r#"export default Plugin.define({
+  id: "romacode.sidebar.mcp",
+  setup(context) {
+    context.ui.slot({
+      append: "sidebar.content",
+      render: (props) => <SidebarMcp context={context} sessionID={props.sessionID} />,
+    })
+  },
+})"#;
