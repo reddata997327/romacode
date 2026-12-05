@@ -112,3 +112,12 @@ If you are working on a project that's related to Romacode and is using "romacod
 ---
 
 **Join our community** [Discord](https://discord.gg/romacode) | [X.com](https://x.com/romacode)
+
+
+### Related repositories
+
+- [romatui](https://github.com/reddata997327/romatui) — terminal UI framework for Rust/TS
+- [remix](https://github.com/reddata997327/remix) — `remix-rust`, the pure-Rust Ethereum mainnet toolkit behind the `chain` tool (live chain reads, EIP-1559 fees, secp256k1 signing, real transaction broadcast, ERC-20 deploy, `gasfind`)
+- [psychoscript](https://github.com/reddata997327/psychoscript) — Rust scripting engine
+- [tree-sitter-hcl](https://github.com/reddata997327/tree-sitter-hcl) — HCL grammar
+- [regress](https://github.com/reddata997327/regress) — RegExp engine
