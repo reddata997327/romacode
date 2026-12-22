@@ -1,0 +1,23 @@
+[package]
+name = "romacode-db"
+description = "The Roma engine's engine store (Roma: db) — the SQLite layer: schema, migrations, tasks, findings, conversations, assets (ported into the romacode workspace; a standalone crate since the structure split)."
+version = "0.1.0"
+edition = "2021"
+license = "AGPL-3.0"
+publish = false
+
+[lib]
+name = "romacode_db"
+path = "mod.rs"
+
+[dependencies]
+serde_json = "1"
+rusqlite = { version = "0.32", features = ["bundled"] }
+serde = { version = "1", features = ["derive"] }
+romacode-roma = { path = "../roma" }
+# testpg resolves the PostgreSQL DSN through the engine config (Go precedence:
+# env Roma_PG_DSN > component env > config file database.dsn).
+romacode-config = { path = "../config" }
+
+[lints]
+workspace = true

@@ -1,0 +1,19 @@
+[package]
+name = "romacode-report"
+description = "The Roma engine's report (Roma: report) — the run report renderer and finding reports (ported into the romacode workspace; a standalone crate since the structure split)."
+version = "0.1.0"
+edition = "2021"
+license = "AGPL-3.0"
+publish = false
+
+[lib]
+name = "romacode_report"
+path = "mod.rs"
+
+[dependencies]
+serde_json = "1"
+romacode-roma = { path = "../roma" }
+romacode-db = { path = "../db" }
+
+[lints]
+workspace = true

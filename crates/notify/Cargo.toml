@@ -1,0 +1,19 @@
+[package]
+name = "romacode-notify"
+description = "The Roma engine's notify (Roma: notify) — the notifier set (slack, telegram, webhook, feishu, ...) (ported into the romacode workspace; a standalone crate since the structure split)."
+version = "0.1.0"
+edition = "2021"
+license = "AGPL-3.0"
+publish = false
+
+[lib]
+name = "romacode_notify"
+path = "mod.rs"
+
+[dependencies]
+serde_json = "1"
+romacode-roma = { path = "../roma" }
+reqwest = { version = "0.12", default-features = false, features = ["json", "rustls-tls", "blocking"] }
+
+[lints]
+workspace = true

@@ -1,0 +1,20 @@
+[package]
+name = "romacode-config"
+description = "The Roma engine's engine config (Roma: config) — the roma.yml/roma.json loader and redaction (ported into the romacode workspace; a standalone crate since the structure split)."
+version = "0.1.0"
+edition = "2021"
+license = "AGPL-3.0"
+publish = false
+
+[lib]
+name = "romacode_config"
+path = "mod.rs"
+
+[dependencies]
+serde_json = "1"
+serde = { version = "1", features = ["derive"] }
+regex = "1"
+romacode-roma = { path = "../roma" }
+
+[lints]
+workspace = true

@@ -1,0 +1,24 @@
+[package]
+name = "rtools-ma"
+version.workspace = true
+publish = false
+edition = "2021"
+license.workspace = true
+authors = ["Roma"]
+
+[lib]
+name = "rtools_ma"
+path = "src/lib.rs"
+
+[[bin]]
+name = "ma"
+path = "src/main.rs"
+
+[dependencies]
+rtools-core = { workspace = true }
+clap = { workspace = true }
+serde = { workspace = true }
+serde_json = { workspace = true }
+
+[lints]
+workspace = true

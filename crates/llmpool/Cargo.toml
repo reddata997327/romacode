@@ -1,0 +1,20 @@
+[package]
+name = "romacode-llmpool"
+description = "The Roma engine's llm pool (Roma: llmpool) — the provider failover pool and health registry (ported into the romacode workspace; a standalone crate since the structure split)."
+version = "0.1.0"
+edition = "2021"
+license = "AGPL-3.0"
+publish = false
+
+[lib]
+name = "romacode_llmpool"
+path = "mod.rs"
+
+[dependencies]
+serde_json = "1"
+reqwest = { version = "0.12", default-features = false, features = ["json", "rustls-tls", "blocking"] }
+romacode-roma = { path = "../roma" }
+romacode-db = { path = "../db" }
+
+[lints]
+workspace = true

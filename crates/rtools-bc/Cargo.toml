@@ -1,0 +1,25 @@
+[package]
+name = "rtools-bc"
+version.workspace = true
+publish = false
+edition = "2021"
+license.workspace = true
+authors = ["Roma"]
+
+[lib]
+name = "rtools_bc"
+path = "src/lib.rs"
+
+[[bin]]
+name = "bc"
+path = "src/main.rs"
+
+[dependencies]
+rtools-core = { workspace = true }
+clap = { workspace = true }
+serde = { workspace = true }
+serde_json = { workspace = true }
+sha2 = { workspace = true }
+
+[lints]
+workspace = true

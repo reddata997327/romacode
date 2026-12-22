@@ -1,0 +1,20 @@
+[package]
+name = "romacode-archivestore"
+description = "The Roma engine's archive store (Roma: archivestore) — artifact/finding archive packages (ported into the romacode workspace; a standalone crate since the structure split)."
+version = "0.1.0"
+edition = "2021"
+license = "AGPL-3.0"
+publish = false
+
+[lib]
+name = "romacode_archivestore"
+path = "mod.rs"
+
+[dependencies]
+serde_json = "1"
+romacode-roma = { path = "../roma" }
+reqwest = { version = "0.12", default-features = false, features = ["json", "rustls-tls", "blocking"] }
+sha2 = "0.10"
+
+[lints]
+workspace = true

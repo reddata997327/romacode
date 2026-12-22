@@ -1,0 +1,22 @@
+[package]
+name = "romacode-roma"
+description = "The Roma engine core: the shared engine types (RomaError, Ctx, Result) and the triage severity gate. The engine modules are standalone crates; the HTTP surface lives in romacode-server/src/srv."
+version = "0.1.0"
+edition = "2021"
+license = "AGPL-3.0"
+publish = false
+
+[lib]
+name = "romacode_roma"
+path = "lib.rs"
+
+# The engine's own dependency set, mirroring the Roma tree this crate ports.
+# The one server (`romacode-server`) stays std-only; this crate carries the
+# engine stack.
+[dependencies]
+rusqlite = { version = "0.32", features = ["bundled"] }
+serde_json = "1"
+reqwest = { version = "0.12", default-features = false, features = ["json", "rustls-tls", "blocking"] }
+
+[lints]
+workspace = true

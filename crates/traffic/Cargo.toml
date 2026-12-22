@@ -1,0 +1,25 @@
+[package]
+name = "romacode-traffic"
+description = "The Roma engine's traffic (Roma: traffic) — traffic capture, rewrite and the hookvm (ported into the romacode workspace; a standalone crate since the structure split)."
+version = "0.1.0"
+edition = "2021"
+license = "AGPL-3.0"
+publish = false
+
+[lib]
+name = "romacode_traffic"
+path = "mod.rs"
+
+[dependencies]
+serde_json = "1"
+romacode-roma = { path = "../roma" }
+# The socks5 data plane reuses the sandbox crate's pub byte-level SOCKS5
+# helpers (greeting/reply/relay) and IP classification, mirroring how the
+# engine crates reference each other by path.
+romacode-sandbox = { path = "../sandbox" }
+# ca.rs generates the X.509 CA and leaf certificates on ECDSA P-256 (ring's
+# keygen/signing); the DER encoder is hand-rolled in the crate.
+ring = { workspace = true }
+
+[lints]
+workspace = true

@@ -1,0 +1,18 @@
+[package]
+name = "romacode-evidence"
+description = "The Roma engine's evidence (Roma: evidence) — evidence capture and bundling (ported into the romacode workspace; a standalone crate since the structure split)."
+version = "0.1.0"
+edition = "2021"
+license = "AGPL-3.0"
+publish = false
+
+[lib]
+name = "romacode_evidence"
+path = "mod.rs"
+
+[dependencies]
+serde_json = "1"
+romacode-roma = { path = "../roma" }
+
+[lints]
+workspace = true

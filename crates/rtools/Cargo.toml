@@ -1,0 +1,43 @@
+[package]
+name = "rtools"
+description = "rtools umbrella facade: every category crate and the core, callable in-process with JSONL capture."
+version.workspace = true
+publish = false
+edition = "2021"
+license.workspace = true
+authors = ["Roma"]
+
+[lib]
+name = "rtools"
+path = "src/lib.rs"
+
+[dependencies]
+rtools-core = { workspace = true }
+rtools-ad = { path = "../rtools-ad" }
+rtools-ai = { path = "../rtools-ai" }
+rtools-ap = { path = "../rtools-ap" }
+rtools-bc = { path = "../rtools-bc" }
+rtools-cl = { path = "../rtools-cl" }
+rtools-cx = { path = "../rtools-cx" }
+rtools-db = { path = "../rtools-db" }
+rtools-ev = { path = "../rtools-ev" }
+rtools-ex = { path = "../rtools-ex" }
+rtools-fx = { path = "../rtools-fx" }
+rtools-ma = { path = "../rtools-ma" }
+rtools-mb = { path = "../rtools-mb" }
+rtools-ns = { path = "../rtools-ns" }
+rtools-ot = { path = "../rtools-ot" }
+rtools-pe = { path = "../rtools-pe" }
+rtools-pr = { path = "../rtools-pr" }
+rtools-pw = { path = "../rtools-pw" }
+rtools-rc = { path = "../rtools-rc" }
+rtools-se = { path = "../rtools-se" }
+rtools-wb = { path = "../rtools-wb" }
+rtools-wf = { path = "../rtools-wf" }
+
+[dev-dependencies]
+serde = { workspace = true }
+serde_json = { workspace = true }
+
+[lints]
+workspace = true

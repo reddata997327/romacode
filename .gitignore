@@ -1,0 +1,4 @@
+/target/
+/crates/rtools/*-*.txt
+/crates/rtools/*.jsonl
+/crates/rtools/sqlmap-report.md

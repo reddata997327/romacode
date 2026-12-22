@@ -1,0 +1,21 @@
+[package]
+name = "romacode-guard"
+description = "The Roma engine's guard (Roma: guard) — the tool-use guard gate (preToolUse/postToolUse) (ported into the romacode workspace; a standalone crate since the structure split)."
+version = "0.1.0"
+edition = "2021"
+license = "AGPL-3.0"
+publish = false
+
+[lib]
+name = "romacode_guard"
+path = "mod.rs"
+
+[dependencies]
+serde_json = "1"
+romacode-roma = { path = "../roma" }
+# The destructive-command gate compiles its static pattern set with the one
+# regex crate the workspace pins in [workspace.dependencies] (do not bump here).
+regex = { workspace = true }
+
+[lints]
+workspace = true
