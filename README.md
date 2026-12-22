@@ -34,6 +34,12 @@ Or install straight from GitHub without a registry token:
 npm install -g github:reddata997327/romacode
 ```
 
+npm 12+ requires allowing git dependencies explicitly:
+
+```sh
+npm install -g --allow-git=all github:reddata997327/romacode
+```
+
 The npm entry point downloads the matching release binary on first run and caches it under `~/.cache/romacode/bin/<version>/`.
 
 ## Build from source
